@@ -267,6 +267,37 @@ html.ld-done .ld{display:none}
   .bt-group[aria-hidden="true"]{display:none}
 }
 
+/* ===== MAVV ANIMATION LAYER (motiveone-inspired) — paste at the END of the main <style> ===== */
+/* Hero text stays hidden only until anim.js takes over (an-ready). Failsafe: shows itself after 5 s if the script never runs. */
+@media (prefers-reduced-motion:no-preference){
+ .ga:not(.an-ready) .hero h1,.ga:not(.an-ready) .hero .hi{opacity:0;animation:an-fs .01s 5s forwards}
+}
+@keyframes an-fs{to{opacity:1}}
+
+/* 1. masked line reveal (split headings). Wrappers exist only during the entrance, then the original markup is restored */
+.an-line{display:block;overflow-x:visible;overflow-y:clip;padding-bottom:.14em;margin-bottom:-.14em}
+.an-li{display:inline-block;white-space:nowrap;vertical-align:top}
+.an-w{display:inline}
+
+/* 3. glass-card entrance: a light sheen crosses the card once */
+.an-card{position:relative;overflow:hidden}
+.an-card::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(105deg,transparent 35%,rgba(207,164,99,.16) 50%,transparent 65%);transform:translateX(-110%)}
+.an-card.an-in::after{animation:an-sheen 1.5s .15s cubic-bezier(.45,0,.2,1) forwards}
+@keyframes an-sheen{to{transform:translateX(110%)}}
+.an-busy{transition:none!important}
+
+/* 5. process timeline: gold progress line draws over the grey rule, dots pop as it reaches each step */
+.an-steps{position:relative}
+.an-steps::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--g1);transform:scaleX(var(--an-p,1));transform-origin:0 50%;pointer-events:none}
+.an-steps .st::after{transition:transform .6s cubic-bezier(.3,1.7,.5,1)}
+.an-steps.an-arm .st::after{transform:scale(0)}
+.an-steps.an-arm .st.an-in::after{transform:scale(1)}
+
+/* 6. magnetic primary buttons: keep colour transitions, drop the CSS transform transition GSAP now drives */
+.an-mag{transition:background .2s,border-color .2s,color .2s}
+
+@media (prefers-reduced-motion:reduce){.an-card::after,.an-steps::before{display:none}}
+
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -815,11 +846,11 @@ $('#mq').addEventListener('click',()=>{});
 
 /* ===== GSAP ===== */
 if(window.gsap){gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
- {const intro=()=>{gsap.from('.hl',{y:30,opacity:0,duration:1,ease:'power3.out',stagger:.12,delay:.1});gsap.from('.hi',{opacity:0,y:16,duration:.8,stagger:.08,delay:.35})};if(document.documentElement.classList.contains('ld-done')||!document.querySelector('.ld'))intro();else addEventListener('mavv:loaded',intro,{once:true})}
+ 
  
  window.showST=ScrollTrigger.create({trigger:'#minerals',start:'top top',end:()=>'+='+(innerHeight*N*.7),pin:true,scrub:true,anticipatePin:1,onUpdate:s=>setMineral(Math.min(N-1,Math.floor(s.progress*N))),onLeaveBack:()=>setMineral(0)});
  gsap.to('#ticks',{rotation:360,svgOrigin:'200 200',ease:'none',scrollTrigger:{trigger:'#minerals',start:'top top',end:()=>'+='+(innerHeight*N*.7),scrub:1}});
- $$('.rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
+
  setMineral(0);$('#minfo').style.opacity=1}
 else{setMineral(0);$('#minfo').style.opacity=1}
 }
@@ -847,6 +878,153 @@ else{setMineral(0);$('#minfo').style.opacity=1}
       scrollTrigger: { trigger: cta, start: 'top 85%', once: true }
     });
   }
+}
+
+</script>
+<script>
+/* ===== MAVV ANIMATION LAYER (motiveone-inspired) =====
+   Paste as its own <script> right AFTER the main page <script> (the one ending with the GSAP block)
+   and BEFORE <script type="module">. Requires gsap + ScrollTrigger (already loaded).
+   Starts on window 'mavv:loaded', or at once if <html> has .ld-done, or if no preloader is in the DOM;
+   a 4 s safety timer starts it in any case. */
+{
+const G=window.gsap,ST=window.ScrollTrigger,d=document,root=d.documentElement;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const all=(s,c=d)=>[...c.querySelectorAll(s)];
+const LOADER='#ld,#loader,#preloader,.preloader,.loader,[data-preloader],.ld';
+
+if(G&&ST&&!RM){
+G.registerPlugin(ST);
+const E='power3.out',E4='power4.out';
+root.classList.add('an-ready');
+
+/* ---------- helpers ---------- */
+/* wrap every word in <span class="an-w">, keeping nested markup (.metal etc.) */
+const words=el=>{const walk=n=>[...n.childNodes].forEach(c=>{
+  if(c.nodeType===3){const f=d.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;
+    if(/^\s+$/.test(p))f.appendChild(d.createTextNode(' '));else{const s=d.createElement('span');s.className='an-w';s.textContent=p;f.appendChild(s)}});c.replaceWith(f)}
+  else if(c.nodeType===1&&!c.classList.contains('an-w'))walk(c)});walk(el);return all('.an-w',el)};
+/* split a heading into masked lines; returns {lines, restore} */
+const lines=el=>{const html=el.innerHTML,ws=words(el);const rows=[];let top=null;
+  ws.forEach(w=>{const t=Math.round(w.getBoundingClientRect().top);if(top===null||Math.abs(t-top)>4){rows.push([]);top=t}
+    rows[rows.length-1].push({t:w.textContent,metal:!!w.closest('.metal')})});
+  el.innerHTML=rows.map(r=>'<span class="an-line"><span class="an-li">'+r.map(w=>`<span class="an-w${w.metal?' metal':''}">${w.t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join(' ')+'</span></span>').join('');
+  return{lines:all('.an-li',el),restore:()=>{el.innerHTML=html}}};
+/* PATTERN 1: line reveal — lines rise out of a mask and settle from alternating horizontal offsets (motiveone statement headlines) */
+const lineIn=(el,o={})=>{const s=lines(el),off=o.x==null?22:o.x;G.set(el,{autoAlpha:1});
+  return G.timeline({onComplete:s.restore}).fromTo(s.lines,{yPercent:115,x:i=>(i%2?off:-off),opacity:0},
+    {yPercent:0,x:0,opacity:1,duration:o.dur||1.15,ease:E4,stagger:o.stagger||.11})};
+const fontsReady=()=>Promise.race([d.fonts?d.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1500))]);
+const claim=el=>{el.classList.remove('rv');G.set(el,{autoAlpha:1,y:0})}; /* take an element away from the old .rv system */
+
+/* ---------- initial (hidden) states: set synchronously, before first reveal ---------- */
+const heroH=d.querySelector('.hero h1'),heroHi=all('.hero .hi'),trust=all('.trust li');
+if(heroH)G.set(heroH,{autoAlpha:0});G.set(heroHi,{autoAlpha:0,y:18});G.set(trust,{autoAlpha:0,y:12});
+const hvid=d.querySelector('.hero .hvid');if(hvid)G.set(hvid,{scale:1.1,transformOrigin:'50% 50%'});
+
+/* section heads: eyebrow / h2 (line split) / lead / extras */
+const fillH=d.querySelector('#about h2');  /* statement heading gets the scrubbed word fill instead */
+const heads=[...all('.head.rv'),...all('#about .wrap>.rv:first-child,#faq .wrap>.rv:first-child')];
+heads.forEach(h=>{claim(h);
+  G.set(all('.eyebrow',h),{autoAlpha:0,x:-14});
+  all('h2',h).forEach(t=>{if(t!==fillH)G.set(t,{autoAlpha:0})});
+  G.set(all('.lead,.cnav,.facts,:scope>.btn',h),{autoAlpha:0,y:16})});
+
+/* cards: why / industries / documents / insights */
+const cards=all('.why .card,.ind .ic,.docs .doc,.ins .ia');
+cards.forEach(c=>{claim(c);c.classList.add('an-card','an-busy')});G.set(cards,{autoAlpha:0,y:38});
+const iaImgs=all('.ins .ia img');G.set(iaImgs,{clipPath:'inset(0% 0% 100% 0%)',scale:1.14});
+
+/* product carousel cards */
+const pcs=all('#track .pc');pcs.forEach(p=>p.classList.add('an-busy'));G.set(pcs,{autoAlpha:0,y:30});
+
+/* process steps */
+const steps=d.querySelector('#steps');let sts=[];
+if(steps){claim(steps);steps.classList.add('an-steps','an-arm');steps.style.setProperty('--an-p','0');sts=all('.st',steps);G.set(sts,{autoAlpha:0,y:20})}
+
+/* closing CTA band */
+const cb=d.querySelector('.cband');let cbH,cbRest=[];
+if(cb){claim(cb);cbH=cb.querySelector('h2');cbRest=all('p,.cta .btn',cb);G.set(cb,{clipPath:'inset(10% 6% 10% 6% round 16px)'});
+  if(cbH)G.set(cbH,{autoAlpha:0});G.set(cbRest,{autoAlpha:0,y:14})}
+
+/* ---------- start ---------- */
+let started=false;
+const start=()=>{if(started)return;started=true;fontsReady().then(run)};
+const run=()=>{
+ /* hero: cinematic settle of the video + line reveal of the headline */
+ const tl=G.timeline({delay:.05});
+ if(hvid)tl.to(hvid,{scale:1,duration:2.4,ease:'power2.out',clearProps:'transform'},0);
+ if(heroH)tl.add(lineIn(heroH,{x:34,dur:1.25,stagger:.13}),.1);
+ tl.to(heroHi,{autoAlpha:1,y:0,duration:.9,ease:E,stagger:.1},.45)
+   .to(trust,{autoAlpha:1,y:0,duration:.7,ease:E,stagger:.07,clearProps:'transform'},.8);
+
+ /* PATTERN 2: scroll-scrubbed hero exit — text drifts up and dims, video parallaxes (no gap: scaled from the bottom) */
+ const hero=d.querySelector('.hero');
+ if(hero){G.to('.hero .hin',{y:-70,opacity:.2,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+  G.fromTo('.hero .slides',{yPercent:0,scale:1},{yPercent:6,scale:1.12,transformOrigin:'50% 100%',ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}})}
+
+ /* section heads */
+ heads.forEach(h=>{const t=G.timeline({paused:true});
+  t.to(all('.eyebrow',h),{autoAlpha:1,x:0,duration:.7,ease:E},0);
+  all('h2',h).forEach(x=>{if(x!==fillH)t.add(lineIn(x),.08)});
+  t.to(all('.lead,.cnav,.facts,:scope>.btn',h),{autoAlpha:1,y:0,duration:.8,ease:E,stagger:.08,clearProps:'transform'},.35);
+  ST.create({trigger:h,start:'top 86%',once:true,onEnter:()=>t.play()})});
+
+ /* PATTERN 4: scrubbed word-by-word ink fill on the statement heading (motiveone "Our team" paragraph) */
+ if(fillH){const ws=words(fillH),to=getComputedStyle(fillH).color;
+  G.fromTo(ws,{color:'#b6c0cc'},{color:to,ease:'none',stagger:.1,scrollTrigger:{trigger:fillH,start:'top 82%',end:'bottom 42%',scrub:.6}})}
+
+ /* PATTERN 3: glass cards — staggered rise + one light sheen; insight images clip-reveal from the top */
+ ST.batch(cards,{start:'top 88%',once:true,onEnter:b=>{
+  G.to(b,{autoAlpha:1,y:0,duration:.95,ease:E,stagger:.09,
+   onStart(){b.forEach((c,i)=>setTimeout(()=>c.classList.add('an-in'),i*90))},
+   onComplete(){b.forEach(c=>{G.set(c,{clearProps:'transform,opacity,visibility'});c.classList.remove('an-busy')})}});
+  const im=b.map(c=>c.querySelector('.ia>img')).filter(Boolean);
+  if(im.length)G.to(im,{clipPath:'inset(0% 0% 0% 0%)',scale:1,duration:1.3,ease:'expo.out',stagger:.09,delay:.1,clearProps:'clipPath,transform'})}});
+
+ /* product carousel: only the cards visible in the track animate, the rest are shown at once */
+ const track=d.querySelector('#track');
+ if(track)ST.create({trigger:track,start:'top 88%',once:true,onEnter:()=>{const r=track.getBoundingClientRect();
+  const vis=pcs.filter(p=>{const q=p.getBoundingClientRect();return q.right>r.left&&q.left<r.right}),rest=pcs.filter(p=>!vis.includes(p));
+  G.set(rest,{clearProps:'transform,opacity,visibility'});rest.forEach(p=>p.classList.remove('an-busy'));
+  G.fromTo(vis.map(p=>p.querySelector('.pimg')),{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.2,ease:'expo.out',stagger:.08,clearProps:'clipPath'});
+  G.to(vis,{autoAlpha:1,y:0,duration:.9,ease:E,stagger:.08,onComplete(){G.set(vis,{clearProps:'transform,opacity,visibility'});vis.forEach(p=>p.classList.remove('an-busy'))}})}});
+
+ /* PATTERN 5: process timeline — line draws, dots pop, steps follow */
+ if(steps)ST.create({trigger:steps,start:'top 84%',once:true,onEnter:()=>{const n=sts.length||1,D=1.5;
+  const t=G.timeline();t.to(steps,{'--an-p':1,duration:D,ease:'power2.inOut'},0);
+  sts.forEach((s,i)=>{const at=D*(innerWidth>860?i/n:i/n*.5);t.call(()=>s.classList.add('an-in'),null,at)
+   .to(s,{autoAlpha:1,y:0,duration:.8,ease:E,clearProps:'transform'},at+.05)});
+  t.call(()=>steps.classList.remove('an-arm'))}});
+
+ /* PATTERN 6: section transition — the dark documentation band opens out from an inset panel (scrubbed) */
+ const db=d.querySelector('#documents');
+ if(db)G.fromTo(db,{clipPath:'inset(0% 3.5% 0% 3.5% round 28px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',
+  scrollTrigger:{trigger:db,start:'top bottom',end:'top 30%',scrub:true}});
+
+ /* closing CTA band: panel opens, headline lines, then copy + buttons */
+ if(cb){const t=G.timeline({paused:true});t.to(cb,{clipPath:'inset(0% 0% 0% 0% round 16px)',duration:1.2,ease:'expo.out'},0);
+  if(cbH)t.add(lineIn(cbH,{x:18}),.25);t.to(cbRest,{autoAlpha:1,y:0,duration:.8,ease:E,stagger:.08,clearProps:'transform'},.55);
+  t.eventCallback('onComplete',()=>G.set(cb,{clearProps:'clipPath'}));
+  ST.create({trigger:cb,start:'top 85%',once:true,onEnter:()=>t.play()})}
+
+ /* any .rv this layer does not own (about block wrapper, quote form, creds, FAQ list): the original reveal */
+ all('.rv').forEach(el=>G.to(el,{opacity:1,y:0,duration:.8,ease:E,scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
+
+ /* PATTERN 7: magnetic primary buttons (fine pointers only) */
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches)all('.btn.pri').forEach(b=>{
+  if(b.closest('.pact,.toast,form'))return;b.classList.add('an-mag');
+  const qx=G.quickTo(b,'x',{duration:.5,ease:'power3'}),qy=G.quickTo(b,'y',{duration:.5,ease:'power3'}),cl=(v,m)=>Math.max(-m,Math.min(m,v));
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();qx(cl((e.clientX-r.left-r.width/2)*.18,7));qy(cl((e.clientY-r.top-r.height/2)*.3,5))});
+  b.addEventListener('pointerleave',()=>{qx(0);qy(0)})});
+
+ ST.refresh();
+};
+
+addEventListener('mavv:loaded',start,{once:true});
+if(root.classList.contains('ld-done')||!d.querySelector(LOADER))start();
+setTimeout(start,4000);
+}
 }
 
 </script>
