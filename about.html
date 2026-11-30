@@ -369,7 +369,7 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
 {
   const root = document.documentElement;
   const el = document.getElementById('ld');
-  if (!el) { root.classList.add('ld-done'); window.dispatchEvent(new Event('mavv:loaded')); }
+  if (!el) { root.classList.remove('ld-lock'); root.classList.add('ld-done'); window.dispatchEvent(new Event('mavv:loaded')); }
   else {
     root.classList.add('ld-lock');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -434,7 +434,8 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
       setTimeout(() => loaded ? go() : window.addEventListener('load', go, { once: true }), MIN);
       setTimeout(go, MAX);
     } else raf = requestAnimationFrame(tick);
-    setTimeout(() => { if (!finished) done(); }, MAX + 1000); // hard safety net
+    setTimeout(() => { if (!finished) done(); }, MAX + 1000);
+    setTimeout(() => root.classList.remove('ld-lock'), MAX + 2500); // hard safety net
   }
 }
 
@@ -788,7 +789,7 @@ const bg=$('#burger'),sh=$('#sheet');bg.onclick=()=>{const o=sh.classList.toggle
 
 
 /* ===== HERO VIDEO: 1080p on wide screens, 720p on phones/tablets ===== */
-if(document.querySelector('#hvid')){const v=$('#hvid');v.src=(innerWidth*Math.min(devicePixelRatio||1,2)>1400&&!(navigator.connection&&navigator.connection.saveData))?'assets/video/hero-1080.mp4':'assets/video/hero.mp4';if(still()){v.removeAttribute('autoplay');v.pause()}else v.play().catch(()=>{});
+if(document.querySelector('#hvid')){const v=$('#hvid');v.src=window.HERO_MOBILE?'assets/video/hero-mobile.mp4':(innerWidth*Math.min(devicePixelRatio||1,2)>1400&&!(navigator.connection&&navigator.connection.saveData))?'assets/video/hero-1080.mp4':'assets/video/hero.mp4';if(still()){v.removeAttribute('autoplay');v.pause()}else v.play().catch(()=>{});
  new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!still())v.play().catch(()=>{})}else v.pause()}).observe(v);}
 /* ===== SHOWCASE UI ===== */
 const N=MIN.length;$('#mlist').innerHTML=MIN.map((m,i)=>`<li style="--c:${m.c}"><button data-m="${i}">${m.n}</button></li>`).join('');$('#prog').innerHTML=MIN.map(()=>'<i></i>').join('');

@@ -370,7 +370,7 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
 {
   const root = document.documentElement;
   const el = document.getElementById('ld');
-  if (!el) { root.classList.add('ld-done'); window.dispatchEvent(new Event('mavv:loaded')); }
+  if (!el) { root.classList.remove('ld-lock'); root.classList.add('ld-done'); window.dispatchEvent(new Event('mavv:loaded')); }
   else {
     root.classList.add('ld-lock');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -435,7 +435,8 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
       setTimeout(() => loaded ? go() : window.addEventListener('load', go, { once: true }), MIN);
       setTimeout(go, MAX);
     } else raf = requestAnimationFrame(tick);
-    setTimeout(() => { if (!finished) done(); }, MAX + 1000); // hard safety net
+    setTimeout(() => { if (!finished) done(); }, MAX + 1000);
+    setTimeout(() => root.classList.remove('ld-lock'), MAX + 2500); // hard safety net
   }
 }
 
@@ -451,7 +452,7 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
 <div class="sheet" id="sheet"><a href="about.html">About us</a><a href="#products">Commodities</a><a href="industries.html">Industries</a><a href="process.html">Trading process</a><a href="documentation.html">Documentation</a><a href="faq.html">FAQ</a><a href="insights.html">Insights</a><button class="btn wab" data-chat>Chat with our trade desk</button></div>
 
 <main>
-<section class="hero" id="top" aria-label="Introduction"><div class="slides" aria-hidden="true"><video id="hvid" class="hvid" poster="assets/img/hero-poster.webp" autoplay muted loop playsinline preload="auto"></video></div><div class="hin">
+<section class="hero" id="top" aria-label="Introduction"><div class="slides" aria-hidden="true"><video id="hvid" class="hvid" autoplay muted loop playsinline preload="auto"></video><script>(function(){var v=document.getElementById('hvid'),m=innerWidth<=860&&innerHeight>innerWidth;window.HERO_MOBILE=m;v.poster=m?'assets/img/hero-mobile-poster.webp':'assets/img/hero-poster.webp'})()</script></div><div class="hin">
   <div class="txt">
     <h1><span class="hl">Connecting global markets.</span> <span class="hl metal">Delivering valuable resources.</span></h1>
     <p class="lead hi">MAVV Impex sources and trades gold, copper, coal, aluminium, sulphur, urea and other commodities for manufacturers, importers and bulk buyers worldwide.</p>
@@ -838,7 +839,7 @@ const bg=$('#burger'),sh=$('#sheet');bg.onclick=()=>{const o=sh.classList.toggle
 
 
 /* ===== HERO VIDEO: 1080p on wide screens, 720p on phones/tablets ===== */
-if(document.querySelector('#hvid')){const v=$('#hvid');v.src=(innerWidth*Math.min(devicePixelRatio||1,2)>1400&&!(navigator.connection&&navigator.connection.saveData))?'assets/video/hero-1080.mp4':'assets/video/hero.mp4';if(still()){v.removeAttribute('autoplay');v.pause()}else v.play().catch(()=>{});
+if(document.querySelector('#hvid')){const v=$('#hvid');v.src=window.HERO_MOBILE?'assets/video/hero-mobile.mp4':(innerWidth*Math.min(devicePixelRatio||1,2)>1400&&!(navigator.connection&&navigator.connection.saveData))?'assets/video/hero-1080.mp4':'assets/video/hero.mp4';if(still()){v.removeAttribute('autoplay');v.pause()}else v.play().catch(()=>{});
  new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!still())v.play().catch(()=>{})}else v.pause()}).observe(v);}
 /* ===== SHOWCASE UI ===== */
 const N=MIN.length;$('#mlist').innerHTML=MIN.map((m,i)=>`<li style="--c:${m.c}"><button data-m="${i}">${m.n}</button></li>`).join('');$('#prog').innerHTML=MIN.map(()=>'<i></i>').join('');
