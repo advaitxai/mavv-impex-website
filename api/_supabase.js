@@ -1,6 +1,6 @@
 const configured = () => Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
 
-async function insertRows(table, rows) {
+async function insertRows(table, rows, opts = {}) {
   if (!configured()) return false;
   if (!/^[a-z_]+$/.test(table)) throw new Error('Invalid Supabase table name');
 
@@ -11,7 +11,7 @@ async function insertRows(table, rows) {
       apikey: process.env.SUPABASE_SERVICE_ROLE_KEY,
       Authorization: 'Bearer ' + process.env.SUPABASE_SERVICE_ROLE_KEY,
       'Content-Type': 'application/json',
-      Prefer: 'return=minimal',
+      Prefer: opts.upsert ? 'return=minimal,resolution=merge-duplicates' : 'return=minimal',
     },
     body: JSON.stringify(rows),
   });
