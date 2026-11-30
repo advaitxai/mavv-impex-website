@@ -1129,13 +1129,13 @@ if(R){
 let DPR=Math.min(devicePixelRatio,innerWidth<760?1.5:1.75);R.setPixelRatio(DPR);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;R.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.z=6;
 const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=1.15;
-const key=new THREE.DirectionalLight(0xffe2b0,2.6);key.position.set(3,4,5);scene.add(key);const rim=new THREE.DirectionalLight(0xbfd0ff,3.2);rim.position.set(-5,2,-4);scene.add(rim);const rim2=new THREE.DirectionalLight(0xffe0b0,2.2);rim2.position.set(5,-1,-4);scene.add(rim2);scene.add(new THREE.AmbientLight(0xffffff,.35));
+const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(3,4,5);scene.add(key);const rim=new THREE.DirectionalLight(0xffffff,1.8);rim.position.set(-5,2,-4);scene.add(rim);const rim2=new THREE.DirectionalLight(0xffffff,1.1);rim2.position.set(5,-1,-4);scene.add(rim2);scene.add(new THREE.AmbientLight(0xffffff,.5));
 const grp=new THREE.Group();scene.add(grp);const ld=new GLTFLoader();ld.setMeshoptDecoder(MeshoptDecoder);const MIN=window.MIN,models=[];let active=0,want=0;
 /* each model: pivot > spin > mesh offset to its own centre, normalised to radius 1 */
 const fit=o=>{const b=new THREE.Box3().setFromObject(o),c=b.getCenter(new THREE.Vector3()),sp=b.getBoundingSphere(new THREE.Sphere());const piv=new THREE.Group(),spin=new THREE.Group();o.position.sub(c);spin.add(o);spin.scale.setScalar(1/sp.radius);piv.add(spin);piv.scale.setScalar(0);return piv};
 const load=i=>new Promise(res=>ld.load(MIN[i].f,g=>{try{const o=g.scene;o.traverse(n=>{if(!n.isMesh)return;let mt=n.material;if(!mt){mt=new THREE.MeshStandardMaterial({color:0xe7e1d2,roughness:.8});n.material=mt}if(Array.isArray(mt))mt=mt[0];
  if(mt.type==='MeshBasicMaterial'){n.geometry.computeVertexNormals();mt=new THREE.MeshStandardMaterial({map:mt.map,roughness:.55,metalness:.15});n.material=mt}
- if(!n.geometry.getAttribute('normal'))n.geometry.computeVertexNormals();const color=n.geometry.getAttribute('color');if(/Urea/i.test(MIN[i].n)&&color&&color.array instanceof Uint8Array)color.normalized=true;
+ if(!n.geometry.getAttribute('normal'))n.geometry.computeVertexNormals();const color=n.geometry.getAttribute('color');if(/Urea/i.test(MIN[i].n)){if(color&&color.array instanceof Uint8Array)color.normalized=true;mt.color?.set(0xffffff);mt.metalness=0;mt.roughness=.9;mt.envMapIntensity=.25}
  if(i===0){mt.metalness=1;mt.roughness=Math.min(mt.roughness,.3);mt.envMapIntensity=1.6}if(i===1)mt.envMapIntensity=1.3;
  if(/sulphur/i.test(MIN[i].n)){mt.envMapIntensity=.45;mt.roughness=Math.max(mt.roughness??.8,.85);mt.metalness=0;if(mt.color)mt.color.multiplyScalar(.72);if(mt.emissive)mt.emissive.setScalar(0)}});
  const p=fit(o);p.userData={s:0,off:-2.2};grp.add(p);models[i]=p}catch(e){console.warn('3D model could not be prepared:',MIN[i].n,e)}finally{res()}},undefined,e=>{console.warn('3D model could not be loaded:',MIN[i].n,e);res()}));
