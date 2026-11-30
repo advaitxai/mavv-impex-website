@@ -399,6 +399,12 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
 #fdone{padding:36px 28px 32px;text-align:center}#fdone h3{margin-bottom:10px}#fdone p{margin:0 auto;max-width:36ch;line-height:1.55}
 .cnav{display:none!important}
 .logo-img{height:58px;width:auto;display:block}@media(max-width:760px){.logo-img{height:46px}}
+/* MAVV logo palette: navy + metallic gold + copper — site-wide dark theme */
+:root{color-scheme:dark;--bg:#0c131e;--card:#131c2a;--card2:#192436;--bd:#243248;--fg:#eef1f5;--mut:#aab5c4;--mut2:#7d8b9f;--line2:#2e3f58;--hov:rgba(255,255,255,.05);--green:#0c131e;--gold:#c9a14a;--gl:#c9a14a;--g1:#d6ad5c;--goldtxt:linear-gradient(#d6ad5c,#d6ad5c)}
+html,body{background:var(--bg);color:var(--fg)}
+.pri,.btn.pri{background:linear-gradient(180deg,#f1d590 0%,#d0a750 42%,#a87528 100%)!important;color:#121a27!important;border:1px solid #e9c97f;font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.25)}
+.pri:hover,.btn.pri:hover{filter:brightness(1.06)}
+.btn.out{border-color:rgba(201,161,74,.55);color:#eef1f5}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
   <link rel="stylesheet" href="assets/masked-heading.css">
@@ -511,7 +517,7 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
 <main>
 <section class="hero" id="top" aria-label="Introduction"><div class="slides" aria-hidden="true"><video id="hvid" class="hvid" autoplay muted loop playsinline preload="auto"></video><script>(function(){var v=document.getElementById('hvid'),m=innerWidth<=860&&innerHeight>innerWidth;window.HERO_MOBILE=m;v.poster=m?'assets/img/hero-mobile-poster.webp':'assets/img/hero-poster.webp'})()</script></div><div class="hin">
   <div class="txt">
-    <h1 data-masked-heading data-src="#hvid" data-fill-scale="1.3" data-parallax="8" data-outline><span class="hl">Connecting global markets.</span> <span class="hl metal">Delivering valuable resources.</span></h1>
+    <h1 data-masked-heading data-src="#hvid" data-fill-scale="1.3" data-parallax="8"><span class="hl">Connecting global markets.</span> <span class="hl metal">Delivering valuable resources.</span></h1>
     <p class="lead hi">MAVV Impex sources and trades gold, copper, coal, aluminium, sulphur, urea and other commodities for manufacturers, importers and bulk buyers worldwide.</p>
     <div class="cta hi"><button class="btn pri" data-quote>Request a quote →</button><a class="btn out sheen" href="#products">Explore commodities</a></div>
   </div>
