@@ -10,3 +10,11 @@
 @media(max-width:600px){.monica-trigger{right:74px;bottom:12px;min-height:52px;padding:5px 11px 5px 6px;gap:8px}.monica-trigger .monica-photo-wrap{width:39px;height:39px}.monica-trigger-copy strong{font-size:12px}.monica-trigger-copy small{font-size:9.5px}.monica-panel{right:12px;bottom:76px;width:min(360px,calc(100vw - 24px))}.monica-form{padding:15px}}
 @media(prefers-reduced-motion:reduce){.monica-online,.monica-wave i{animation:none}}
 .monica-captcha{min-height:66px;display:flex;justify-content:center;align-items:center}.monica-setup{color:#b42318!important}
+.monica-panel{max-height:calc(100svh - 112px);overflow-y:auto;overscroll-behavior:contain}
+.monica-panel-head{position:sticky;top:0;z-index:2;flex-direction:column;gap:9px;padding:18px 46px 14px;text-align:center}
+.monica-panel-head .monica-photo-wrap{width:72px;height:72px}
+.monica-panel-head>div{display:grid;justify-items:center}
+.monica-wave{justify-content:center}
+.monica-status[data-state="setup"]{color:#876027}
+.monica-consent input[type="checkbox"]{width:18px;height:18px;flex:0 0 18px;padding:0}
+@media(max-width:600px){.monica-panel{max-height:calc(100svh - 92px)}}
