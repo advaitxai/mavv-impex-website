@@ -274,7 +274,7 @@ html.ld-done .ld{display:none}
 /* ===== MAVV ANIMATION LAYER (motiveone-inspired) — paste at the END of the main <style> ===== */
 /* Hero text stays hidden only until anim.js takes over (an-ready). Failsafe: shows itself after 5 s if the script never runs. */
 @media (prefers-reduced-motion:no-preference){
- .ga:not(.an-ready) .hero h1,.ga:not(.an-ready) .hero .hi{opacity:0;animation:an-fs .01s 5s forwards}
+ .ga:not(.an-ready) .hero .hi{opacity:0;animation:an-fs .01s 5s forwards}
 }
 @keyframes an-fs{to{opacity:1}}
 
@@ -385,6 +385,7 @@ body.sub .trust{background:var(--card)}
 body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!important}
 .crumb{display:flex;gap:8px;font-size:13px;color:var(--mut);margin-bottom:18px}.crumb a{color:var(--mut)}.crumb a:hover{color:var(--g1)}.dband .crumb,.dband .crumb a{color:#9fb0c4}
 .ccard{padding:28px}.ccard h3{margin-bottom:10px}.ccard ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:12px}.ccard li{display:flex;flex-direction:column;font-size:15px}.ccard li small{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.ccard li a{color:var(--fg);font-weight:600}
+.btn.sheen{position:relative;overflow:hidden;isolation:isolate}.btn.sheen::after{content:'';position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.08) 30%,rgba(255,230,170,.55) 50%,rgba(255,255,255,.08) 70%,transparent);transform:skewX(-20deg) translateX(0);animation:sheen 3.6s cubic-bezier(.4,0,.2,1) 1.2s infinite;pointer-events:none;z-index:-1}.btn.sheen:hover::after{animation-duration:1.1s}@keyframes sheen{0%{left:-60%}45%,100%{left:130%}}@media(prefers-reduced-motion:reduce){.btn.sheen::after{animation:none;display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 
@@ -500,7 +501,7 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
   <div class="txt">
     <h1 data-masked-heading data-src="#hvid" data-fill-scale="1.3" data-parallax="34" data-spotlight data-spotlight-radius="180" data-outline><span class="hl">Connecting global markets.</span> <span class="hl metal">Delivering valuable resources.</span></h1>
     <p class="lead hi">MAVV Impex sources and trades gold, copper, coal, aluminium, sulphur, urea and other commodities for manufacturers, importers and bulk buyers worldwide.</p>
-    <div class="cta hi"><button class="btn pri" data-quote>Request a quote →</button><a class="btn out" href="#products">Explore commodities</a></div>
+    <div class="cta hi"><button class="btn pri" data-quote>Request a quote →</button><a class="btn out sheen" href="#products">Explore commodities</a></div>
   </div>
 </div></section>
 
@@ -1010,7 +1011,7 @@ const claim=el=>{el.classList.remove('rv');G.set(el,{autoAlpha:1,y:0})}; /* take
 
 /* ---------- initial (hidden) states: set synchronously, before first reveal ---------- */
 const heroH=d.querySelector('.hero h1'),heroHi=all('.hero .hi'),trust=all('.trust li');
-if(heroH)G.set(heroH,{autoAlpha:0});G.set(heroHi,{autoAlpha:0,y:18});G.set(trust,{autoAlpha:0,y:12});
+G.set(heroHi,{autoAlpha:0,y:18});G.set(trust,{autoAlpha:0,y:12});
 const hvid=d.querySelector('.hero .hvid');if(hvid)G.set(hvid,{scale:1.1,transformOrigin:'50% 50%'});
 
 /* section heads: eyebrow / h2 (line split) / lead / extras */
@@ -1045,7 +1046,6 @@ const run=()=>{
  /* hero: cinematic settle of the video + line reveal of the headline */
  const tl=G.timeline({delay:.05});
  if(hvid)tl.to(hvid,{scale:1,duration:2.4,ease:'power2.out',clearProps:'transform'},0);
- if(heroH)tl.add(lineIn(heroH,{x:34,dur:1.25,stagger:.13}),.1);
  tl.to(heroHi,{autoAlpha:1,y:0,duration:.9,ease:E,stagger:.1},.45)
    .to(trust,{autoAlpha:1,y:0,duration:.7,ease:E,stagger:.07,clearProps:'transform'},.8);
 

@@ -2,7 +2,7 @@
 .mh{position:relative}
 .mh .hl,.mh .hl *{color:transparent!important;-webkit-text-fill-color:transparent!important;background:none!important;text-shadow:none!important}
 .mh-canvas{position:absolute;left:0;top:0;pointer-events:none}
-.mh{transform:scale(.94);opacity:0;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .9s ease}
+.mh{opacity:1}
 .mh.mh-in{transform:none;opacity:1}
 .hero .sigwrap{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.9}
 .sigmap{display:block}
