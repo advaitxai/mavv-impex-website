@@ -390,7 +390,7 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
 .eyebrow::before{width:5px!important;height:5px!important;border-radius:50%;background:#c4924a!important;box-shadow:0 0 0 0 rgba(196,146,74,.6);}
 @keyframes ebpulse{0%{box-shadow:0 0 0 0 rgba(196,146,74,.55)}70%,100%{box-shadow:0 0 0 7px rgba(196,146,74,0)}}
 @keyframes ebsheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
-.head h2 .metal,#about h2 .metal{background:url(assets/email/gold.jpg) center/180% auto,linear-gradient(#c4924a,#c4924a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-position:30% 50%;filter:saturate(1.15) brightness(1.08)}
+.head h2:has(.metal){background:linear-gradient(rgba(196,146,74,.45),rgba(196,146,74,.45)),url(assets/email/gold.jpg) 30% 50%/cover;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;width:fit-content}.head h2:has(.metal) .metal{background:none;-webkit-text-fill-color:transparent}
 @keyframes metalpan{0%{background-position:0% 40%}100%{background-position:100% 60%}}
 @keyframes goldtxt{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
 @media(prefers-reduced-motion:reduce){.btn.pri::after,.eyebrow::after{display:none}.eyebrow::before,.head h2 .metal{animation:none}}
