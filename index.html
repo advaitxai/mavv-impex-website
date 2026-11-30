@@ -507,13 +507,8 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
   <div class="prog" id="prog" aria-hidden="true"></div>
 </section>
 
-<section class="band" id="products" style="padding-top:0"><div class="wrap">
-  <div class="head rv"><div><span class="eyebrow">Commodities</span><h2>Every resource, <span class="metal">one supplier.</span></h2><p class="lead">Open any commodity for details, or request a quote with the product already filled in.</p></div><div class="cnav"><button id="cp" aria-label="Previous commodities">←</button><button id="cn" aria-label="Next commodities">→</button></div></div>
-  <div class="car"><div class="ctrack" id="track" tabindex="0" aria-label="Commodities, scroll sideways"></div></div>
-</div></section>
-
 <!-- ===== bt-strip: commodities & sectors marquee =====
-     Place BETWEEN the Insights section and the final CTA (recommended), inside <main>.
+     Placed immediately above the commodity carousel inside <main>.
      NOTE: MAVV has no verified client/partner logos yet, so these cells show what MAVV
      trades and the sectors it serves. Real client/partner logos can replace the cells
      (one <li class="bt-cell"> per logo, monochrome SVG) once they are verified and
@@ -554,6 +549,10 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
   </div>
 </section>
 
+<section class="band" id="products" style="padding-top:0"><div class="wrap">
+  <div class="head rv"><div><span class="eyebrow">Commodities</span><h2>Every resource, <span class="metal">one supplier.</span></h2><p class="lead">Open any commodity for details, or request a quote with the product already filled in.</p></div><div class="cnav"><button id="cp" aria-label="Previous commodities">←</button><button id="cn" aria-label="Next commodities">→</button></div></div>
+  <div class="car"><div class="ctrack" id="track" tabindex="0" aria-label="Commodities, scroll sideways"></div></div>
+</div></section>
 
 <!-- ===== bt-cta: final call to action (replaces the old .cband section) ===== -->
 <section class="bt-cta" id="contact-cta" aria-labelledby="bt-cta-h">
