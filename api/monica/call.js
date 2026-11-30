@@ -53,7 +53,7 @@ module.exports = async (req, res) => {
   memory.duplicate.set(phoneKey, now + 300_000);
 
   try {
-    const r = await fetch('https://api.bolna.ai/call', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.BOLNA_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ agent_id: process.env.BOLNA_AGENT_ID, recipient_phone_number: phone }), signal: AbortSignal.timeout(12_000) });
+    const r = await fetch('https://api.bolna.ai/call', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.BOLNA_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ agent_id: process.env.BOLNA_AGENT_ID, recipient_phone_number: phone, user_data: { contact_name: name } }), signal: AbortSignal.timeout(12_000) });
     const result = await r.json().catch(() => ({}));
     if (!r.ok || !result.execution_id) {
       if (r.status >= 400 && r.status < 500) { memory.duplicate.delete(phoneKey); memory.requestIds.delete(requestId); }
