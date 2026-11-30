@@ -72,7 +72,7 @@ header.s{background:rgba(247,244,236,.9);backdrop-filter:blur(12px);border-color
 .mlist{list-style:none;margin:0;padding:0}.mlist li button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;font-size:clamp(24px,2.9vw,42px);font-weight:600;letter-spacing:-.03em;line-height:1.25;color:#c3ccd8;transition:color .4s;white-space:nowrap}
 .mlist li button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);opacity:0;transition:opacity .4s}
 .mlist li.on button{color:var(--fg)}.mlist li.on button::before{opacity:1}.mlist li button:focus-visible{outline:2px solid #cfa463}
-.stage{position:relative;width:min(56vh,40vw);aspect-ratio:1}.stage::before{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(18,28,43,.07),rgba(18,28,43,.03) 55%,transparent);pointer-events:none}.ring{position:absolute;inset:0;width:100%;height:100%}
+.stage{position:relative;width:min(56vh,40vw);aspect-ratio:1;cursor:grab;touch-action:pan-y;user-select:none}.stage.dragging{cursor:grabbing}.stage:focus-visible{outline:2px solid #cfa463;outline-offset:5px;border-radius:50%}.stage::before{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(18,28,43,.07),rgba(18,28,43,.03) 55%,transparent);pointer-events:none}.ring{position:absolute;inset:0;width:100%;height:100%}.rotate-hint{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);white-space:nowrap;color:var(--mut2);font-size:12px;letter-spacing:.02em;pointer-events:none}
 .minfo{max-width:340px;justify-self:end;opacity:0}.minfo .mb{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}.minfo .mb li{position:relative;padding-left:16px;font-size:14px;line-height:1.45;color:var(--mut)}.minfo .mb li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--g1)}.minfo .mb b{color:var(--fg);font-weight:600}.minfo small{color:var(--mut2);font-size:13px;font-variant-numeric:tabular-nums}.minfo h3{font-size:26px;margin:2px 0 8px}.minfo p{color:var(--mut);font-size:15px;line-height:1.5}
 .minfo .tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}.tags span{font-size:12.5px;padding:3px 10px;border-radius:99px;border:1px solid var(--bd);color:var(--mut);background:rgba(255,255,255,.03)}
 .prog{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:6px}.prog i{width:20px;height:3px;border-radius:2px;background:#d3dae3;transition:.4s}.prog i.on{background:var(--g1);width:38px}
@@ -418,7 +418,7 @@ html.ld-done .ld{display:none}
 <section class="show" id="minerals" aria-label="Commodity showcase">
   <div class="sgrid">
     <ul class="mlist" id="mlist"></ul>
-    <div class="stage" id="showAnchor"><svg class="ring" viewBox="0 0 400 400" id="ring" aria-hidden="true"></svg></div>
+    <div class="stage" id="showAnchor" role="group" tabindex="0" aria-label="Interactive 3D commodity model. Drag to rotate or use the left and right arrow keys."><svg class="ring" viewBox="0 0 400 400" id="ring" aria-hidden="true"></svg><span class="rotate-hint" aria-hidden="true">Drag to rotate · 360°</span></div>
     <div class="minfo" id="minfo" aria-live="polite"><small id="mi"></small><h3 id="mn"></h3><p id="md"></p><ul class="mb" id="mb"></ul><div class="tags" id="mt"></div><button class="btn pri sm" id="mq">Request a quote</button></div>
   </div>
   <div class="prog" id="prog" aria-hidden="true"></div>
@@ -646,6 +646,7 @@ const MIN=[
  {n:'Coal',c:'#4b5560',d:"Steam and industrial coal for power plants, cement kilns and boilers. An affordable, high-energy fuel for heavy industry.",b:["<b>Extraction:</b> open-cast or underground mining, then crushed and washed", "<b>Benefits:</b> high energy per tonne, widely available, easy to store", "<b>Made into:</b> electricity, cement clinker, industrial steam"],u:['Steam coal','Power','Cement'],p:'Coal',f:'assets/models/coal.glb'},
  {n:'Millberry copper',c:'#d9824f',d:"Bare bright copper wire scrap, the cleanest grade of copper scrap. Prized by refiners and rod mills.",b:["<b>Source:</b> clean, uncoated copper wire offcuts and stripped cable", "<b>Benefits:</b> very high copper content, low refining cost", "<b>Made into:</b> copper rod, new wire, alloys"],u:['Bare bright','Wire scrap','Refining'],p:'Copper scrap',tilt:.95,f:'assets/models/millberry-copper.glb'},
  {n:'Sulphur',c:'#d9b400',d:"Granular and lump sulphur for acid, fertilizer and chemical plants. One of the most widely used industrial raw materials.",b:["<b>Extraction:</b> mostly recovered while refining oil and natural gas", "<b>Benefits:</b> the cheapest route to sulphuric acid", "<b>Made into:</b> sulphuric acid, fertilizers, rubber, chemicals"],u:['Granular','Lump','Chemicals'],p:'Sulphur',f:'assets/models/sulphur.glb'},
+ {n:'Urea',c:'#e7e4d6',d:"Prilled urea for fertilizer distribution and industrial use. Share your required grade, quantity and packing so our trade desk can confirm the right specification.",b:["<b>Form:</b> small, rounded prills designed for bulk handling", "<b>Uses:</b> fertilizer blending, resins and industrial processes", "<b>Supply:</b> grade, packing and documentation are confirmed per enquiry"],u:['Prilled','Fertilizers','Industrial'],p:'Urea',f:'assets/models/urea_prills.glb'},
  {n:'Coking coal',c:'#2f343a',d:"Metallurgical coal for coke making. The essential carbon source that turns iron ore into steel.",b:["<b>Extraction:</b> mined from select seams and washed to lower ash and sulphur", "<b>Benefits:</b> forms strong, porous coke when heated without air", "<b>Made into:</b> blast-furnace coke for steel and foundries"],u:['Coke ovens','Steel','Foundries'],p:'Coal',f:'assets/models/coking-coal.glb'}];
 window.MIN=MIN;
 
@@ -1061,7 +1062,12 @@ addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5},{passive
 /* place the model exactly over a DOM anchor: centre and radius in world units */
 let lastB=null;const trust=document.querySelector('.trust'),sA=document.getElementById('showAnchor'),v=new THREE.Vector3();
 const anchor=(el,k)=>{const r=el.getBoundingClientRect(),hh=Math.tan(cam.fov*Math.PI/360)*cam.position.z,hw=hh*cam.aspect;return{x:((r.left+r.width/2)/W*2-1)*hw,y:-((r.top+r.height/2)/H*2-1)*hh,s:Math.min(r.width,r.height)/2/H*2*hh*k}};
-const clk=new THREE.Clock(),still=matchMedia('(prefers-reduced-motion: reduce)').matches,L=(a,b,t)=>a+(b-a)*t;let spin=0,ready=false;
+const clk=new THREE.Clock(),still=matchMedia('(prefers-reduced-motion: reduce)').matches,L=(a,b,t)=>a+(b-a)*t;let spin=0,ready=false,manualRotation=0,manualUntil=0,dragX=null;
+const stage=document.getElementById('showAnchor');
+stage.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;dragX=e.clientX;stage.setPointerCapture(e.pointerId);stage.classList.add('dragging');if(e.pointerType==='mouse')e.preventDefault()});
+stage.addEventListener('pointermove',e=>{if(dragX===null)return;const dx=e.clientX-dragX;dragX=e.clientX;manualRotation+=dx*.012;manualUntil=performance.now()+3500});
+const stopDrag=()=>{dragX=null;stage.classList.remove('dragging')};stage.addEventListener('pointerup',stopDrag);stage.addEventListener('pointercancel',stopDrag);
+stage.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();manualRotation+=(e.key==='ArrowRight'?.22:-.22);manualUntil=performance.now()+3500});
 const loop=()=>{const dt=Math.min(clk.getDelta(),.05),st=window.showST,y=scrollY;
  let B;if(!st||y<=st.end||!lastB){B=anchor(sA,.68);if(st&&y>=st.start&&y<=st.end)lastB=B}else B=lastB;
  const t0=st?st.start-H*.55:0;let t=st?Math.min(1,Math.max(0,(y-t0)/Math.max(1,st.start-t0))):0;t=1-Math.pow(1-t,3);
@@ -1072,11 +1078,11 @@ const loop=()=>{const dt=Math.min(clk.getDelta(),.05),st=window.showST,y=scrollY
  const k=Math.abs(y-(loop.py??y))>H*.6?1:.25;loop.py=y;
  grp.position.x+=(tx-grp.position.x)*k;grp.position.y+=(ty-grp.position.y)*k;grp.scale.setScalar(grp.scale.x+(ts-grp.scale.x)*k);cv.style.opacity=op;
  if(target!==shown&&models[target]){if(models[target].userData.s<.05)models[target].userData.off=shown<0?-2.2:-1.2;shown=target}
- if(!still)spin+=dt*.45;
+ if(!still&&performance.now()>manualUntil)spin+=dt*.45;
  models.forEach((p,i)=>{if(!p)return;const u=p.userData,on=i===shown,goal=on?1:0;
   u.s+=(goal-u.s)*Math.min(1,dt*(still?60:on?4.5:10));if(!on&&u.s<.01)u.s=0;
   u.off+=(0-u.off)*Math.min(1,dt*3);p.visible=u.s>0;p.scale.setScalar(on?1-Math.pow(1-u.s,3):u.s);
-  p.children[0].rotation.y=spin+u.off;p.children[0].rotation.x=(MIN[i].tilt||0)+Math.sin(clk.elapsedTime*.5)*.2});
+  p.children[0].rotation.y=spin+manualRotation+u.off;p.children[0].rotation.x=(MIN[i].tilt||0)+Math.sin(clk.elapsedTime*.5)*.2});
  const tilt=matchMedia('(hover:hover)').matches?1:0;grp.rotation.y+=(mx*.5*tilt-grp.rotation.y)*.05;grp.rotation.x+=(my*.25*tilt-grp.rotation.x)*.05;
  if(op>0&&!document.hidden)R.render(scene,cam);requestAnimationFrame(loop)};loop();
 }
