@@ -390,6 +390,15 @@ header,main>section:not(.show),footer,.sheet,.bot,.fab,#eng,.ov>div{zoom:var(--z
 .show .minfo{background:var(--rc);border:1px solid var(--rb);border-radius:16px;padding:20px 22px;box-shadow:0 24px 60px -30px rgba(10,15,20,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .5s,border-color .5s}
 @media(max-width:860px){.show .minfo{padding:14px 16px;border-radius:14px}}
 @media(min-width:1500px){.show .minfo{max-width:calc(384px * var(--z,1));padding:calc(20px * var(--z,1)) calc(22px * var(--z,1))}}
+
+/* diagonal v3: a black half-plane rotating around the centre of the visible area.
+   Line runs corner to corner (bottom-left -> top-right under the header), then flips like a seesaw. */
+.dg i{left:50%;top:var(--py,50%);right:auto;bottom:auto;inset:auto;width:400vmax;height:200vmax;clip-path:none!important;transform:translate(-50%,-100%) rotate(calc(-1 * var(--a,30deg)));transform-origin:50% 100%;transition:transform .85s cubic-bezier(.77,0,.18,1)}
+.dg i{position:absolute;left:50%;top:var(--py,50%)}
+.show.dk .dg i{transform:translate(-50%,-100%) rotate(var(--a,30deg))}
+.dg i::after{display:none}
+@media(max-width:860px){.show .mlist li button{color:rgba(255,255,255,.3)}.show .mlist li.on button{color:#fff}}
+@media(prefers-reduced-motion:reduce){.dg i{transition:none}}
 .links a[aria-current],.sheet a[aria-current]{color:var(--g1)!important}
 body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!important}
 .crumb{display:flex;gap:8px;font-size:13px;color:var(--mut);margin-bottom:18px}.crumb a{color:var(--mut)}.crumb a:hover{color:var(--g1)}.dband .crumb,.dband .crumb a{color:#9fb0c4}
@@ -841,6 +850,8 @@ let cur=-1;const setMineral=i=>{window.curMin=i;if(i===cur)return;cur=i;$('#mine
 $('#mlist').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||!window.showST)return;const st=window.showST;scrollTo({top:st.start+(st.end-st.start)*((+b.dataset.m+.5)/N),behavior:'smooth'})});
 $('#mq').addEventListener('click',()=>{});
 
+/* ===== diagonal geometry ===== */
+{const sh=$('#minerals'),hd=document.getElementById('hd');const geo=()=>{const W=innerWidth,H=innerHeight,h=hd?hd.offsetHeight*(parseFloat(getComputedStyle(hd).zoom)||1):68;sh.style.setProperty('--a',(Math.atan((H-h)/W)*180/Math.PI).toFixed(2)+'deg');sh.style.setProperty('--py',(h+(H-h)/2).toFixed(1)+'px')};geo();addEventListener('resize',geo)}
 /* ===== GSAP ===== */
 if(window.gsap&&document.querySelector('#minerals')){gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
  
