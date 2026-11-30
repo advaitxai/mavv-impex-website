@@ -122,7 +122,7 @@ module.exports = async (req, res) => {
       const response = await fetch(process.env.N8N_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.assign({}, lead, { receivedAt: new Date().toISOString() })),
+        body: JSON.stringify(Object.assign({ type: 'lead' }, lead, { receivedAt: new Date().toISOString() })),
         signal: AbortSignal.timeout(5000),
       });
       result.n8nForwarded = response.ok;

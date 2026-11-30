@@ -67,6 +67,16 @@ module.exports = async (req, res) => {
   if (!msgs.some(m => m.role === 'user')) return res.status(200).json({ ok: true, stored: false });
 
   const content = (await aiSummary(msgs)) || plainSummary(msgs);
+  // Also send the summary to n8n (Google Sheets) when configured. Never blocks the response for long.
+  if (process.env.N8N_WEBHOOK_URL) {
+    try {
+      await fetch(process.env.N8N_WEBHOOK_URL, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'chat', conversationId: id, summary: content, messages: msgs.filter(m => m.role === 'user').length, receivedAt: new Date().toISOString() }),
+        signal: AbortSignal.timeout(4000),
+      });
+    } catch (e) { console.error('n8n chat forward failed:', e.message); }
+  }
   try {
     await insertRows('chat_messages', [{ id, conversation_id: id, role: 'assistant', content }], { upsert: true });
     return res.status(200).json({ ok: true, stored: true });
