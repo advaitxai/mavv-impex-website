@@ -72,6 +72,6 @@ module.exports = async (req, res) => {
     return res.status(200).json({ ok: true, stored: true });
   } catch (error) {
     console.error('Chat summary storage failed:', error.message);
-    return res.status(502).json({ error: 'Chat logging is temporarily unavailable.' });
+    return res.status(502).json({ error: 'Chat logging is temporarily unavailable.', detail: String(error.message).replace(/eyJ[\w.-]+/g, '[key]').slice(0, 300) });
   }
 };

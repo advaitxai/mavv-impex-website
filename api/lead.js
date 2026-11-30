@@ -59,7 +59,7 @@ module.exports = async (req, res) => {
       await insertRows('leads', [lead]);
       result.stored = true;
     } catch (error) {
-      console.error('Lead storage failed:', error.message);
+      console.error('Lead storage failed:', error.message); result.storeError = String(error.message).replace(/eyJ[\w.-]+/g, '[key]').slice(0, 300);
     }
     // Also keep the CRM table (mavv_leads) in step. Its source column only allows form / chat / callback.
     try {
@@ -67,7 +67,7 @@ module.exports = async (req, res) => {
       await insertRows('mavv_leads', [{ ...lead, source: src, proposal_status: 'pending' }]);
       result.stored = true;
     } catch (error) {
-      console.error('Lead storage failed:', error.message);
+      console.error('Lead storage failed:', error.message); result.storeError = String(error.message).replace(/eyJ[\w.-]+/g, '[key]').slice(0, 300);
     }
   }
 

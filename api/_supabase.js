@@ -4,7 +4,8 @@ async function insertRows(table, rows, opts = {}) {
   if (!configured()) return false;
   if (!/^[a-z_]+$/.test(table)) throw new Error('Invalid Supabase table name');
 
-  const base = process.env.SUPABASE_URL.replace(/\/+$/, '');
+  // accept the project URL with or without a trailing /rest/v1
+  const base = process.env.SUPABASE_URL.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
   const response = await fetch(base + '/rest/v1/' + table, {
     method: 'POST',
     headers: {
@@ -16,7 +17,11 @@ async function insertRows(table, rows, opts = {}) {
     body: JSON.stringify(rows),
   });
 
-  if (!response.ok) throw new Error('Supabase insert failed with status ' + response.status);
+  if (!response.ok) {
+    let detail = '';
+    try { detail = (await response.text()).slice(0, 300); } catch (e) {}
+    throw new Error('Supabase ' + table + ' insert failed (' + response.status + '): ' + detail);
+  }
   return true;
 }
 
