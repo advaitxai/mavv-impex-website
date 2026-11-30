@@ -791,7 +791,7 @@ const chatLog=[];let chatLogSent=0,chatLogIdle=null;
 const typedByVisitor=t=>!/^(Back to menu)$/.test(t);
 const queueChatLog=(role,content)=>{const c=String(content).slice(0,1000);if(role==='user'&&!typedByVisitor(c))return;chatLog.push({role,content:c});clearTimeout(chatLogIdle);chatLogIdle=setTimeout(flushChatLog,90000)};
 const flushChatLog=()=>{if(!M.chatLogEndpoint||chatLog.length===chatLogSent||!chatLog.some(m=>m.role==='user'))return;chatLogSent=chatLog.length;
- const body=JSON.stringify({conversationId,messages:chatLog.slice(-150)});
+ const body=JSON.stringify({conversationId,messages:chatLog.slice(-150),lead:Object.assign({},lead)});
  try{if(navigator.sendBeacon&&navigator.sendBeacon(M.chatLogEndpoint,new Blob([body],{type:'application/json'})))return}catch(e){}
  fetch(M.chatLogEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:true}).catch(()=>{chatLogSent=0})};
 addEventListener('pagehide',flushChatLog);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushChatLog()});

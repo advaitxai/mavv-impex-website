@@ -22,28 +22,42 @@ function plainSummary(msgs) {
   return 'Summary: Visitor chatted with the trade desk bot (' + user.length + ' messages).\nImportant questions / requirements:\n' + picks.map(t => '- ' + t.slice(0, 200)).join('\n');
 }
 
-async function aiSummary(msgs) {
+const FIELDS = ['name', 'company', 'phone', 'email', 'buyer', 'product', 'grade', 'qty', 'dest', 'request', 'meeting', 'questions', 'summary'];
+
+async function aiExtract(msgs) {
   if (!process.env.GROQ_API_KEY) return null;
-  const transcript = msgs.map(m => (m.role === 'user' ? 'Visitor: ' : 'Bot: ') + m.content).join('\n').slice(0, 8000);
-  const prompt = 'Summarise this website chat for a commodity trading sales team. Reply in English, plain text, exactly this format:\n' +
-    'Summary: <1-2 sentences: who the visitor seems to be and what they want>\n' +
-    'Important questions:\n- <each real question or requirement the visitor raised: commodity, grade, quantity, destination, price, terms>\n' +
-    'Lead details: <commodity / grade / quantity / destination / company if given, else "none">\n' +
-    'Skip greetings, menu taps and small talk. Do not invent anything.\n\nChat:\n' + transcript;
+  const transcript = msgs.map(m => (m.role === 'user' ? 'Visitor: ' : 'Bot: ') + m.content).join('\n').slice(0, 9000);
+  const prompt = 'Extract details from this commodity-trading website chat. Return ONLY a JSON object with these string keys ' +
+    '(use "" when not mentioned, never invent):\n' +
+    'name, company, phone, email, buyer (Manufacturer/Distributor/Importer/Trader/Other), product (commodity), grade (grade/specification), ' +
+    'qty (quantity with unit), dest (destination country/port), request (one of: Quote, Meeting, Callback, Information, Other), ' +
+    'meeting (requested meeting date/time if any), questions (the visitor\'s real questions, separated by " | "), ' +
+    'summary (1-2 sentence English summary of what the visitor wants).\n\nChat:\n' + transcript;
   for (const model of MODELS) {
     try {
       const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
         headers: { Authorization: 'Bearer ' + process.env.GROQ_API_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model, temperature: 0.2, max_tokens: 400, messages: [{ role: 'user', content: prompt }] }),
+        body: JSON.stringify({ model, temperature: 0, max_tokens: 600, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: prompt }] }),
       });
       if (!r.ok) continue;
       const j = await r.json();
-      const text = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
-      if (text && text.trim()) return text.trim().slice(0, 4000);
+      const o = JSON.parse(j.choices[0].message.content);
+      const out = {};
+      FIELDS.forEach(k => { out[k] = typeof o[k] === 'string' ? o[k].slice(0, 1000) : (o[k] == null ? '' : String(o[k]).slice(0, 1000)); });
+      return out;
     } catch (e) { /* try next model */ }
   }
   return null;
+}
+
+// Without AI: take the structured answers from the chat's quote flow and pick out the visitor's questions.
+function plainExtract(msgs, lead) {
+  const user = msgs.filter(m => m.role === 'user').map(m => m.content);
+  const qs = user.filter(t => /\?|price|rate|quote|meeting|call|book|ship|port|payment|sample|document|cif|fob/i.test(t)).slice(0, 8);
+  const all = user.join(' ');
+  const request = /meeting|book|appointment/i.test(all) ? 'Meeting' : (lead && lead.product) || /quote|price|rate/i.test(all) ? 'Quote' : /call/i.test(all) ? 'Callback' : 'Information';
+  return { name: '', company: '', phone: '', email: '', buyer: '', product: '', grade: '', qty: '', dest: '', request, meeting: '', questions: qs.join(' | '), summary: 'Visitor chatted with the trade desk bot (' + user.length + ' messages).' };
 }
 
 module.exports = async (req, res) => {
@@ -66,7 +80,12 @@ module.exports = async (req, res) => {
   // Nothing worth saving unless the visitor actually typed something.
   if (!msgs.some(m => m.role === 'user')) return res.status(200).json({ ok: true, stored: false });
 
-  const summary = (await aiSummary(msgs)) || plainSummary(msgs);
+  // Structured answers the visitor gave in the chat's quote flow are the most reliable source.
+  const flow = body.lead && typeof body.lead === 'object' ? body.lead : {};
+  const ai = (await aiExtract(msgs)) || plainExtract(msgs, flow);
+  const d = {};
+  FIELDS.forEach(k => { const v = flow[k]; d[k] = (typeof v === 'string' && v && !/^skip$/i.test(v)) ? v.slice(0, 500) : (ai[k] || ''); });
+  const summary = 'Summary: ' + (d.summary || '') + (d.questions ? '\nImportant questions:\n- ' + d.questions.split(' | ').join('\n- ') : '');
   // Full conversation (visitor + bot), so nothing typed in the chat is lost.
   const transcript = msgs.map(m => (m.role === 'user' ? 'Visitor: ' : 'Bot: ') + m.content).join('\n').slice(0, 30000);
   const content = summary + '\n\n--- Full chat ---\n' + transcript;
@@ -75,7 +94,7 @@ module.exports = async (req, res) => {
     try {
       await fetch(process.env.N8N_WEBHOOK_URL, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'chat', conversationId: id, summary, transcript, messages: msgs.filter(m => m.role === 'user').length, receivedAt: new Date().toISOString() }),
+        body: JSON.stringify(Object.assign({ type: 'chat', conversationId: id, summaryText: summary, transcript }, d, { messages: msgs.filter(m => m.role === 'user').length, receivedAt: new Date().toISOString() })),
         signal: AbortSignal.timeout(4000),
       });
     } catch (e) { console.error('n8n chat forward failed:', e.message); }
