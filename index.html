@@ -929,7 +929,7 @@ const bg=$('#burger'),sh=$('#sheet');bg.onclick=()=>{const o=sh.classList.toggle
 
 
 /* ===== HERO VIDEO: 1080p on wide screens, 720p on phones/tablets ===== */
-if(document.querySelector('#hvid')){const v=$('#hvid');const slow=()=>{v.playbackRate=.75};v.addEventListener('loadedmetadata',slow);v.addEventListener('play',slow);v.src=window.HERO_MOBILE?'assets/video/hero-mobile.mp4':(innerWidth*Math.min(devicePixelRatio||1,2)>1400&&!(navigator.connection&&navigator.connection.saveData))?'assets/video/hero-1080.mp4':'assets/video/hero.mp4';if(still()){v.removeAttribute('autoplay');v.pause()}else v.play().catch(()=>{});
+if(document.querySelector('#hvid')){const v=$('#hvid');const slow=()=>{v.playbackRate=.6};v.addEventListener('loadedmetadata',slow);v.addEventListener('play',slow);v.src=window.HERO_MOBILE?'assets/video/hero-mobile.mp4':(innerWidth*Math.min(devicePixelRatio||1,2)>1400&&!(navigator.connection&&navigator.connection.saveData))?'assets/video/hero-1080.mp4':'assets/video/hero.mp4';if(still()){v.removeAttribute('autoplay');v.pause()}else v.play().catch(()=>{});
  new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!still())v.play().catch(()=>{})}else v.pause()}).observe(v);}
 /* ===== SHOWCASE UI ===== */
 const N=MIN.length;$('#mlist').innerHTML=MIN.map((m,i)=>`<li style="--c:${m.c}"><button data-m="${i}">${m.n}</button></li>`).join('');$('#prog').innerHTML=MIN.map(()=>'<i></i>').join('');
