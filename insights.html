@@ -356,6 +356,11 @@ header,main>section:not(.show),footer,.sheet,.bot,.fab,#eng,.ov>div{zoom:var(--z
 /* hero copy sits higher: vertically centred, slightly above middle */
 .hero{align-items:center!important;padding-top:clamp(40px,5vh,72px)!important;padding-bottom:clamp(90px,14vh,150px)!important}
 @media(max-width:860px){.hero{padding-bottom:110px!important}}
+/* livelier hero: lighter overlay, richer video */
+.hvid{filter:saturate(1.28) contrast(1.08) brightness(1.06)}
+.hero::after{background:linear-gradient(90deg,rgba(9,17,28,.78) 0%,rgba(9,17,28,.45) 40%,rgba(9,17,28,0) 72%),linear-gradient(0deg,rgba(9,17,28,.45),transparent 35%)!important}
+.hero h1,.hero .lead{text-shadow:0 2px 24px rgba(0,0,0,.35)}
+@media(max-width:860px){.hero::after{background:linear-gradient(0deg,rgba(9,17,28,.9) 8%,rgba(9,17,28,.4) 55%,rgba(9,17,28,.08))!important}}
 .links a[aria-current],.sheet a[aria-current]{color:var(--g1)!important}
 body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!important}
 .crumb{display:flex;gap:8px;font-size:13px;color:var(--mut);margin-bottom:18px}.crumb a{color:var(--mut)}.crumb a:hover{color:var(--g1)}.dband .crumb,.dband .crumb a{color:#9fb0c4}
