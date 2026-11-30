@@ -301,7 +301,6 @@ html.ld-done .ld{display:none}
 @media (prefers-reduced-motion:reduce){.an-card::after,.an-steps::before{display:none}}
 
 .dprice{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:14px 16px;border:1px solid var(--bd);border-radius:12px;background:linear-gradient(135deg,rgba(183,134,63,.10),rgba(183,134,63,.02));margin:4px 0 8px}.dprice small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--g1);font-weight:600}.dprice b{font-size:24px;letter-spacing:-.02em}.dprice span{font-size:12px;color:var(--mut)}.dnote{font-size:12.5px!important;color:var(--mut)!important;margin-bottom:16px}
-.hero{padding-bottom:clamp(24px,3.2vw,48px)!important}@media(max-width:760px){.hero{padding-bottom:40px!important}}
 
 /* compact popups: no inner scrollbar on normal screens */
 .qbox{width:min(780px,100%);max-height:calc(100svh - 24px);scrollbar-width:thin}
@@ -340,6 +339,15 @@ header,main>section:not(.show),footer,.sheet,.bot,.fab,#eng,.ov>div{zoom:var(--z
 @media(min-width:600px) and (max-width:860px){.stage{width:min(62vw,40vh)}.minfo{max-width:580px}.minfo h3{font-size:26px}.minfo p{font-size:16px}.minfo .mb li{font-size:14.5px}.mlist li button{font-size:22px}.sgrid{padding-top:96px;gap:20px}}
 @media(max-width:380px){.mdl img{aspect-ratio:16/6}}
 .two>.crumb{margin-bottom:calc(-1 * clamp(14px,3vw,48px))}
+
+/* commodity strip directly under the hero, with the trust points as pills */
+.hero+.bt-strip,.hero~.bt-strip{padding:clamp(18px,2.4vw,30px) 0 clamp(22px,3vw,40px);background:#fff;border-bottom:1px solid var(--bd)}
+.bt-strip .bt-strip-cap{align-items:center;margin-bottom:16px}
+.bt-trust{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.bt-trust li{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border:1px solid var(--bd);border-radius:99px;background:linear-gradient(180deg,#fff,#f7f8fa);font-size:13px;font-weight:500;color:var(--fg);letter-spacing:0;white-space:nowrap;transition:border-color .3s,transform .3s}
+.bt-trust li:hover{border-color:rgba(183,134,63,.55);transform:translateY(-1px)}
+.bt-trust svg{width:17px;height:17px;stroke:var(--g1);flex:none}
+@media(max-width:860px){.bt-strip .bt-strip-cap{flex-direction:column;align-items:flex-start;gap:12px}.bt-trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.bt-trust li{white-space:normal;font-size:12.5px;line-height:1.25;border-radius:12px;padding:8px 10px}}
 .links a[aria-current],.sheet a[aria-current]{color:var(--g1)!important}
 body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!important}
 .crumb{display:flex;gap:8px;font-size:13px;color:var(--mut);margin-bottom:18px}.crumb a{color:var(--mut)}.crumb a:hover{color:var(--g1)}.dband .crumb,.dband .crumb a{color:#9fb0c4}
@@ -460,22 +468,6 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
   </div>
 </div></section>
 
-<section class="trust" aria-label="How we work with buyers"><ul id="trust"></ul></section>
-
-<section class="show" id="minerals" aria-label="Commodity showcase">
-  <div class="sgrid">
-    <ul class="mlist" id="mlist"></ul>
-    <div class="stage" id="showAnchor"><svg class="ring" viewBox="0 0 400 400" id="ring" aria-hidden="true"></svg></div>
-    <div class="minfo" id="minfo" aria-live="polite"><small id="mi"></small><h3 id="mn"></h3><p id="md"></p><ul class="mb" id="mb"></ul><div class="tags" id="mt"></div><button class="btn pri sm" id="mq">Request a quote</button></div>
-  </div>
-  <div class="prog" id="prog" aria-hidden="true"></div>
-</section>
-
-<section class="band" id="products" style="padding-top:0"><div class="wrap">
-  <div class="head rv"><div><span class="eyebrow">Commodities</span><h2>Every resource, <span class="metal">one supplier.</span></h2><p class="lead">Open any commodity for details, or request a quote with the product already filled in.</p></div><div class="cnav"><button id="cp" aria-label="Previous commodities">←</button><button id="cn" aria-label="Next commodities">→</button></div></div>
-  <div class="car"><div class="ctrack" id="track" tabindex="0" aria-label="Commodities, scroll sideways"></div></div>
-</div></section>
-
 <!-- ===== bt-strip: commodities & sectors marquee =====
      Place BETWEEN the Insights section and the final CTA (recommended), inside <main>.
      NOTE: MAVV has no verified client/partner logos yet, so these cells show what MAVV
@@ -483,7 +475,7 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
      (one <li class="bt-cell"> per logo, monochrome SVG) once they are verified and
      permission to display them has been confirmed. Keep both <ul> groups identical. -->
 <section class="bt-strip" aria-label="Commodities we trade and sectors we serve">
-  <p class="bt-strip-cap"><span>What we trade &amp; serve</span><span>Minerals · Metals · Energy · Agri-inputs</span></p>
+  <div class="bt-strip-cap"><span>What we trade &amp; serve</span><ul class="bt-trust" id="trust" aria-label="How we work with buyers"></ul></div>
   <div class="bt-marq">
     <div class="bt-track">
     <ul class="bt-group">
@@ -517,6 +509,21 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
     </div>
   </div>
 </section>
+
+
+<section class="show" id="minerals" aria-label="Commodity showcase">
+  <div class="sgrid">
+    <ul class="mlist" id="mlist"></ul>
+    <div class="stage" id="showAnchor"><svg class="ring" viewBox="0 0 400 400" id="ring" aria-hidden="true"></svg></div>
+    <div class="minfo" id="minfo" aria-live="polite"><small id="mi"></small><h3 id="mn"></h3><p id="md"></p><ul class="mb" id="mb"></ul><div class="tags" id="mt"></div><button class="btn pri sm" id="mq">Request a quote</button></div>
+  </div>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+</section>
+
+<section class="band" id="products" style="padding-top:0"><div class="wrap">
+  <div class="head rv"><div><span class="eyebrow">Commodities</span><h2>Every resource, <span class="metal">one supplier.</span></h2><p class="lead">Open any commodity for details, or request a quote with the product already filled in.</p></div><div class="cnav"><button id="cp" aria-label="Previous commodities">←</button><button id="cn" aria-label="Next commodities">→</button></div></div>
+  <div class="car"><div class="ctrack" id="track" tabindex="0" aria-label="Commodities, scroll sideways"></div></div>
+</div></section>
 
 <!-- ===== bt-cta: final call to action (replaces the old .cband section) ===== -->
 <section class="bt-cta" id="contact-cta" aria-labelledby="bt-cta-h">
