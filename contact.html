@@ -243,8 +243,8 @@ html.ld-done .ld{display:none}
 .bt-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#cfa463;margin-bottom:22px}
 .bt-eyebrow::before,.bt-eyebrow::after{content:"";width:18px;height:1px;background:currentColor;opacity:.7}
 .bt-cta h2{margin:0;color:#fff;font-weight:600;font-size:clamp(40px,7.2vw,104px);line-height:.98;letter-spacing:-.045em;max-width:12ch;text-wrap:balance}
-.bt-cta p{margin:clamp(18px,2vw,26px) 0 0;color:#a4b0bf;font-size:clamp(15.5px,1.3vw,18px);line-height:1.55;max-width:480px}
-.bt-cta-act{margin-top:clamp(28px,3.2vw,40px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.bt-cta p{margin:clamp(14px,1.7vw,22px) 0 0;color:#a4b0bf;font-size:clamp(15px,1.2vw,17px);line-height:1.5;max-width:560px}
+.bt-cta-act{margin-top:clamp(20px,2.5vw,32px);display:flex;flex-direction:column;align-items:center;gap:12px}
 .bt-btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid #d9a05a;background:#b7863f;color:#fff;font:600 13px/1 Geist,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,box-shadow .25s,transform .2s;box-shadow:0 0 0 0 rgba(217,160,90,0)}
 .bt-btn span{font-size:15px;letter-spacing:0;transition:transform .25s}
 .bt-btn:hover{background:#c39047;box-shadow:0 0 28px -4px rgba(217,160,90,.55)}.bt-btn:hover span{transform:translate(2px,-2px)}
@@ -329,7 +329,7 @@ html.ld-done .ld{display:none}
 @media(min-width:1500px){
 header,main>section:not(.show),footer,.sheet,.bot,.fab,#eng,.ov>div{zoom:var(--z,1)}
 .hero{min-height:min(calc(92vh / var(--z,1)),880px)}
-.bt-cta{min-height:clamp(560px,calc(88vh / var(--z,1)),900px)}
+.bt-cta{min-height:100svh;min-height:100dvh;padding-block:clamp(24px,4vh,48px)}
 .mdl,.qbox{max-height:calc(100svh / var(--z,1) - 32px)}
 .bot{height:min(580px,calc(100svh / var(--z,1) - 120px))}
 .sgrid{max-width:calc(1340px * var(--z,1));padding-top:calc(84px * var(--z,1));gap:calc(24px * var(--z,1))}
@@ -364,11 +364,13 @@ header,main>section:not(.show),footer,.sheet,.bot,.fab,#eng,.ov>div{zoom:var(--z
 @media(max-width:860px){.hero::after{background:linear-gradient(0deg,rgba(9,17,28,.9) 8%,rgba(9,17,28,.4) 55%,rgba(9,17,28,.08))!important}}
 .dprice{display:block!important;padding:12px 14px!important}
 .dp-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-.cur{display:flex;flex-wrap:wrap;gap:4px}
+.cur{display:flex;align-items:center;gap:4px}
 .cur button{all:unset;cursor:pointer;font:600 11.5px Geist,system-ui,sans-serif;letter-spacing:.03em;padding:4px 8px;border-radius:7px;border:1px solid var(--bd);color:var(--mut);background:#fff;transition:background .2s,color .2s,border-color .2s}
 .cur button:hover{border-color:var(--g1);color:var(--g1)}
 .cur button[aria-pressed="true"]{background:var(--g1);border-color:var(--g1);color:#fff}
 .cur button:focus-visible{outline:2px solid #cfa463;outline-offset:1px}
+.cur-more{position:relative}.cur-more summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:28px;height:26px;border:1px solid var(--bd);border-radius:7px;color:var(--mut);font-size:19px;line-height:1;background:#fff}.cur-more summary::-webkit-details-marker{display:none}.cur-more summary:hover,.cur-more[open] summary{border-color:var(--g1);color:var(--g1)}.cur-more .cur-menu{position:absolute;z-index:8;right:0;top:calc(100% + 6px);display:grid;grid-template-columns:repeat(2,auto);gap:4px;padding:7px;background:#fff;border:1px solid var(--bd);border-radius:10px;box-shadow:0 10px 28px rgba(15,24,36,.16)}
+.mdl img.detail-image{cursor:zoom-in}.mdl img.detail-image:hover{filter:brightness(.94)}
 .dp-val b{font-size:24px;letter-spacing:-.02em;display:block;line-height:1.2}.dp-val b i{font-style:normal;font-size:14px;font-weight:500;color:var(--mut)}
 .dp-val em{font-style:normal;font-size:12.5px;color:var(--mut);display:block;margin-top:2px}
 .dprice>span{display:block;font-size:11.5px;color:var(--mut);margin-top:6px}
@@ -644,7 +646,7 @@ window.MIN=MIN;
 $('#trust').innerHTML=[['pin','Trade desk based in India'],['globe','Buyers served worldwide'],['doc','Export documentation support'],['chat','Direct line on WhatsApp']].map(t=>`<li>${icon(IC[t[0]])}${t[1]}</li>`).join('');
 $('#whyg').innerHTML=[['layers','Reliable commodity sourcing','We match your requirement with suitable supply and share the details before you commit.'],['shield','Quality-focused trading','Specifications and inspection options are discussed upfront for every order.'],['price','Competitive market pricing','Quotes reflect current market conditions, your quantity and your delivery terms.'],['chat','Responsive trade support','One trade desk on WhatsApp, phone and email, from first enquiry to delivery.']]
  .map(w=>`<div class="card rv"><div class="ico">${icon(IC[w[0]])}</div><h3>${w[1]}</h3><p>${w[2]}</p></div>`).join('');
-const card=(p,i,dup)=>`<article class="card pc"${dup?' aria-hidden="true"':''} data-i="${i}"><div class="pimg"><img src="${p.img}" alt="${dup?'':p.n}" loading="lazy" draggable="false"><em>${p.cat}</em><div class="pact"><button class="btn out sm" data-detail="${i}"${dup?' tabindex="-1"':''}>View details</button><button class="btn pri sm" data-quote="${p.n}"${dup?' tabindex="-1"':''}>Request quote</button></div></div><div class="pb"><h3>${p.n}</h3><p>${p.d}</p><div class="tags">${p.apps.map(a=>`<span>${a}</span>`).join('')}</div></div></article>`;
+const card=(p,i,dup)=>`<article class="card pc"${dup?' aria-hidden="true"':''} data-i="${i}"><div class="pimg"><img src="${p.img}" alt="${dup?'':p.n}"${dup?' tabindex="-1"':' loading="lazy"'} draggable="false"><em>${p.cat}</em><div class="pact"><button class="btn out sm" data-detail="${i}"${dup?' tabindex="-1"':''}>View details</button><button class="btn pri sm" data-quote="${p.n}"${dup?' tabindex="-1"':''}>Request quote</button></div></div><div class="pb"><h3>${p.n}</h3><p>${p.d}</p><div class="tags">${p.apps.map(a=>`<span>${a}</span>`).join('')}</div></div></article>`;
 $('#track').innerHTML=PROD.map((p,i)=>card(p,i,0)).join('')+PROD.map((p,i)=>card(p,i,1)).join('');
 const QNAMES=[...new Set(PROD.map(p=>p.n).concat(['Coking coal','Millberry copper','Copper ore']))];
 $('#psel').innerHTML='<option value="">Select a commodity</option>'+QNAMES.map(n=>`<option>${n}</option>`).join('')+'<option>Other</option>';
@@ -677,15 +679,15 @@ const openModal=html=>{lastFocus=document.activeElement;mbox.innerHTML='<button 
 const closeModal=()=>{mov.classList.remove('on');lastFocus&&lastFocus.focus&&lastFocus.focus();Eng.resume()};
 mov.addEventListener('click',e=>{if(e.target===mov||e.target.closest('.x')||e.target.closest('[data-close]'))closeModal()});
 /* ===== DEMO PRICES: currency switcher (indicative demo rates, not live) ===== */
-const FX={USD:{r:1,l:'en-US',f:'US dollar'},INR:{r:88,l:'en-IN',f:'Indian rupee'},AUD:{r:1.53,l:'en-US',f:'Australian dollar'},EUR:{r:.92,l:'en-IE',f:'Euro'},GBP:{r:.78,l:'en-GB',f:'British pound'},AED:{r:3.67,l:'en-AE',f:'UAE dirham'},CNY:{r:7.2,l:'en-US',f:'Chinese yuan'},JPY:{r:150,l:'en-US',f:'Japanese yen'}};
-let CUR=(()=>{try{return localStorage.getItem('mavvCur')||'USD'}catch(e){return 'USD'}})();if(!FX[CUR])CUR='USD';
+const FX={INR:{r:88,l:'en-IN',f:'Indian rupee'},USD:{r:1,l:'en-US',f:'US dollar'},AUD:{r:1.53,l:'en-US',f:'Australian dollar'},EUR:{r:.92,l:'en-IE',f:'Euro'},GBP:{r:.78,l:'en-GB',f:'British pound'},AED:{r:3.67,l:'en-AE',f:'UAE dirham'},CNY:{r:7.2,l:'en-US',f:'Chinese yuan'},JPY:{r:150,l:'en-US',f:'Japanese yen'}};
+let CUR=(()=>{try{return localStorage.getItem('mavvCur')||'INR'}catch(e){return 'INR'}})();if(!FX[CUR])CUR='INR';
 const money=(usd,c,compact)=>{const x=FX[c];if(compact&&c==='INR')return '₹'+new Intl.NumberFormat('en-IN',{maximumFractionDigits:0}).format(usd*x.r/1e7)+' crore';return new Intl.NumberFormat(x.l,{style:'currency',currency:c,maximumFractionDigits:compact?1:0,notation:compact?'compact':'standard'}).format(usd*x.r)};
 const priceInner=p=>`<b>${money(p.usd,CUR)} <i>/ ${p.unit}</i></b>${p.perMT?`<em>≈ ${money(p.usd*p.perMT,CUR,true)} per MT</em>`:''}`;
-const priceBlock=p=>`<div class="dprice"><div class="dp-top"><small>Indicative price · demo</small><div class="cur" role="group" aria-label="Currency">${Object.keys(FX).map(c=>`<button type="button" data-cur="${c}" aria-pressed="${c===CUR}" title="${FX[c].f}">${c}</button>`).join('')}</div></div><div class="dp-val" id="dpv">${priceInner(p)}</div><span>CIF / FOB terms vary · demo exchange rates</span></div><p class="dnote">Demo figure for illustration only. It is not an offer. Live pricing depends on grade, quantity, destination port and market on the day, and is confirmed by our trade desk.</p>`;
-let curProd=null;document.addEventListener('click',e=>{const b=e.target.closest('[data-cur]');if(!b||!curProd)return;CUR=b.dataset.cur;try{localStorage.setItem('mavvCur',CUR)}catch(_){}
+const priceBlock=p=>`<div class="dprice"><div class="dp-top"><small>Indicative price &middot; demo</small><div class="cur" role="group" aria-label="Currency"><button type="button" data-cur="INR" aria-pressed="${CUR==='INR'}" title="${FX.INR.f}">INR</button><button type="button" data-cur="USD" aria-pressed="${CUR==='USD'}" title="${FX.USD.f}">USD</button><details class="cur-more"><summary aria-label="More currencies" title="More currencies">&hellip;</summary><div class="cur-menu">${Object.keys(FX).filter(c=>!['INR','USD'].includes(c)).map(c=>`<button type="button" data-cur="${c}" aria-pressed="${c===CUR}" title="${FX[c].f}">${c}</button>`).join('')}</div></details></div></div><div class="dp-val" id="dpv">${priceInner(p)}</div><span>CIF / FOB terms vary &middot; demo exchange rates</span></div><p class="dnote">Demo figure for illustration only. It is not an offer. Live pricing depends on grade, quantity, destination port and market on the day, and is confirmed by our trade desk.</p>`;
+let curProd=null;document.addEventListener('click',e=>{const b=e.target.closest('[data-cur]');if(!b||!curProd)return;CUR=b.dataset.cur;b.closest('.cur-more')?.removeAttribute('open');try{localStorage.setItem('mavvCur',CUR)}catch(_){}
  document.querySelectorAll('[data-cur]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cur===CUR));const v=document.getElementById('dpv');if(v){v.innerHTML=priceInner(curProd);v.animate([{opacity:.2,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'})}M.track('currency',{c:CUR})});
 const openDetail=i=>{curProd=PROD[i];const p=PROD[i];store.set('lastProduct',p.n);M.track('view_details',{product:p.n});
- openModal(`<img src="${p.img}" alt="${p.n}"><div class="mb"><span class="eyebrow" style="margin:0">${p.cat}</span><h3>${p.n}</h3><p>${p.long}</p><div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px">${p.apps.map(a=>`<span style="font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--bd);color:var(--mut)">${a}</span>`).join('')}</div>${p.usd?priceBlock(p):''}<div class="cta"><button class="btn pri" data-quote="${p.n}" data-close>Request a quote</button><button class="btn out" data-chatp="${p.n}" data-close>Ask the trade desk</button></div></div>`);
+ openModal(`<img class="detail-image" src="${p.img}" alt="${p.n}" data-image="${i}" role="button" tabindex="0" aria-label="Open a larger image of ${p.n}"><div class="mb"><span class="eyebrow" style="margin:0">${p.cat}</span><h3>${p.n}</h3><p>${p.long}</p><div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px">${p.apps.map(a=>`<span style="font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--bd);color:var(--mut)">${a}</span>`).join('')}</div>${p.usd?priceBlock(p):''}<div class="cta"><button class="btn pri" data-quote="${p.n}" data-close>Request a quote</button><button class="btn out" data-chatp="${p.n}" data-close>Ask the trade desk</button></div></div>`);
  Eng.flag('product',p.n)};
 $('#ins').addEventListener('click',e=>{const b=e.target.closest('[data-art]');if(!b)return;const a=ART[+b.dataset.art];M.track('read_article',{title:a[2]});
  openModal(`<img src="${a[1]}" alt=""><div class="mb"><time style="font-size:13px;color:var(--mut2)">${a[0]}</time><h3>${a[2]}</h3>${a[3].map(p=>`<p>${p}</p>`).join('')}<button class="btn pri" data-quote data-close>Request a quote →</button></div>`)});
@@ -796,12 +798,7 @@ const Eng=(()=>{const box=$('#eng');let active=null,lastAt=0,paused=false,stoppe
    e.target.querySelector('.x').onclick=()=>close('done');e.target.querySelector('a').onclick=()=>{markLead();setTimeout(()=>close('done'),500)}})});
  let bottom=false;const unlocked=()=>Date.now()-t0>=E.unlockAfter&&(!E.unlockAtBottom||bottom);
  addEventListener('scroll',()=>{const p=scrollY/(document.documentElement.scrollHeight-innerHeight);if(p>E.scrollAt)scrolled=true;if(p>.97)bottom=true},{passive:true});
- document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<8&&unlocked()&&matchMedia('(hover:hover)').matches&&Date.now()-t0>8000&&ok('exit')&&!active&&!paused&&!bot.classList.contains('on')){V2.exit()}});
- const tick=()=>{box.style.display=inShow()?'none':'';if(blocked()||!unlocked())return;const el=Date.now()-t0;if(Date.now()-lastAt<E.minGap&&lastAt)return;
-  if(prodFlag&&ok('product'))return V2.product();
-  if(el>E.welcomeAfter&&ok('welcome'))return V2.welcome();
-  if(el>E.callbackAfter&&ok('callback'))return V2.callback();
-  if(scrolled&&ok('scroll'))return V2.scroll()};
+ const tick=()=>{box.style.display=inShow()?'none':''};
  setInterval(tick,1000);
  return{pause(){paused=true},resume(){paused=false;lastAt=Date.now()},hide(){if(active)close('auto')},stopLeads(){stopped=true;if(active&&LEADS.concat('welcome').includes(active))close('auto')},
   flag(k,p){if(k==='product'){setTimeout(()=>{prodFlag=p},E.productAfter)}}};})();
