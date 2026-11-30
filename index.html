@@ -590,7 +590,7 @@ html.ld-done .ld{display:none}
 /* ===== CONFIG: contact, engagement timings, integration points ===== */
 window.MAVV={
  contact:{wa:'917303613057',phone:'+91 73036 13057',email:'v.sabharwal0908@gmail.com'},
- engage:{welcomeAfter:10000,callbackAfter:28000,scrollAt:.5,productAfter:2500,minGap:15000,exitDays:7,dismissDays:1},
+ engage:{unlockAfter:35000,unlockAtBottom:true,welcomeAfter:10000,callbackAfter:28000,scrollAt:.5,productAfter:2500,minGap:15000,exitDays:7,dismissDays:1},
  /* INTEGRATION: set to your form endpoint (e.g. n8n webhook) when the site is hosted on your domain */
  leadEndpoint:'/api/lead',
  /* INTEGRATION: Groq-powered trade desk agent (serverless /api/chat). Falls back to the scripted flow if unavailable. */
@@ -793,9 +793,10 @@ const Eng=(()=>{const box=$('#eng');let active=null,lastAt=0,paused=false,stoppe
   M.submitLead({...d,source:'callback'}).then(()=>{markLead();e.target.innerHTML='<h4>Thank you</h4><p>Our trade desk will call you back shortly.</p>';setTimeout(()=>close('done'),3500)})
   .catch(()=>{e.target.innerHTML=`<button type="button" class="x" aria-label="Close">×</button><h4>One last step</h4><p>Send your callback request on WhatsApp to complete it.</p><a class="btn wab sm" style="width:100%" target="_blank" rel="noopener" href="${waLink(`Callback request – MAVV Impex\nName: ${d.name}\nPhone: ${d.phone}\nCompany: ${d.company||'-'}`)}">Send on WhatsApp →</a>`;
    e.target.querySelector('.x').onclick=()=>close('done');e.target.querySelector('a').onclick=()=>{markLead();setTimeout(()=>close('done'),500)}})});
- addEventListener('scroll',()=>{const p=scrollY/(document.documentElement.scrollHeight-innerHeight);if(p>E.scrollAt)scrolled=true},{passive:true});
- document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<8&&matchMedia('(hover:hover)').matches&&Date.now()-t0>8000&&ok('exit')&&!active&&!paused&&!bot.classList.contains('on')){V2.exit()}});
- const tick=()=>{box.style.display=inShow()?'none':'';if(blocked())return;const el=Date.now()-t0;if(Date.now()-lastAt<E.minGap&&lastAt)return;
+ let bottom=false;const unlocked=()=>Date.now()-t0>=E.unlockAfter&&(!E.unlockAtBottom||bottom);
+ addEventListener('scroll',()=>{const p=scrollY/(document.documentElement.scrollHeight-innerHeight);if(p>E.scrollAt)scrolled=true;if(p>.97)bottom=true},{passive:true});
+ document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<8&&unlocked()&&matchMedia('(hover:hover)').matches&&Date.now()-t0>8000&&ok('exit')&&!active&&!paused&&!bot.classList.contains('on')){V2.exit()}});
+ const tick=()=>{box.style.display=inShow()?'none':'';if(blocked()||!unlocked())return;const el=Date.now()-t0;if(Date.now()-lastAt<E.minGap&&lastAt)return;
   if(prodFlag&&ok('product'))return V2.product();
   if(el>E.welcomeAfter&&ok('welcome'))return V2.welcome();
   if(el>E.callbackAfter&&ok('callback'))return V2.callback();
