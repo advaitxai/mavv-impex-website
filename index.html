@@ -385,6 +385,8 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
 .ccard{padding:28px}.ccard h3{margin-bottom:10px}.ccard ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:12px}.ccard li{display:flex;flex-direction:column;font-size:15px}.ccard li small{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.ccard li a{color:var(--fg);font-weight:600}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+
+  <link rel="stylesheet" href="assets/monica-widget.css">
 </head>
 <body>
 <!-- MAVV loader: paste right after <body> -->
@@ -624,6 +626,11 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
 <div class="ov" id="mov" role="dialog" aria-modal="true" aria-label="Details"><div class="mdl" id="mbox"></div></div>
 <div class="ov" id="qov" role="dialog" aria-modal="true" aria-label="Request a quote"><div class="qbox" id="qbox"><button class="x" id="qx" aria-label="Close">×</button></div></div>
 
+<button class="monica-trigger" id="monicaTrigger" type="button" aria-expanded="false" aria-controls="monicaPanel" aria-label="Talk to Monica, your AI Commodity Specialist, available 24/7"><span class="monica-photo-wrap"><img class="monica-photo" src="assets/monica-indian.webp" alt="Monica, MAVV AI Commodity Specialist"><i class="monica-online" aria-hidden="true"></i></span><span class="monica-trigger-copy"><strong>Talk to Monica</strong><small>Your AI Commodity Specialist &#183; 24/7</small></span></button>
+<section class="monica-panel" id="monicaPanel" role="dialog" aria-modal="false" aria-labelledby="monicaTitle" aria-hidden="true">
+ <header class="monica-panel-head"><span class="monica-photo-wrap"><img class="monica-photo" src="assets/monica-indian.webp" alt=""><i class="monica-online" aria-hidden="true"></i></span><div><strong id="monicaTitle">Talk to Monica</strong><small>Your AI Commodity Specialist &#183; 24/7</small><div class="monica-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><button class="monica-close" id="monicaClose" type="button" aria-label="Close Monica panel">&times;</button></header>
+ <form class="monica-form" id="monicaForm"><p>Leave your details and Monica will call you about your enquiry.</p><label class="monica-field">Your name<input id="monicaName" name="name" autocomplete="name" maxlength="120" required></label><label class="monica-field">Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" minlength="8" maxlength="40" placeholder="+91 98765 43210" required></label><label class="monica-consent"><input name="consent" type="checkbox" required><span>I agree that MAVV Impex may call me about this enquiry.</span></label><div class="monica-steps" aria-hidden="true"><span>Connecting</span><span>Calling</span><span>Call Completed / Failed</span></div><div class="monica-captcha" id="monicaCaptcha"></div><p class="monica-status" id="monicaStatus" data-state="idle" role="status" aria-live="polite"></p><label class="monica-honey" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><button class="monica-submit" id="monicaSubmit" type="submit">Request a Call <span aria-hidden="true">&#8594;</span></button></form>
+</section>
 <button class="fab" id="fab" aria-label="Open MAVV Trade Desk chat" aria-expanded="false" aria-controls="bot"><svg width="28" height="28" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.1-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg><span class="dot"></span></button>
 <div class="bot" id="bot" role="dialog" aria-label="MAVV Trade Desk">
   <div class="bh"><div class="av"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="none" stroke="#e9c46f" stroke-width="2"/><path d="M9 21V11l7 6 7-6v10" fill="none" stroke="#e9c46f" stroke-width="2" stroke-linejoin="round"/></svg></div><div><b style="font-size:15px">MAVV Trade Desk</b><small>Online · team replies on WhatsApp</small></div><button id="bx" aria-label="Close chat">×</button></div>
@@ -789,14 +796,14 @@ let ai=null;const hist=[];
 const askAI=async(q,context='')=>{if(ai===false||!M.aiEndpoint)throw 0;hist.push({role:'user',content:context?`${context}\nVisitor message: ${q}`:q});
  const r=await fetch(M.aiEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-12)})});
  if(!r.ok){hist.pop();if(r.status===404||r.status===405)ai=false;throw 0}const j=await r.json();if(!j.reply){hist.pop();throw 0}ai=true;hist.push({role:'assistant',content:j.reply});return j.reply};
-const renderAI=txt=>{const acts=[];txt=txt.replace(/\[\[QUOTE:\s*([^\]]*)\]\]/gi,(_,p)=>{acts.push(['quote',p.trim()]);return ''}).replace(/\[\[WHATSAPP\]\]/gi,()=>{acts.push(['wa']);return ''}).trim();
- add(txt,'b');acts.forEach(a=>{if(a[0]==='quote'){const b=document.createElement('button');b.className='btn pri sm';b.style.alignSelf='flex-start';b.textContent='Request a quote'+(a[1]?' for '+a[1]:'')+' →';b.onclick=()=>openQuote(a[1]);msgs.appendChild(b)}else addLink(waLink('Hello MAVV Impex, I was chatting on your website and would like to speak with the trade desk.'),'Continue on WhatsApp →')});
+const renderAI=(txt,allowWhatsApp=false)=>{const acts=[];txt=txt.replace(/\[\[QUOTE:\s*([^\]]*)\]\]/gi,(_,p)=>{acts.push(['quote',p.trim()]);return ''}).replace(/\[\[WHATSAPP\]\]/gi,()=>{acts.push(['wa']);return ''}).trim();
+ add(txt,'b');acts.forEach(a=>{if(a[0]==='quote'){const b=document.createElement('button');b.className='btn pri sm';b.style.alignSelf='flex-start';b.textContent='Request a quote'+(a[1]?' for '+a[1]:'')+' →';b.onclick=()=>openQuote(a[1]);msgs.appendChild(b)}else if(allowWhatsApp)addLink(waLink('Hello MAVV Impex, I was chatting on your website and would like to speak with the trade desk.'),'Continue on WhatsApp →')});
  msgs.scrollTop=msgs.scrollHeight;opts(['Request a quote','Talk to a person'])};
 const resumeQuoteStep=()=>{if(!flow)return;const q=QF[flow.i];if(q)say(`To continue your quote request: ${q[1]}`,q[2]&&q[2]())};
 const think=async(q,resumeFlow=false)=>{opts();const ty=document.createElement('div');ty.className='m b typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;
- try{const context=resumeFlow&&flow?`The visitor is filling a quote request. Answer their question or objection briefly and helpfully. Do not advance, restart, or fill any quote fields. After your answer, the website will repeat this pending question: ${QF[flow.i][1]}`:'';const a=await askAI(q,context);ty.remove();renderAI(a);if(resumeFlow)resumeQuoteStep();M.track('ai_answer',{})}
+ try{const context=resumeFlow&&flow?`The visitor is filling a quote request. Answer their question or objection briefly and helpfully. Do not advance, restart, or fill any quote fields. After your answer, the website will repeat this pending question: ${QF[flow.i][1]}`:'';const a=await askAI(q,context);ty.remove();renderAI(a,requestsHuman(q));if(resumeFlow)resumeQuoteStep();M.track('ai_answer',{})}
  catch(e){ty.remove();const k=KB[q];if(k){add(k,'b');opts(PRE.filter(p=>p!==q).slice(0,2).concat(['Request a quote']));if(resumeFlow)resumeQuoteStep()}
-  else say(`Thanks for your message. For anything specific, our team can help directly on WhatsApp or at ${C.phone}.`,['Request a quote','Back to menu'],()=>{addLink(waLink('Hello MAVV Impex, '+q),'Open WhatsApp');if(resumeFlow)resumeQuoteStep()})}};
+  else say(`Thanks for your message. For anything specific, our team can help directly at ${C.phone}.`,['Request a quote','Talk to a person'],()=>{if(resumeFlow)resumeQuoteStep()})}};
 const QF=[['product','Which commodity do you need?',()=>PROD.map(p=>p.n).concat('Other')],['qty','What quantity do you need?',()=>['Under 25 MT','25–100 MT','100–500 MT','500+ MT','Not sure yet']],['dest','Which destination country or port?'],
  ['buyer','Which best describes your business?',()=>['Manufacturer','Distributor','Importer','Trader','Other']],['name','Your full name?'],['company','Company name?'],['email','Your business email?',null,V.email],['phone','Phone / WhatsApp number with country code?',null,V.phone],['grade','Any grade, specification or other requirement? Type "skip" if none.']];
 const startQuote=(pre={})=>{lead={...pre};flow={i:0};M.track('chat_quote_start',pre);next()};
@@ -807,6 +814,7 @@ const finish=()=>{flow=null;const d={product:lead.product,qty:lead.qty,dest:lead
   catch(e){say('Tap below to send it to our trade desk on WhatsApp. Your details are already filled in.',['Back to menu'],()=>addLink(waLink(leadText(d,'chat')),'Send on WhatsApp →',()=>{markLead();M.track('wa_handoff',{source:'chat'})}))}})};
 const menu=()=>{flow=null;say('What would you like to know? Pick a question or type your own.',PRE.concat(['Talk to a person']))};
 const sideMessage=v=>/\?|\b(?:price|pricing|expensive|cheap|cost|rate|quote|specs?|specification|availability|stock|sample|inspection|certificate|documents?|payment|shipping|delivery|incoterms?|minimum|moq|why|how|what|can you|do you|is it|too high|negotiate|discount)\b/i.test(v);
+const requestsHuman=q=>{const v=q.toLowerCase();if(/\b(no|not|dont|don't|stop|never)\s+(?:talk|contact|call|message)\b/.test(v))return false;return /\b(talk|speak|call|phone|human|person|agent|sales|whatsapp|contact)\b/.test(v)};
 const reply=v=>{add(v,'u');
  if(flow){if(sideMessage(v))return think(v,true);const q=QF[flow.i];if(q[3]){const r=q[3](v);if(r!==true)return say(r)}lead[q[0]]=v;flow.i++;return next()}
  switch(v){case 'Back to menu':return menu();
@@ -1140,5 +1148,7 @@ const loop=()=>{const dt=Math.min(clk.getDelta(),.05),st=window.showST,y=scrollY
  if(op>0&&!document.hidden){R.render(scene,cam);loop.n=(loop.n||0)+1;loop.acc=(loop.acc||0)+dt;if(loop.n>=40){if(loop.acc/loop.n>.028&&DPR>1){DPR=Math.max(1,DPR-.25);R.setPixelRatio(DPR);size()}loop.n=0;loop.acc=0}}requestAnimationFrame(loop)};loop();
 }
 </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="assets/monica-widget.js"></script>
 </body>
 </html>
