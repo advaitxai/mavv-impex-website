@@ -202,7 +202,7 @@ html.ld-done .ld{display:none}
    ===================================================================== */
 
 /* ---------- bt-strip: thin bordered marquee of commodity cells ---------- */
-.bt-strip{position:relative;z-index:2;background:var(--bg,#f3f5f8);padding:clamp(18px,2vw,28px) 0 clamp(20px,2.2vw,30px);--bt-cell:clamp(148px,13vw,200px);--bt-ico:#8a94a3}
+.bt-strip{position:relative;z-index:2;background:var(--bg,#f3f5f8);padding:clamp(18px,2vw,28px) 0;--bt-cell:clamp(148px,13vw,200px);--bt-ico:#8a94a3}
 .bt-strip-cap{max-width:1240px;margin:0 auto 10px;padding:0 var(--pad,max(5vw,16px));display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;font-size:13px;color:var(--mut2,#7d8898);letter-spacing:.02em}
 .bt-strip-cap span:first-child{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--g1,#a8772f)}
 .bt-strip-cap span:first-child::before{content:"";width:18px;height:1px;background:currentColor}
@@ -348,8 +348,8 @@ header,main>section:not(.show),footer,.sheet,.bot,.fab,#eng,.ov>div{zoom:var(--z
 .qr{padding:6px 12px 8px;gap:5px}.qr button{font-size:13px;padding:6px 11px;min-height:32px}
 @media(min-width:1500px){.bot{height:min(470px,calc(100svh / var(--z,1) - 120px))}}
 
-/* breathing room between the showcase and the commodities carousel */
-#products{padding-top:clamp(64px,8vw,120px)!important}
+/* even spacing around the ticker before the commodities carousel */
+#products{padding-top:0!important}
 .show .sgrid{padding-bottom:76px}
 .show .prog{bottom:28px}
 @media(max-width:860px){.show .sgrid{padding-bottom:64px}}
