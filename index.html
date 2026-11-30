@@ -389,6 +389,7 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 
   <link rel="stylesheet" href="assets/monica-widget.css">
+  <link rel="stylesheet" href="assets/masked-heading.css">
 </head>
 <body>
 <!-- MAVV loader: paste right after <body> -->
@@ -495,9 +496,9 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
 <div class="sheet" id="sheet"><a href="about.html">About us</a><div class="sheet-sub" aria-label="More about MAVV"><a href="industries.html">Industries</a><a href="process.html">Trading process</a><a href="documentation.html">Documentation</a><a href="faq.html">FAQ</a><a href="insights.html">Insights</a></div><a href="#products">Commodities</a><a href="contact.html">Contact</a><button class="btn wab" data-chat>Chat with our trade desk</button></div>
 
 <main>
-<section class="hero" id="top" aria-label="Introduction"><div class="slides" aria-hidden="true"><video id="hvid" class="hvid" autoplay muted loop playsinline preload="auto"></video><script>(function(){var v=document.getElementById('hvid'),m=innerWidth<=860&&innerHeight>innerWidth;window.HERO_MOBILE=m;v.poster=m?'assets/img/hero-mobile-poster.webp':'assets/img/hero-poster.webp'})()</script></div><div class="hin">
+<section class="hero" id="top" aria-label="Introduction"><div class="sigwrap" data-signal-map aria-hidden="true"></div><div class="slides" aria-hidden="true"><video id="hvid" class="hvid" autoplay muted loop playsinline preload="auto"></video><script>(function(){var v=document.getElementById('hvid'),m=innerWidth<=860&&innerHeight>innerWidth;window.HERO_MOBILE=m;v.poster=m?'assets/img/hero-mobile-poster.webp':'assets/img/hero-poster.webp'})()</script></div><div class="hin">
   <div class="txt">
-    <h1><span class="hl">Connecting global markets.</span> <span class="hl metal">Delivering valuable resources.</span></h1>
+    <h1 data-masked-heading data-src="#hvid" data-fill-scale="1.3" data-parallax="34" data-spotlight data-spotlight-radius="180" data-outline><span class="hl">Connecting global markets.</span> <span class="hl metal">Delivering valuable resources.</span></h1>
     <p class="lead hi">MAVV Impex sources and trades gold, copper, coal, aluminium, sulphur, urea and other commodities for manufacturers, importers and bulk buyers worldwide.</p>
     <div class="cta hi"><button class="btn pri" data-quote>Request a quote →</button><a class="btn out" href="#products">Explore commodities</a></div>
   </div>
@@ -799,19 +800,23 @@ const askAI=async(q,context='')=>{if(ai===false||!M.aiEndpoint)throw 0;hist.push
  const r=await fetch(M.aiEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-12)})});
  if(!r.ok){hist.pop();if(r.status===404||r.status===405)ai=false;throw 0}const j=await r.json();if(!j.reply){hist.pop();throw 0}ai=true;hist.push({role:'assistant',content:j.reply});return j.reply};
 const renderAI=(txt,allowWhatsApp=false)=>{const acts=[];txt=txt.replace(/\[\[QUOTE:\s*([^\]]*)\]\]/gi,(_,p)=>{acts.push(['quote',p.trim()]);return ''}).replace(/\[\[WHATSAPP\]\]/gi,()=>{acts.push(['wa']);return ''}).trim();
- add(txt,'b');acts.forEach(a=>{if(a[0]==='quote'){const b=document.createElement('button');b.className='btn pri sm';b.style.alignSelf='flex-start';b.textContent='Request a quote'+(a[1]?' for '+a[1]:'')+' →';b.onclick=()=>openQuote(a[1]);msgs.appendChild(b)}else if(allowWhatsApp)addLink(waLink('Hello MAVV Impex, I was chatting on your website and would like to speak with the trade desk.'),'Continue on WhatsApp →')});
- msgs.scrollTop=msgs.scrollHeight;opts(['Request a quote','Talk to a person'])};
+ add(txt,'b');let qp=null;acts.forEach(a=>{if(a[0]==='quote'){qp=a[1]||''}else if(allowWhatsApp)addLink(waLink('Hello MAVV Impex, I was chatting on your website and would like to speak with the trade desk.'),'Continue on WhatsApp →')});
+ msgs.scrollTop=msgs.scrollHeight;const pm=matchProd(qp)||matchProd(renderAI.q||'');if((qp!==null||pm)&&!flow){startQuote(pm?{product:pm}:{});return}opts(['Request a quote','Talk to a person'])};
 const resumeQuoteStep=()=>{if(!flow)return;const q=QF[flow.i];if(q)say(`To continue your quote request: ${q[1]}`,q[2]&&q[2]())};
 const think=async(q,resumeFlow=false)=>{opts();const ty=document.createElement('div');ty.className='m b typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;
- try{const context=resumeFlow&&flow?`The visitor is filling a quote request. Answer their question or objection briefly and helpfully. Do not advance, restart, or fill any quote fields. After your answer, the website will repeat this pending question: ${QF[flow.i][1]}`:'';const a=await askAI(q,context);ty.remove();renderAI(a,requestsHuman(q));if(resumeFlow)resumeQuoteStep();M.track('ai_answer',{})}
+ try{const context=resumeFlow&&flow?`The visitor is filling a quote request. Answer their question or objection briefly and helpfully. Do not advance, restart, or fill any quote fields. After your answer, the website will repeat this pending question: ${QF[flow.i][1]}`:'';const a=await askAI(q,context);ty.remove();renderAI.q=q;renderAI(a,requestsHuman(q));if(resumeFlow)resumeQuoteStep();M.track('ai_answer',{})}
  catch(e){ty.remove();const k=KB[q];if(k){add(k,'b');opts(PRE.filter(p=>p!==q).slice(0,2).concat(['Request a quote']));if(resumeFlow)resumeQuoteStep()}
+  else if(!flow&&matchProd(q)){const pn=matchProd(q);say(`Pricing for ${pn} depends on grade, quantity and destination. Pick a few options and our trade desk will send you a quote.`,null,()=>startQuote({product:pn}))}
   else say(`Thanks for your message. For anything specific, our team can help directly at ${C.phone}.`,['Request a quote','Talk to a person'],()=>{if(resumeFlow)resumeQuoteStep()})}};
-const QF=[['product','Which commodity do you need?',()=>PROD.map(p=>p.n).concat('Other')],['qty','What quantity do you need?',()=>['Under 25 MT','25–100 MT','100–500 MT','500+ MT','Not sure yet']],['dest','Which destination country or port?'],
- ['buyer','Which best describes your business?',()=>['Manufacturer','Distributor','Importer','Trader','Other']],['name','Your full name?'],['company','Company name?'],['email','Your business email?',null,V.email],['phone','Phone / WhatsApp number with country code?',null,V.phone],['grade','Any grade, specification or other requirement? Type "skip" if none.']];
+const GRADES=[[/gold/i,['Doré bars','Gold nuggets / ore','99.5% bars','99.99% bars']],[/cathode/i,['Grade A (LME, 99.99%)','Standard (99.95%)']],[/scrap|millberry/i,['Millberry / bare bright','Birch / Cliff (#2)','Copper coils','Mixed scrap']],[/alumin/i,['P1020A (99.7%)','99.5% ingots','99.9% ingots']],[/coking/i,['Hard coking coal','Semi-soft coking coal','PCI coal']],[/coal/i,['Steam 4,200 GAR','Steam 5,500 NAR','Steam 6,000 NAR','Coking coal']],[/sulph|sulf/i,['Granular (99.5%)','Lump','Powder']],[/urea/i,['Granular 46% N','Prilled 46% N','Technical grade']]];
+const gradeOpts=pr=>{const m=GRADES.find(x=>x[0].test(pr||''));return (m?m[1]:['Standard grade']).concat(['Not sure, advise me'])};
+const matchProd=t=>{if(!t)return null;const v=t.toLowerCase();const hit=PROD.find(p=>v.includes(p.n.toLowerCase().split(/[ &]/)[0]));return hit?hit.n:null};
+const QF=[['product','Which commodity do you need?',()=>PROD.map(p=>p.n).concat('Other')],['grade','Which grade or specification?',()=>gradeOpts(lead.product)],['qty','How many metric tons (MT)?',()=>(/gold/i.test(lead.product||'')?['Under 10 kg','10–100 kg','100 kg – 1 MT','1 MT+']:['Under 25 MT','25–100 MT','100–500 MT','500–5,000 MT','5,000+ MT']).concat(['Not sure yet'])],['dest','Which destination country or port?'],
+ ['buyer','Which best describes your business?',()=>['Manufacturer','Distributor','Importer','Trader','Other']],['name','Your full name?'],['company','Company name?'],['email','Your business email?',null,V.email],['phone','Phone / WhatsApp number with country code?',null,V.phone]];
 const startQuote=(pre={})=>{lead={...pre};flow={i:0};M.track('chat_quote_start',pre);next()};
 const next=()=>{while(flow.i<QF.length&&lead[QF[flow.i][0]])flow.i++;if(flow.i>=QF.length)return finish();const q=QF[flow.i];say(q[1],q[2]&&q[2]())};
-const finish=()=>{flow=null;const d={product:lead.product,qty:lead.qty,dest:lead.dest,buyer:lead.buyer,name:lead.name,company:lead.company,email:lead.email,phone:lead.phone,grade:lead.grade==='skip'?'':lead.grade,msg:''};
- say(`Thank you, ${d.name}. Here is your request:\n${d.product} · ${d.qty}\nTo: ${d.dest}\n${d.company} (${d.buyer})`,null,async()=>{
+const finish=()=>{flow=null;const d={product:lead.product,qty:lead.qty,dest:lead.dest,buyer:lead.buyer,name:lead.name,company:lead.company,email:lead.email,phone:lead.phone,grade:/^(skip|not sure)/i.test(lead.grade||'')?'':lead.grade,msg:''};
+ say(`Thank you, ${d.name}. Here is your request:\n${d.product}${d.grade?' · '+d.grade:''} · ${d.qty}\nTo: ${d.dest}\n${d.company} (${d.buyer})`,null,async()=>{
   try{await M.submitLead({...d,source:'chat'});markLead();say('Your enquiry has been sent. Our trade desk will contact you shortly.',['Back to menu'])}
   catch(e){say('Tap below to send it to our trade desk on WhatsApp. Your details are already filled in.',['Back to menu'],()=>addLink(waLink(leadText(d,'chat')),'Send on WhatsApp →',()=>{markLead();M.track('wa_handoff',{source:'chat'})}))}})};
 const menu=()=>{flow=null;say('What would you like to know? Pick a question or type your own.',PRE.concat(['Talk to a person']))};
@@ -1146,5 +1151,7 @@ const loop=()=>{const dt=Math.min(clk.getDelta(),.05),st=window.showST,y=scrollY
 }
 </script>
   <script src="assets/monica-widget.js"></script>
+  <script src="assets/signal-map.js" defer></script>
+  <script src="assets/masked-heading.js" defer></script>
 </body>
 </html>
