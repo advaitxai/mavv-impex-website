@@ -99,7 +99,6 @@ module.exports = async (req, res) => {
   const lead = await getById('mavv_leads', id).catch(() => null);
   if (!lead) return res.status(404).json({ error: 'Lead not found.' });
   if (lead.proposal_status !== 'pending') return res.status(409).json({ error: 'A quotation was already handled for this lead (' + lead.proposal_status + ').' });
-  if (!lead.email) return res.status(422).json({ error: 'This lead has no email address.' });
 
   const price = str(b.price, 80); if (!price) return res.status(400).json({ error: 'Price is required.' });
   const currency = str(b.currency, 8) || 'USD';
@@ -114,21 +113,30 @@ module.exports = async (req, res) => {
     incoterm: str(b.incoterm, 10), port: str(b.port, 120) || lead.dest, payment: str(b.payment, 200), notes: str(b.notes, 800),
     intro: str(b.intro, 900) || ('Thank you for your enquiry for ' + (lead.product || 'our commodities') + '. Our trade desk has prepared the following offer for your requirement.'),
   };
+  const pdfUrl = SITE + '/api/quote-pdf?id=' + id;
+  const subject = 'Quotation ' + q.no + ' – ' + q.product + ' | MAVV Impex';
+  let emailed = false;
   try {
-    const pdf = await buildPdf(q);
-    const t = nodemailer.createTransport({ service: 'gmail', auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD } });
-    const subject = 'Quotation ' + q.no + ' – ' + q.product + ' | MAVV Impex';
-    await t.sendMail({
-      from: { name: 'MAVV Impex Global Trade', address: process.env.GMAIL_USER }, to: lead.email, bcc: process.env.LEAD_TO || process.env.GMAIL_USER,
-      replyTo: process.env.LEAD_TO || process.env.GMAIL_USER, subject, html: buildHtml(q),
-      text: `Dear ${q.name || 'Sir / Madam'},\n\n${q.intro}\n\nCommodity: ${q.product}\nGrade: ${q.grade || '-'}\nQuantity: ${q.qty || '-'}\nPrice: ${q.priceLine}\nTerms: ${[q.incoterm, q.port].filter(Boolean).join(' ')}\nPayment: ${q.payment || 'To be agreed'}\nValid until: ${q.validUntil}\n\nMAVV Impex Global Trade\n${CONTACT.phone}`,
-      attachments: [{ filename: q.no + '.pdf', content: pdf, contentType: 'application/pdf' }],
-    });
-    await updateById('mavv_leads', id, { proposal_status: 'sent', proposal_subject: subject, proposal_body: q.priceLine + ' · ' + [q.incoterm, q.port].filter(Boolean).join(' ') + ' · valid ' + q.validUntil, proposal_sent_at: new Date().toISOString() }).catch(e => console.error(e.message));
-    return res.status(200).json({ ok: true, sent: true, quoteNo: q.no, to: lead.email, priceLine: q.priceLine });
+    if (lead.email) {
+      const pdf = await buildPdf(q);
+      const t = nodemailer.createTransport({ service: 'gmail', auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD } });
+      await t.sendMail({
+        from: { name: 'MAVV Impex Global Trade', address: process.env.GMAIL_USER }, to: lead.email, bcc: process.env.LEAD_TO || process.env.GMAIL_USER,
+        replyTo: process.env.LEAD_TO || process.env.GMAIL_USER, subject, html: buildHtml(q),
+        text: `Dear ${q.name || 'Sir / Madam'},\n\n${q.intro}\n\nCommodity: ${q.product}\nGrade: ${q.grade || '-'}\nQuantity: ${q.qty || '-'}\nPrice: ${q.priceLine}\nTerms: ${[q.incoterm, q.port].filter(Boolean).join(' ')}\nPayment: ${q.payment || 'To be agreed'}\nValid until: ${q.validUntil}\n\nMAVV Impex Global Trade\n${CONTACT.phone}`,
+        attachments: [{ filename: q.no + '.pdf', content: pdf, contentType: 'application/pdf' }],
+      });
+      emailed = true;
+    }
+    // proposal_body keeps the quote data so /api/quote-pdf can rebuild the same PDF for WhatsApp
+    await updateById('mavv_leads', id, { proposal_status: 'sent', proposal_subject: subject, proposal_body: JSON.stringify(q), proposal_sent_at: new Date().toISOString() }).catch(e => console.error(e.message));
+    const phone = String(lead.phone || '').replace(/[^\d]/g, '');
+    const waText = `Dear ${q.name || 'Sir / Madam'},\n\nThank you for your enquiry. Please find our quotation ${q.no}:\n\n• Commodity: ${q.product}\n• Grade: ${q.grade || 'Standard'}\n• Quantity: ${q.qty || '-'}\n• Price: ${q.priceLine}\n• Terms: ${[q.incoterm, q.port].filter(Boolean).join(' ') || 'To be agreed'}\n• Payment: ${q.payment || 'To be agreed'}\n• Valid until: ${q.validUntil}\n\nThe PDF quotation is attached. Reply here to confirm or ask any question.\n\nMAVV Impex Global Trade\n${CONTACT.phone}`;
+    return res.status(200).json({ ok: true, sent: true, emailed, quoteNo: q.no, to: lead.email || '', phone, priceLine: q.priceLine, pdfUrl, waText, firstName: String(lead.name || '').split(' ')[0] });
   } catch (e) {
     console.error('Quote send failed:', e.message);
     await updateById('mavv_leads', id, { proposal_status: 'failed' }).catch(() => {});
     return res.status(502).json({ error: 'Quotation could not be sent: ' + String(e.message).slice(0, 200) });
   }
 };
+module.exports.buildPdf = buildPdf;
