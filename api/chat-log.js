@@ -4,7 +4,7 @@
 const { configured, insertRows } = require('./_supabase');
 const limited = new Map();
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const MODELS = [process.env.GROQ_MODEL, 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant'].filter(Boolean);
+const MODELS = [process.env.GROQ_MODEL, 'openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b'].filter(Boolean);
 
 function rateLimited(ip) {
   const now = Date.now();
@@ -38,7 +38,7 @@ async function aiExtract(msgs) {
       const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
         headers: { Authorization: 'Bearer ' + process.env.GROQ_API_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model, temperature: 0, max_tokens: 600, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: prompt }] }),
+        body: JSON.stringify({ model, temperature: 0, max_tokens: 1500, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: prompt }] }),
       });
       if (!r.ok) continue;
       const j = await r.json();

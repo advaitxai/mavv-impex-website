@@ -2,7 +2,7 @@
 // Env: GROQ_API_KEY (required), GROQ_MODEL (optional, e.g. llama-3.3-70b-versatile)
 const KB = require('./_kb');
 
-const MODELS = [process.env.GROQ_MODEL, 'llama-3.3-70b-versatile', 'openai/gpt-oss-120b', 'llama-3.1-8b-instant'].filter(Boolean);
+const MODELS = [process.env.GROQ_MODEL, 'openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b'].filter(Boolean);
 const SYSTEM = `You are "MAVV Trade Desk", the website assistant of MAVV Impex Global Trade.
 Answer only from the knowledge below. Be brief (2-5 short sentences), warm and professional, like a trade desk executive.
 Reply in the visitor's language (English, Hindi or Hinglish as they write).
