@@ -36,9 +36,12 @@ module.exports = async (req, res) => {
   if (body.website) return send(res, 200, { ok: true, status: 'calling' });
 
   const name = String(body.name || '').trim();
+  const email = String(body.email || '').trim().slice(0, 254);
+  const company = String(body.company || '').trim().slice(0, 160);
   const phone = String(body.phone || '').replace(/[\s()-]/g, '');
   const requestId = String(body.requestId || '');
   if (!name || name.length > 120) return send(res, 400, { error: 'Enter your name.' });
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return send(res, 400, { error: 'Enter a valid email address.' });
   if (!/^\+[1-9]\d{7,14}$/.test(phone)) return send(res, 400, { error: 'Enter a valid phone number with country code, such as +919876543210.' });
   if (body.consent !== true) return send(res, 400, { error: 'Please agree to receive a call before requesting one.' });
   if (!idPattern.test(requestId)) return send(res, 400, { error: 'Invalid request. Please try again.' });
@@ -53,7 +56,7 @@ module.exports = async (req, res) => {
   memory.duplicate.set(phoneKey, now + 300_000);
 
   try {
-    const r = await fetch('https://api.bolna.ai/call', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.BOLNA_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ agent_id: process.env.BOLNA_AGENT_ID, recipient_phone_number: phone, user_data: { contact_name: name } }), signal: AbortSignal.timeout(12_000) });
+    const r = await fetch('https://api.bolna.ai/call', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.BOLNA_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ agent_id: process.env.BOLNA_AGENT_ID, recipient_phone_number: phone, user_data: { contact_name: name, contact_email: email, company_name: company } }), signal: AbortSignal.timeout(12_000) });
     const result = await r.json().catch(() => ({}));
     if (!r.ok || !result.execution_id) {
       if (r.status >= 400 && r.status < 500) { memory.duplicate.delete(phoneKey); memory.requestIds.delete(requestId); }
