@@ -90,8 +90,8 @@ header.s{background:rgba(247,244,236,.9);backdrop-filter:blur(12px);border-color
 /* products */
 .car{margin:0 calc(-1*var(--pad))}.ctrack{display:flex;gap:18px;overflow-x:auto;padding:6px var(--pad) 18px;scrollbar-width:none;cursor:grab;-webkit-mask:linear-gradient(90deg,transparent,#000 var(--pad),#000 calc(100% - var(--pad)),transparent);mask:linear-gradient(90deg,transparent,#000 var(--pad),#000 calc(100% - var(--pad)),transparent)}
 .ctrack::-webkit-scrollbar{display:none}.ctrack.drag{cursor:grabbing}
-.pc{flex:0 0 clamp(240px,21vw,290px);display:flex;flex-direction:column;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}.pc:hover{transform:translateY(-4px);border-color:#6b5534;box-shadow:0 24px 40px -26px rgba(0,0,0,.65)}
-.pimg{aspect-ratio:11/8;overflow:hidden;background:#e7ebf0;position:relative}.pimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.pc:hover .pimg img{transform:scale(1.06)}
+.pc{flex:0 0 clamp(240px,21vw,290px);display:flex;flex-direction:column;overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s,border-color .3s}.pc:hover{transform:translateY(-4px);border-color:#6b5534;box-shadow:0 24px 40px -26px rgba(0,0,0,.65)}
+.pimg{aspect-ratio:11/8;overflow:hidden;background:#e7ebf0;position:relative}.pimg img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.pc:hover .pimg img{transform:scale(1.06)}
 .pimg em{z-index:1;position:absolute;left:12px;top:12px;font-style:normal;font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(15,24,36,.75);color:#e9d6a8;backdrop-filter:blur(4px)}
 .pb{padding:14px 16px 16px}.pb h3{font-size:17px}.pb p{color:var(--mut);font-size:14px;line-height:1.5;margin:4px 0 10px}.pb .tags{display:flex;flex-wrap:nowrap;gap:5px;overflow:hidden}.pb .tags span{font-size:12px;padding:2px 9px;white-space:nowrap}
 .pact{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;padding:28px 10px 10px;background:linear-gradient(transparent,rgba(8,22,14,.45));opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
@@ -322,6 +322,7 @@ html.ld-done .ld{display:none}
 .mdl .mb{padding:18px clamp(18px,3vw,28px) 22px}
 .mdl h3{font-size:22px;margin:2px 0 8px}
 .mdl p{font-size:15px;line-height:1.55}
+.mdl.img-modal{display:block;width:min(1200px,96vw);max-width:96vw;max-height:90vh;overflow:hidden;background:#111923}.mdl.img-modal .pzoom{margin:0}.mdl.img-modal img{display:block;width:100%;height:auto;max-height:calc(90vh - 42px);aspect-ratio:auto;object-fit:contain;background:#111923}.mdl.img-modal figcaption{padding:8px 14px;color:#fff;text-align:center;font-size:14px}
 .dprice{padding:10px 14px}.dprice b{font-size:21px}
 @media(min-width:820px){.mdl{max-width:920px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.mdl img{height:100%;min-height:420px;aspect-ratio:auto}}
 @media(max-width:819px){.mdl img{aspect-ratio:16/7}}
@@ -679,7 +680,7 @@ const IC={shield:'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z M9 12l2 2 4-4',laye
 const PROD=[
  {n:'Gold & precious minerals',usd:4000,unit:'troy oz',perMT:32150.7466,img:'assets/img/gold.webp',cat:'Precious',d:'Gold nuggets, doré and precious mineral ores.',apps:['Bullion','Jewellery','Electronics'],long:'We source gold and precious mineral ores for refiners, bullion dealers and jewellery manufacturers. Purity, form and origin documents are confirmed with you before any commitment.'},
  {n:'Copper cathodes',usd:10400,unit:'MT',img:'assets/img/copper-cathode.webp',cat:'Metals',d:'Copper cathodes for wire, cable and alloy production.',apps:['Wire & cable','Alloys','Power equipment'],long:'Copper cathodes are the starting point for wire rod, cable and copper alloys. Share the grade and volume you need and we confirm specifications and supply options.'},
- {n:'Copper scrap',usd:9100,unit:'MT',img:'assets/img/copper-scrap.webp',cat:'Metals',d:'Millberry, birch/cliff and mixed copper scrap.',apps:['Recycling','Smelting','Alloys'],long:'Copper scrap for smelters, refiners and recyclers. Grade, copper content and packing are confirmed per lot, with inspection options on request.'},
+ {n:'Copper scrap',usd:9100,unit:'MT',img:'assets/img/copper-scrap-coils.webp',cat:'Metals',d:'Millberry, birch/cliff and mixed copper scrap.',apps:['Recycling','Smelting','Alloys'],long:'Copper scrap for smelters, refiners and recyclers. Grade, copper content and packing are confirmed per lot, with inspection options on request.'},
  {n:'Aluminium ingots',usd:2550,unit:'MT',img:'assets/img/aluminium.webp',cat:'Metals',d:'Primary aluminium ingots for casting and extrusion.',apps:['Casting','Extrusion','Automotive'],long:'Aluminium ingots for foundries, extruders and fabricators. Tell us the alloy or purity you work with and we match suitable supply.'},
  {n:'Coal',usd:115,unit:'MT',img:'assets/img/coal-pile.webp',cat:'Energy',d:'Steam and industrial coal for power and cement.',apps:['Power','Cement','Steel'],long:'Coal for power plants, cement kilns and industrial boilers. Calorific value, moisture and size are confirmed per shipment against your specification.'},
  {n:'Sulphur',usd:175,unit:'MT',img:'assets/img/sulphur.webp',cat:'Industrial',d:'Granular and lump sulphur for chemicals and fertilizers.',apps:['Sulphuric acid','Fertilizers','Chemicals'],long:'Sulphur in granular and lump form for acid plants, fertilizer producers and chemical manufacturers. Form, purity and packing are agreed per order.'},
@@ -698,7 +699,7 @@ window.MIN=MIN;
 $('#trust').innerHTML=[['pin','Trade desk based in India'],['globe','Buyers served worldwide'],['doc','Export documentation support'],['chat','Direct line on WhatsApp']].map(t=>`<li>${icon(IC[t[0]])}${t[1]}</li>`).join('');
 $('#whyg').innerHTML=[['layers','Reliable commodity sourcing','We match your requirement with suitable supply and share the details before you commit.'],['shield','Quality-focused trading','Specifications and inspection options are discussed upfront for every order.'],['price','Competitive market pricing','Quotes reflect current market conditions, your quantity and your delivery terms.'],['chat','Responsive trade support','One trade desk on WhatsApp, phone and email, from first enquiry to delivery.']]
  .map(w=>`<div class="card rv"><div class="ico">${icon(IC[w[0]])}</div><h3>${w[1]}</h3><p>${w[2]}</p></div>`).join('');
-const card=(p,i,dup)=>`<article class="card pc"${dup?' aria-hidden="true"':''} data-i="${i}"><div class="pimg"><img src="${p.img}" alt="${dup?'':p.n}" loading="lazy" draggable="false"><em>${p.cat}</em><div class="pact"><button class="btn out sm" data-detail="${i}"${dup?' tabindex="-1"':''}>View details</button><button class="btn pri sm" data-quote="${p.n}"${dup?' tabindex="-1"':''}>Request quote</button></div></div><div class="pb"><h3>${p.n}</h3><p>${p.d}</p><div class="tags">${p.apps.map(a=>`<span>${a}</span>`).join('')}</div></div></article>`;
+const card=(p,i,dup)=>`<article class="card pc"${dup?' aria-hidden="true"':''} data-i="${i}"><div class="pimg"><img src="${p.img}" alt="${dup?'':p.n}" data-image="${i}"${dup?' tabindex="-1"':' role="button" tabindex="0" aria-label="Open '+p.n+' image"'} loading="lazy" draggable="false"><em>${p.cat}</em><div class="pact"><button class="btn out sm" data-detail="${i}"${dup?' tabindex="-1"':''}>View details</button><button class="btn pri sm" data-quote="${p.n}"${dup?' tabindex="-1"':''}>Request quote</button></div></div><div class="pb"><h3>${p.n}</h3><p>${p.d}</p><div class="tags">${p.apps.map(a=>`<span>${a}</span>`).join('')}</div></div></article>`;
 $('#track').innerHTML=PROD.map((p,i)=>card(p,i,0)).join('')+PROD.map((p,i)=>card(p,i,1)).join('');
 const QNAMES=[...new Set(PROD.map(p=>p.n).concat(['Coking coal','Millberry copper','Copper ore']))];
 $('#psel').innerHTML='<option value="">Select a commodity</option>'+QNAMES.map(n=>`<option>${n}</option>`).join('')+'<option>Other</option>';
@@ -727,8 +728,8 @@ $('#fphone').textContent=C.phone;$('#fphone').href='tel:+'+C.wa;$('#femail').tex
 
 /* ===== MODAL ===== */
 const mov=$('#mov'),mbox=$('#mbox');let lastFocus=null;
-const openModal=html=>{lastFocus=document.activeElement;mbox.innerHTML='<button class="x" aria-label="Close">×</button>'+html;mov.classList.add('on');mbox.querySelector('.x').focus();Eng.pause()};
-const closeModal=()=>{mov.classList.remove('on');lastFocus&&lastFocus.focus&&lastFocus.focus();Eng.resume()};
+const openModal=html=>{lastFocus=document.activeElement;mbox.classList.remove('img-modal');mbox.innerHTML='<button class="x" aria-label="Close">×</button>'+html;mov.classList.add('on');mbox.querySelector('.x').focus();Eng.pause()};
+const closeModal=()=>{mov.classList.remove('on');mbox.classList.remove('img-modal');lastFocus&&lastFocus.focus&&lastFocus.focus();Eng.resume()};
 mov.addEventListener('click',e=>{if(e.target===mov||e.target.closest('.x')||e.target.closest('[data-close]'))closeModal()});
 /* ===== DEMO PRICES: currency switcher (indicative demo rates, not live) ===== */
 const FX={USD:{r:1,l:'en-US',f:'US dollar'},INR:{r:88,l:'en-IN',f:'Indian rupee'},AUD:{r:1.53,l:'en-US',f:'Australian dollar'},EUR:{r:.92,l:'en-IE',f:'Euro'},GBP:{r:.78,l:'en-GB',f:'British pound'},AED:{r:3.67,l:'en-AE',f:'UAE dirham'},CNY:{r:7.2,l:'en-US',f:'Chinese yuan'},JPY:{r:150,l:'en-US',f:'Japanese yen'}};
@@ -741,6 +742,7 @@ let curProd=null;document.addEventListener('click',e=>{const b=e.target.closest(
 const openDetail=i=>{curProd=PROD[i];const p=PROD[i];store.set('lastProduct',p.n);M.track('view_details',{product:p.n});
  openModal(`<img src="${p.img}" alt="${p.n}"><div class="mb"><span class="eyebrow" style="margin:0">${p.cat}</span><h3>${p.n}</h3><p>${p.long}</p><div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px">${p.apps.map(a=>`<span style="font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--bd);color:var(--mut)">${a}</span>`).join('')}</div>${p.usd?priceBlock(p):''}<div class="cta"><button class="btn pri" data-quote="${p.n}" data-close>Request a quote</button><button class="btn out" data-chatp="${p.n}" data-close>Ask the trade desk</button></div></div>`);
  Eng.flag('product',p.n)};
+const openProductImage=i=>{const p=PROD[i];if(!p)return;openModal(`<figure class="pzoom"><img src="${p.img}" alt="${p.n}"><figcaption>${p.n}</figcaption></figure>`);mbox.classList.add('img-modal')};
 $('#ins').addEventListener('click',e=>{const b=e.target.closest('[data-art]');if(!b)return;const a=ART[+b.dataset.art];M.track('read_article',{title:a[2]});
  openModal(`<img src="${a[1]}" alt=""><div class="mb"><time style="font-size:13px;color:var(--mut2)">${a[0]}</time><h3>${a[2]}</h3>${a[3].map(p=>`<p>${p}</p>`).join('')}<button class="btn pri" data-quote data-close>Request a quote →</button></div>`)});
 
@@ -861,12 +863,16 @@ const Eng=(()=>{const box=$('#eng');let active=null,lastAt=0,paused=false,stoppe
 store.set('visits',(store.get('visits')||0)+(store.sget('counted')?0:1));store.sset('counted',true);
 
 /* ===== GLOBAL CLICKS ===== */
+let suppressCardOpen=false;
 document.addEventListener('click',e=>{const q=e.target.closest('[data-quote]');if(q){e.preventDefault();if(q.hasAttribute('data-close'))closeModal();openQuote(q.dataset.quote||'');return}
  const d=e.target.closest('[data-detail]');if(d){openDetail(+d.dataset.detail);return}
+ if(suppressCardOpen&&e.target.closest('#track .pc')){suppressCardOpen=false;return}
+ const im=e.target.closest('[data-image]');if(im){openProductImage(+im.dataset.image);return}
+ const card=e.target.closest('#track .pc:not([aria-hidden="true"])');if(card&&!e.target.closest('button,a')){openDetail(+card.dataset.i);return}
  const c=e.target.closest('[data-chat]');if(c){$('#sheet').classList.remove('on');openBot();return}
  const cp=e.target.closest('[data-chatp]');if(cp){closeModal();openBot(cp.dataset.chatp);return}
  const w=e.target.closest('[data-wa]');if(w){M.track('wa_click',{});window.open(waLink('Hello MAVV Impex, I have a commodity enquiry.'),'_blank','noopener')}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(qov.classList.contains('on'))closeQuote();else if(mov.classList.contains('on'))closeModal();else if(bot.classList.contains('on'))closeBot();else Eng.hide()}});
+document.addEventListener('keydown',e=>{const im=e.target.closest&&e.target.closest('[data-image]');if(im&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openProductImage(+im.dataset.image);return}if(e.key==='Escape'){if(qov.classList.contains('on'))closeQuote();else if(mov.classList.contains('on'))closeModal();else if(bot.classList.contains('on'))closeBot();else Eng.hide()}});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href').length<2)return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:still()?'auto':'smooth'})});
 const bg=$('#burger'),sh=$('#sheet');bg.onclick=()=>{const o=sh.classList.toggle('on');bg.setAttribute('aria-expanded',o)};sh.addEventListener('click',e=>{if(e.target.closest('a'))sh.classList.remove('on')});
 
@@ -878,7 +884,7 @@ const bg=$('#burger'),sh=$('#sheet');bg.onclick=()=>{const o=sh.classList.toggle
  tr.addEventListener('touchstart',()=>paused=true,{passive:true});tr.addEventListener('touchend',()=>setTimeout(()=>paused=false,3000));tr.addEventListener('scroll',wrap,{passive:true});
  tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('button'))return;drag={x:e.clientX,l:tr.scrollLeft,moved:false};tr.classList.add('drag')});
  addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;tr.scrollLeft=drag.l-dx});
- addEventListener('pointerup',()=>{if(drag){tr.classList.remove('drag');drag=null}});
+ addEventListener('pointerup',()=>{if(drag){if(drag.moved){suppressCardOpen=true;setTimeout(()=>suppressCardOpen=false,0)}tr.classList.remove('drag');drag=null}});
  const go=d=>{paused=true;tr.scrollBy({left:d*step(),behavior:'smooth'});clearTimeout(go.t);go.t=setTimeout(()=>paused=false,3500)};
  $('#cp').onclick=()=>go(-1);$('#cn').onclick=()=>go(1);tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
  tr.addEventListener('pointerenter',e=>{const c=e.target.closest&&e.target.closest('.pc')},true);}
