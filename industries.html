@@ -353,10 +353,10 @@ header,main>section:not(.show),footer,.sheet,.bot,.fab,#eng,.ov>div{zoom:var(--z
 .show{--lf:#fff;--lm:rgba(255,255,255,.26);--rf:var(--fg);--rm:var(--mut);--rb:var(--bd);background:#f6f7f9}
 .show.dk{--lf:var(--fg);--lm:#c3ccd8;--rf:#fff;--rm:#aeb8c5;--rb:rgba(255,255,255,.18)}
 .dg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.dg i{position:absolute;inset:0;background:#0b0f14;clip-path:polygon(0 0,58% 0,42% 100%,0 100%);transition:clip-path .7s cubic-bezier(.83,0,.17,1)}
-.dg i::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(183,134,63,.10),transparent 60%)}
-.show.dk .dg i{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%)}
-.show.dk .dg i::after{background:radial-gradient(ellipse at 72% 55%,rgba(183,134,63,.10),transparent 60%)}
+.dg i{position:absolute;inset:0;background:#0b0f14;clip-path:polygon(0 0,100% 0,100% 0,0 100%);transition:clip-path .7s cubic-bezier(.83,0,.17,1)}
+.dg i::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 25% 30%,rgba(183,134,63,.10),transparent 60%)}
+.show.dk .dg i{clip-path:polygon(0 0,100% 0,100% 100%,0 0)}
+.show.dk .dg i::after{background:radial-gradient(ellipse at 78% 30%,rgba(183,134,63,.10),transparent 60%)}
 .show .sgrid{position:relative;z-index:1}
 .show .mlist li button{color:var(--lm);transition:color .5s}.show .mlist li.on button{color:var(--lf)}
 .show .minfo h3,.show .minfo .mb b{color:var(--rf);transition:color .5s}
@@ -365,11 +365,31 @@ header,main>section:not(.show),footer,.sheet,.bot,.fab,#eng,.ov>div{zoom:var(--z
 .show .stage::before{background:radial-gradient(closest-side,rgba(183,134,63,.14),rgba(183,134,63,.05) 55%,transparent)}
 .show .prog i{background:rgba(127,138,153,.45)}.show .prog i.on{background:var(--g1)}
 @media(max-width:860px){
- .dg i{clip-path:polygon(0 0,100% 0,100% 30%,0 46%)}
- .show.dk .dg i{clip-path:polygon(0 46%,100% 30%,100% 100%,0 100%)}
+ .dg i{clip-path:polygon(0 0,100% 0,100% 0,0 100%)}
+ .show.dk .dg i{clip-path:polygon(100% 0,100% 0,100% 100%,0 100%)}
  .show .mlist{-webkit-mask:none;mask:none}
 }
 @media(prefers-reduced-motion:reduce){.dg i{transition:none}}
+
+/* compact chat box */
+.bot{width:min(340px,calc(100vw - 24px));height:min(470px,calc(100svh - 120px))}
+.av{width:36px;height:36px;border-radius:10px;background:rgba(183,134,63,.14);border:1px solid rgba(233,196,111,.35)}.av svg{width:22px;height:22px}
+.bh{padding:10px 12px}.bh b{font-size:14.5px!important}
+.msgs{padding:12px;gap:6px}.m{font-size:14px;padding:8px 11px}
+.qr{padding:6px 12px 8px;gap:5px}.qr button{font-size:13px;padding:6px 11px;min-height:32px}
+@media(min-width:1500px){.bot{height:min(470px,calc(100svh / var(--z,1) - 120px))}}
+
+/* breathing room between the showcase and the commodities carousel */
+#products{padding-top:clamp(64px,8vw,120px)!important}
+.show .sgrid{padding-bottom:76px}
+.show .prog{bottom:28px}
+@media(max-width:860px){.show .sgrid{padding-bottom:64px}}
+
+/* info sits on its own card so the diagonal never runs through the text */
+.show{--rc:rgba(255,255,255,.94)}.show.dk{--rc:rgba(16,22,30,.94)}
+.show .minfo{background:var(--rc);border:1px solid var(--rb);border-radius:16px;padding:20px 22px;box-shadow:0 24px 60px -30px rgba(10,15,20,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .5s,border-color .5s}
+@media(max-width:860px){.show .minfo{padding:14px 16px;border-radius:14px}}
+@media(min-width:1500px){.show .minfo{max-width:calc(384px * var(--z,1));padding:calc(20px * var(--z,1)) calc(22px * var(--z,1))}}
 .links a[aria-current],.sheet a[aria-current]{color:var(--g1)!important}
 body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!important}
 .crumb{display:flex;gap:8px;font-size:13px;color:var(--mut);margin-bottom:18px}.crumb a{color:var(--mut)}.crumb a:hover{color:var(--g1)}.dband .crumb,.dband .crumb a{color:#9fb0c4}
@@ -555,7 +575,7 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
 
 <button class="fab" id="fab" aria-label="Open MAVV Trade Desk chat" aria-expanded="false" aria-controls="bot"><svg width="28" height="28" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.1-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg><span class="dot"></span></button>
 <div class="bot" id="bot" role="dialog" aria-label="MAVV Trade Desk">
-  <div class="bh"><div class="av">M</div><div><b style="font-size:15px">MAVV Trade Desk</b><small>Online · team replies on WhatsApp</small></div><button id="bx" aria-label="Close chat">×</button></div>
+  <div class="bh"><div class="av"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="none" stroke="#e9c46f" stroke-width="2"/><path d="M9 21V11l7 6 7-6v10" fill="none" stroke="#e9c46f" stroke-width="2" stroke-linejoin="round"/></svg></div><div><b style="font-size:15px">MAVV Trade Desk</b><small>Online · team replies on WhatsApp</small></div><button id="bx" aria-label="Close chat">×</button></div>
   <div class="msgs" id="msgs" aria-live="polite"></div><div class="qr" id="qr"></div>
   <form class="bi" id="bi"><input id="bin" placeholder="Type your answer…" aria-label="Message" autocomplete="off"><button aria-label="Send">➤</button></form>
   <div class="bnote">Automated assistant. Your request goes to our trade team.</div>
@@ -696,7 +716,7 @@ const say=(t,o,cb)=>{opts();const ty=document.createElement('div');ty.className=
  setTimeout(()=>{ty.remove();add(t,'b');opts(o);cb&&cb()},still()?0:550)};
 const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MENU=['Explore commodities','Request a quote','Product specifications','Bulk order enquiry','Talk to sales'];
-const PRE=['What commodities do you supply?','How do I get a price quote?','Can you handle bulk or container orders?','Which countries do you ship to?','What documents do you provide?','How do payment and delivery terms work?','Can I get samples or an inspection?'];
+const PRE=['What commodities do you supply?','How do I get a price quote?','Which countries do you ship to?'];
 const KB={'What commodities do you supply?':'We trade gold and precious minerals, copper cathodes, copper scrap (including Millberry), aluminium ingots, coal and coking coal, sulphur and urea. Tell us your grade and quantity and we will confirm options.',
  'How do I get a price quote?':'Share the commodity, grade, quantity and destination port. Our trade desk replies with pricing and specifications for your requirement. You can fill the quote form or I can collect the details here.',
  'Can you handle bulk or container orders?':'Yes. We work from trial lots to regular contract volumes. Minimum quantities depend on the commodity and route, so tell us what you need.',
@@ -713,7 +733,7 @@ const renderAI=txt=>{const acts=[];txt=txt.replace(/\[\[QUOTE:\s*([^\]]*)\]\]/gi
  msgs.scrollTop=msgs.scrollHeight;opts(['Request a quote','Talk to a person'])};
 const think=async q=>{opts();const ty=document.createElement('div');ty.className='m b typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;
  try{const a=await askAI(q);ty.remove();renderAI(a);M.track('ai_answer',{})}
- catch(e){ty.remove();const k=KB[q];if(k){add(k,'b');opts(PRE.filter(p=>p!==q).slice(0,3).concat(['Request a quote','Talk to a person']))}
+ catch(e){ty.remove();const k=KB[q];if(k){add(k,'b');opts(PRE.filter(p=>p!==q).slice(0,2).concat(['Request a quote']))}
   else say(`Thanks for your message. For anything specific, our team can help directly on WhatsApp or at ${C.phone}.`,['Request a quote','Back to menu'],()=>addLink(waLink('Hello MAVV Impex, '+q),'Open WhatsApp →'))}};
 const QF=[['product','Which commodity do you need?',()=>PROD.map(p=>p.n).concat('Other')],['qty','What quantity do you need?',()=>['Under 25 MT','25–100 MT','100–500 MT','500+ MT','Not sure yet']],['dest','Which destination country or port?'],
  ['buyer','Which best describes your business?',()=>['Manufacturer','Distributor','Importer','Trader','Other']],['name','Your full name?'],['company','Company name?'],['email','Your business email?',null,V.email],['phone','Phone / WhatsApp number with country code?',null,V.phone],['grade','Any grade, specification or other requirement? Type "skip" if none.']];
@@ -723,7 +743,7 @@ const finish=()=>{flow=null;const d={product:lead.product,qty:lead.qty,dest:lead
  say(`Thank you, ${d.name}. Here is your request:\n${d.product} · ${d.qty}\nTo: ${d.dest}\n${d.company} (${d.buyer})`,null,async()=>{
   try{await M.submitLead({...d,source:'chat'});markLead();say('Your enquiry has been sent. Our trade desk will contact you shortly.',['Back to menu'])}
   catch(e){say('Tap below to send it to our trade desk on WhatsApp. Your details are already filled in.',['Back to menu'],()=>addLink(waLink(leadText(d,'chat')),'Send on WhatsApp →',()=>{markLead();M.track('wa_handoff',{source:'chat'})}))}})};
-const menu=()=>{flow=null;say('What would you like to know? Pick a question or type your own.',PRE.concat(['Request a quote','Talk to a person']))};
+const menu=()=>{flow=null;say('What would you like to know? Pick a question or type your own.',PRE.concat(['Talk to a person']))};
 const reply=v=>{add(v,'u');
  if(flow){const q=QF[flow.i];if(q[3]){const r=q[3](v);if(r!==true)return say(r)}lead[q[0]]=v;flow.i++;return next()}
  switch(v){case 'Back to menu':return menu();
@@ -741,7 +761,7 @@ qr.addEventListener('click',e=>{const b=e.target.closest('button');if(b)reply(b.
 $('#bi').addEventListener('submit',e=>{e.preventDefault();const v=bin.value.trim();if(v){bin.value='';reply(v)}});
 const openBot=(pre)=>{Eng.hide();bot.classList.add('on');fab.setAttribute('aria-expanded','true');fab.classList.remove('nudge');M.track('chat_open',{});
  if(pre){if(!started){started=true;add('Hello! Welcome to MAVV Impex.','b')}startQuote({product:pre})}
- else if(!started){started=true;const back=store.get('visits')>1&&store.get('lastProduct');say(back?`Welcome back! Still looking at ${back}? Ask me anything about MAVV Impex.`:'Hello! Welcome to MAVV Impex. I can answer questions about our commodities, process and documents. Pick a question or type your own.',PRE.concat(['Request a quote','Talk to a person']))}
+ else if(!started){started=true;const back=store.get('visits')>1&&store.get('lastProduct');say(back?`Welcome back! Still looking at ${back}? Ask me anything about MAVV Impex.`:'Hello! Welcome to MAVV Impex. I can answer questions about our commodities, process and documents. Pick a question or type your own.',PRE.concat(['Talk to a person']))}
  setTimeout(()=>matchMedia('(min-width:601px)').matches&&bin.focus(),300)};
 const closeBot=()=>{bot.classList.remove('on');fab.setAttribute('aria-expanded','false')};
 fab.onclick=()=>bot.classList.contains('on')?closeBot():openBot();$('#bx').onclick=closeBot;
@@ -814,7 +834,7 @@ const N=MIN.length;$('#mlist').innerHTML=MIN.map((m,i)=>`<li style="--c:${m.c}">
 let tk='';for(let i=0;i<120;i++){tk+=`<line x1="200" y1="${i%10?10:3}" x2="200" y2="20" stroke="${i%10?'#c3ccd8':'#b7863f'}" stroke-width="${i%10?1:1.8}" transform="rotate(${i*3} 200 200)"/>`}
 $('#ring').innerHTML=`<g id="ticks">${tk}</g><circle cx="200" cy="200" r="170" fill="none" stroke="#d6dde6" stroke-dasharray="2 6"/>`;
 const centerList=(i,b)=>{const ul=$('#mlist'),li=ul.children[i];if(li&&ul.scrollWidth>ul.clientWidth)ul.scrollTo({left:li.offsetLeft-ul.clientWidth/2+li.offsetWidth/2,behavior:b})};addEventListener('resize',()=>setTimeout(()=>centerList(window.curMin|0,'auto'),300));
-let cur=-1;const setMineral=i=>{window.curMin=i;if(i===cur)return;cur=i;document.getElementById('minerals').classList.toggle('dk',i%2===1);const m=MIN[i];$$('#mlist li').forEach((l,k)=>l.classList.toggle('on',k===i));centerList(i,'smooth');$$('#prog i').forEach((l,k)=>l.classList.toggle('on',k===i));
+let cur=-1;const setMineral=i=>{window.curMin=i;if(i===cur)return;cur=i;$('#minerals').classList.toggle('dk',i%2===1);const m=MIN[i];$$('#mlist li').forEach((l,k)=>l.classList.toggle('on',k===i));centerList(i,'smooth');$$('#prog i').forEach((l,k)=>l.classList.toggle('on',k===i));
  const info=$('#minfo');const fill=()=>{$('#mi').textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');$('#mn').textContent=m.n;$('#md').textContent=m.d;$('#mb').innerHTML=m.b.map(x=>`<li>${x}</li>`).join('');$('#mt').innerHTML=m.u.map(u=>`<span>${u}</span>`).join('');$('#mq').dataset.quote=m.n};
  if(window.gsap){gsap.killTweensOf(info);gsap.to(info,{opacity:0,x:8,duration:.12,ease:'power1.in',onComplete:()=>{fill();gsap.to(info,{opacity:1,x:0,duration:.3,ease:'power2.out'})}})}else{fill();info.style.opacity=1}
  window.onMineral&&window.onMineral(i)};
