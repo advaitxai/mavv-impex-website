@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en" class="ld-lock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How trading works | MAVV Impex</title>
+<meta name="description" content="MAVV Impex Global Trade sources and trades gold, copper, coal, aluminium, sulphur, urea and other commodities for international buyers. Request a quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: established international trading house — calm, precise, buyer-first
+   IDEA: a mine survey sheet — topographic contours, one specimen under the loupe
+   PICTURE: real 3D specimens (gold, copper, coal) centred in a survey ring, live
+   COLOUR and TYPE: ivory ground, forest-green ink and bands, muted metallic gold; Geist
+   LAYOUT: nav, hero, trust strip, specimen showcase, why MAVV, products, about+quote, industries, process, documents, FAQ, insights, CTA, footer */
+:root{--waico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm5.8 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.1-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z'/%3E%3C/svg%3E");color-scheme:light;--bg:#f3f5f8;--card:#ffffff;--card2:#edf0f4;--bd:#dce2ea;--fg:#121c2b;--mut:#4d5b6e;--mut2:#7d8898;--line2:#c3ccd8;--hov:rgba(18,28,43,.05);--green:#132033;--gl:#b7863f;--r:12px;
+--gold:#b7863f;--goldtxt:linear-gradient(#a8772f,#a8772f);--g1:#a8772f;--wa:#25d366;--pad:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}h2{font-size:clamp(28px,3.8vw,46px)}h3{font-size:18px;letter-spacing:-.01em;line-height:1.3}
+a{color:inherit;text-decoration:none}p{margin:0}.wrap{max-width:1240px;margin:0 auto}
+.band{position:relative;z-index:2;padding:clamp(56px,7vw,104px) var(--pad);background:var(--bg)}
+.metal{background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--g1);margin-bottom:14px}.eyebrow::before{content:"";width:18px;height:1px;background:currentColor}
+.lead{color:var(--mut);font-size:clamp(16px,1.3vw,18px);max-width:600px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-bottom:clamp(28px,3.5vw,44px)}.head .lead{margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:9px;font:500 15px Geist,system-ui,sans-serif;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,border-color .2s;white-space:nowrap;text-align:center}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #cfa463;outline-offset:2px}
+.pri{background:#b7863f;color:#fff;font-weight:600;box-shadow:none}.pri:hover{background:#a3762f;transform:none}
+.out{background:transparent;border-color:var(--line2);color:var(--fg)}.out:hover{border-color:var(--mut2);background:var(--hov)}.grn{background:#132033;border-color:#132033;color:#fff}.grn:hover{background:#1f3350}
+.wab{background:var(--card);border-color:var(--line2);color:var(--fg)}.wab::before{content:"";width:16px;height:16px;flex:none;background:#3ccf6e;-webkit-mask:var(--waico) center/contain no-repeat;mask:var(--waico) center/contain no-repeat}.wab:hover{border-color:var(--mut2);background:var(--hov)}.sm{min-height:40px;padding:0 14px;font-size:14px}.lnk{background:none;border:0;padding:0;font:500 14px Geist,system-ui,sans-serif;color:var(--g1);cursor:pointer}.lnk:hover{text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r)}
+/* background: live topographic survey */
+#topo{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+.gridbg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(18,28,43,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(18,28,43,.045) 1px,transparent 1px);background-size:80px 80px;-webkit-mask:radial-gradient(ellipse at 60% 35%,#000 25%,transparent 80%);mask:radial-gradient(ellipse at 60% 35%,#000 25%,transparent 80%)}
+#gl{position:fixed;inset:0;z-index:3;pointer-events:none;width:100%;height:100%}
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(243,245,248,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+header.s{background:rgba(247,244,236,.9);backdrop-filter:blur(12px);border-color:var(--bd)}
+.nav{display:flex;align-items:center;gap:20px;height:68px;padding:0 var(--pad);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.08em;line-height:1.1}.logo svg{width:32px;height:32px;flex:none}.logo small{display:block;font-size:9.5px;letter-spacing:.3em;color:var(--mut);font-weight:500}
+.links{display:flex;gap:2px;margin-left:auto}.links a{font-size:14.5px;color:var(--mut);padding:8px 11px;border-radius:8px}.links a:hover{color:var(--fg);background:var(--hov)}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--bd);border-radius:9px;background:var(--card);cursor:pointer;margin-left:8px}.burger i{display:block;width:18px;height:1.5px;background:var(--fg);margin:4px auto}
+.sheet{position:fixed;inset:68px 0 auto 0;z-index:49;background:var(--bg);border-bottom:1px solid var(--bd);padding:10px var(--pad) 22px;display:none;flex-direction:column}.sheet.on{display:flex}
+.sheet a{padding:14px 2px;border-bottom:1px solid var(--bd);font-size:17px}.sheet .btn{margin-top:16px}
+@media(max-width:1080px){.links{display:none}.burger{display:block}.nav .pri{margin-left:auto}}
+@media(max-width:420px){.nav .pri{padding:0 12px;font-size:14px}.logo small{display:none}}
+/* hero */
+.hero{position:relative;z-index:2;min-height:min(92vh,880px);display:flex;align-items:flex-end;padding:120px var(--pad) clamp(48px,7vw,96px);margin-top:68px;color:#fff;overflow:hidden;background:#0b141f}
+.slides{position:absolute;inset:0}.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}.slide.on{opacity:1}
+.slide img,.slide video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08)}.slide.on img,.slide.on video{animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.14) translate(1.5%,1%)}to{transform:scale(1.02) translate(0,0)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,17,28,.92) 0%,rgba(9,17,28,.7) 42%,rgba(9,17,28,.15) 75%),linear-gradient(0deg,rgba(9,17,28,.6),transparent 40%);pointer-events:none}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hin{position:relative;z-index:1;max-width:1240px;margin:0 auto;width:100%}.txt{max-width:660px}
+.hero h1{font-size:clamp(36px,4.8vw,66px);margin-bottom:20px;color:#fff}.hero .metal{background:linear-gradient(#d9b06a,#d9b06a);-webkit-background-clip:text;background-clip:text}
+.hero .lead{margin-bottom:28px;color:#d5e0d8}.hero .eyebrow{color:#d9b06a}.hero .out{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff;backdrop-filter:blur(6px)}.hero .out:hover{background:rgba(255,255,255,.22)}
+.hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sctl{position:absolute;z-index:1;right:var(--pad);bottom:clamp(48px,7vw,96px);display:flex;align-items:center;gap:14px;font-size:14px;color:#d5e0d8}
+.sctl b{color:#fff;font-weight:500;min-width:120px;text-align:right}.dots{display:flex;gap:6px}.dots button{width:28px;height:3px;border:0;padding:0;border-radius:2px;background:rgba(255,255,255,.3);cursor:pointer;position:relative;overflow:hidden}
+.dots button::after{content:"";position:absolute;inset:0;background:#b7863f;transform:scaleX(0);transform-origin:left}.dots button.on::after{animation:fillbar var(--dur,6s) linear forwards}.dots button.done::after{transform:scaleX(1)}
+@keyframes fillbar{to{transform:scaleX(1)}}
+@media(max-width:860px){.hero{min-height:82vh;padding-bottom:110px}.hero::after{background:linear-gradient(0deg,rgba(9,17,28,.95) 10%,rgba(9,17,28,.55) 60%,rgba(9,17,28,.3))}.sctl{left:var(--pad);right:auto;bottom:40px}.sctl b{text-align:left;min-width:0}}
+/* trust strip */
+.trust{position:relative;z-index:2;border-block:1px solid var(--bd);background:#fff}
+.trust ul{list-style:none;margin:0 auto;max-width:1240px;padding:18px var(--pad);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.trust li{display:flex;align-items:center;gap:12px;font-size:14.5px;font-weight:500}.trust svg{width:22px;height:22px;stroke:var(--g1);flex:none}
+@media(max-width:860px){.trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.trust ul{grid-template-columns:minmax(0,1fr)}}
+/* showcase */
+.show{position:relative;z-index:2;height:100vh;height:100svh;overflow:hidden}
+.sgrid{height:100%;max-width:1340px;margin:0 auto;padding:84px var(--pad) 40px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px}
+.mlist{list-style:none;margin:0;padding:0}.mlist li button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;font-size:clamp(24px,2.9vw,42px);font-weight:600;letter-spacing:-.03em;line-height:1.25;color:#c3ccd8;transition:color .4s;white-space:nowrap}
+.mlist li button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);opacity:0;transition:opacity .4s}
+.mlist li.on button{color:var(--fg)}.mlist li.on button::before{opacity:1}.mlist li button:focus-visible{outline:2px solid #cfa463}
+.stage{position:relative;width:min(56vh,40vw);aspect-ratio:1}.stage::before{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(18,28,43,.07),rgba(18,28,43,.03) 55%,transparent);pointer-events:none}.ring{position:absolute;inset:0;width:100%;height:100%}
+.minfo{max-width:340px;justify-self:end;opacity:0}.minfo .mb{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}.minfo .mb li{position:relative;padding-left:16px;font-size:14px;line-height:1.45;color:var(--mut)}.minfo .mb li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--g1)}.minfo .mb b{color:var(--fg);font-weight:600}.minfo small{color:var(--mut2);font-size:13px;font-variant-numeric:tabular-nums}.minfo h3{font-size:26px;margin:2px 0 8px}.minfo p{color:var(--mut);font-size:15px;line-height:1.5}
+.minfo .tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}.tags span{font-size:12.5px;padding:3px 10px;border-radius:99px;border:1px solid var(--bd);color:var(--mut);background:rgba(255,255,255,.03)}
+.prog{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:6px}.prog i{width:20px;height:3px;border-radius:2px;background:#d3dae3;transition:.4s}.prog i.on{background:var(--g1);width:38px}
+@media(max-width:860px){.sgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;align-content:start;gap:14px;padding-top:80px}
+ .mlist{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding:2px 0;-webkit-mask:linear-gradient(90deg,#000 85%,transparent)}.mlist::-webkit-scrollbar{display:none}.mlist li{flex:none}.mlist li button{font-size:18px;white-space:nowrap}.mlist li button::before{width:7px;height:7px}
+ .stage{width:min(64vw,32vh);justify-self:center}.minfo{justify-self:center;text-align:left;max-width:460px;width:100%}.minfo h3{font-size:21px;margin:0 0 4px}.minfo p{font-size:14px}.minfo .mb{margin-top:8px;gap:4px}.minfo .mb li{font-size:13px}.minfo .tags{display:none}.minfo .btn{margin-top:12px}}
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.why .card{padding:24px;transition:transform .3s,box-shadow .3s}.why .card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -26px rgba(0,0,0,.6)}
+.ico{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(207,164,99,.1);margin-bottom:18px}.ico svg{width:22px;height:22px;stroke:var(--g1)}
+.why p,.st p,.doc p{color:var(--mut);font-size:15px;margin-top:8px}
+@media(max-width:960px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.why{grid-template-columns:minmax(0,1fr)}}
+/* products */
+.car{margin:0 calc(-1*var(--pad))}.ctrack{display:flex;gap:18px;overflow-x:auto;padding:6px var(--pad) 18px;scrollbar-width:none;cursor:grab;-webkit-mask:linear-gradient(90deg,transparent,#000 var(--pad),#000 calc(100% - var(--pad)),transparent);mask:linear-gradient(90deg,transparent,#000 var(--pad),#000 calc(100% - var(--pad)),transparent)}
+.ctrack::-webkit-scrollbar{display:none}.ctrack.drag{cursor:grabbing}
+.pc{flex:0 0 clamp(240px,21vw,290px);display:flex;flex-direction:column;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}.pc:hover{transform:translateY(-4px);border-color:#6b5534;box-shadow:0 24px 40px -26px rgba(0,0,0,.65)}
+.pimg{aspect-ratio:11/8;overflow:hidden;background:#e7ebf0;position:relative}.pimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.pc:hover .pimg img{transform:scale(1.06)}
+.pimg em{z-index:1;position:absolute;left:12px;top:12px;font-style:normal;font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(15,24,36,.75);color:#e9d6a8;backdrop-filter:blur(4px)}
+.pb{padding:14px 16px 16px}.pb h3{font-size:17px}.pb p{color:var(--mut);font-size:14px;line-height:1.5;margin:4px 0 10px}.pb .tags{display:flex;flex-wrap:nowrap;gap:5px;overflow:hidden}.pb .tags span{font-size:12px;padding:2px 9px;white-space:nowrap}
+.pact{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;padding:28px 10px 10px;background:linear-gradient(transparent,rgba(8,22,14,.45));opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+.pact .btn{flex:1 1 50%;min-height:38px;padding:0 8px;font-size:13.5px;color:#fff;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:none}
+.pact .pri{background:rgba(217,168,66,.55);border-color:rgba(246,220,142,.6)}.pact .btn:hover{background:rgba(255,255,255,.3);transform:none}.pact .pri:hover{background:rgba(217,168,66,.75)}
+.pc:hover .pact,.pc:focus-within .pact{opacity:1;transform:none}
+@media(hover:none){.pact{opacity:1;transform:none}}
+.cnav{display:flex;gap:8px}.cnav button{width:44px;height:44px;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font-size:18px;cursor:pointer}.cnav button:hover{border-color:#c9b98e}
+/* about + form */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}@media(max-width:940px){.two{grid-template-columns:minmax(0,1fr)}}
+.facts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}.facts li{display:flex;gap:12px;color:var(--mut)}.facts b{color:var(--fg);font-weight:600}.facts svg{width:20px;height:20px;stroke:var(--g1);flex:none;margin-top:3px}
+.form{padding:clamp(20px,3vw,32px);transition:box-shadow .4s,border-color .4s}.form.hl{border-color:#b7863f;box-shadow:0 0 0 4px rgba(183,134,63,.2)}
+.form h3{font-size:22px}.form>div>p{color:var(--mut);font-size:15px;margin:6px 0 20px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fg .full{grid-column:1/-1}@media(max-width:520px){.fg{grid-template-columns:minmax(0,1fr)}}
+label{font-size:14px;font-weight:500;display:block}label b{color:#e0866f;font-weight:500}
+input,select,textarea{display:block;width:100%;margin-top:6px;font:16px Geist,system-ui,sans-serif;padding:0 12px;height:44px;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--fg)}
+textarea{height:84px;padding:10px 12px;resize:vertical}input:hover,select:hover,textarea:hover{border-color:var(--mut2)}input::placeholder,textarea::placeholder{color:#9aa4b2}select option{background:#fff}
+.err{display:block;font-size:12.5px;color:#e0866f;min-height:0;margin-top:4px;font-weight:400}[aria-invalid=true]{border-color:#e0866f}
+.form .pri{width:100%;margin-top:18px}.note{font-size:13px;color:var(--mut2);margin-top:12px;text-align:center}
+.done{display:none;text-align:center;padding:28px 4px}.done.on{display:block}.done p{color:var(--mut);margin:8px 0 18px}.spin{width:16px;height:16px;border:2px solid rgba(0,0,0,.25);border-top-color:#1e1405;border-radius:50%;animation:rot .8s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+/* industries */
+.ind{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.ic{padding:22px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between}.ic svg{width:34px;height:34px;stroke:var(--g1)}.ic p{color:var(--mut);font-size:14px;margin-top:6px}
+@media(max-width:1000px){.ind{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){.ind{grid-template-columns:repeat(2,minmax(0,1fr))}.ic{min-height:150px}}@media(max-width:380px){.ind{grid-template-columns:minmax(0,1fr)}}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;border-top:1px solid var(--bd)}
+.st{padding:26px 24px 8px 0;position:relative}.st::before{counter-increment:s;content:"0" counter(s);display:block;font-size:14px;font-weight:600;color:var(--g1);margin-bottom:14px}
+.st::after{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--g1)}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}}@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+/* documentation */
+.dband{background:#122032;border-block:1px solid var(--bd);color:var(--fg)}.dband h2{color:var(--fg)}.dband .lead{color:var(--mut)}.dband .eyebrow{color:var(--g1)}
+.docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.doc{padding:22px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r)}
+.doc svg{width:26px;height:26px;stroke:#e9c46f;margin-bottom:14px}.doc h3{color:var(--fg)}.doc p{color:var(--mut)}
+.creds{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:22px;border-top:1px solid var(--bd);font-size:14.5px;color:var(--mut)}.creds b{color:var(--fg);font-weight:500}
+@media(max-width:960px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.docs{grid-template-columns:minmax(0,1fr)}}
+/* faq */
+details{border-bottom:1px solid var(--bd)}summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:500;font-size:17px;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;flex:none;margin-top:7px;border-right:1.5px solid var(--mut);border-bottom:1.5px solid var(--mut);transform:rotate(45deg);transition:.3s}details[open] summary::after{transform:rotate(-135deg)}details p{padding:0 0 18px;color:var(--mut)}
+/* insights */
+.ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}@media(max-width:900px){.ins{grid-template-columns:minmax(0,1fr)}}
+.ia{overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}.ia:hover{transform:translateY(-3px);box-shadow:0 20px 40px -26px rgba(0,0,0,.65)}
+.ia img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}.ia div{padding:18px 20px 22px}.ia time{font-size:13px;color:var(--mut2)}.ia h3{margin:6px 0 10px}.ia span{font-size:14px;font-weight:500;color:var(--g1)}
+@media(max-width:900px){.ia{flex-direction:row}.ia img{width:38%;aspect-ratio:auto}}@media(max-width:480px){.ia{flex-direction:column}.ia img{width:100%;aspect-ratio:16/9}}
+/* cta + footer */
+.cband{padding:clamp(28px,5vw,56px);border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;color:var(--fg);border:1px solid #2f4058;background:radial-gradient(circle at 88% 40%,rgba(183,134,63,.16),transparent 55%),linear-gradient(135deg,#1a2a3f,#111c2b)}
+.cband h2{color:var(--fg);font-size:clamp(24px,3.2vw,38px)}.cband p{color:var(--mut);margin-top:10px;max-width:520px}
+footer{position:relative;z-index:2;background:#0b131d;border-top:1px solid var(--bd);color:var(--mut);padding:56px var(--pad) 26px}
+.biz{max-width:1240px;margin:0 auto 40px;padding:18px 22px;border:1px solid var(--bd);border-radius:var(--r);background:#132235;display:flex;justify-content:space-between;align-items:center;gap:12px 18px;flex-wrap:wrap}.biz b{color:var(--fg);font-weight:600}.biz button{color:#f0d78c}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px;max-width:1240px;margin:0 auto}footer .logo{color:var(--fg)}footer .logo small{color:var(--mut)}
+footer h4{color:var(--g1);font-size:14px;font-weight:600;margin:0 0 14px}footer ul{list-style:none;margin:0;padding:0;font-size:14.5px}footer li{margin-bottom:9px}footer a:hover{color:#e2c38b}
+.copy{max-width:1240px;margin:40px auto 0;padding-top:20px;border-top:1px solid var(--bd);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);z-index:80;display:none;place-items:center;padding:16px}.ov.on{display:grid}
+.mdl{background:var(--card);border-radius:16px;max-width:620px;width:100%;max-height:88vh;overflow:auto;position:relative;animation:pop .25s}
+.qbox{position:relative;width:min(640px,100%);max-height:90vh;max-height:90svh;overflow:auto;border-radius:16px;animation:pop .25s}.qbox .form{margin:0;opacity:1!important;transform:none!important;box-shadow:0 30px 80px -20px rgba(10,18,28,.5)}.qbox .x{top:12px;right:12px;background:var(--card2)}.qslot{display:contents}
+.mdl img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block}.mdl .mb{padding:22px clamp(18px,4vw,32px) 28px}.mdl h3{font-size:24px;margin:4px 0 12px}.mdl p{color:var(--mut);margin-bottom:12px}
+.x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:22px;cursor:pointer;color:#121c2b;z-index:1}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+/* chat */
+.fab{position:fixed;right:20px;bottom:20px;z-index:70;width:58px;height:58px;border-radius:50%;background:#b7863f;border:0;cursor:pointer;box-shadow:0 12px 28px -10px rgba(0,0,0,.6);color:#0f1824;display:grid;place-items:center}
+.fab .dot{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:#e24b3b;border:2px solid #0f1824;display:none}.fab.nudge .dot{display:block}
+.bot{position:fixed;right:20px;bottom:90px;z-index:70;width:min(380px,calc(100vw - 24px));height:min(580px,calc(100vh - 120px));height:min(580px,calc(100svh - 120px));background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:0 30px 70px -20px rgba(0,0,0,.7);display:flex;flex-direction:column;overflow:hidden;transform:translateY(14px);opacity:0;pointer-events:none;transition:.22s}
+.bot.on{transform:none;opacity:1;pointer-events:auto}
+.bh{padding:12px 14px;display:flex;align-items:center;gap:12px;background:#132235;border-bottom:1px solid var(--bd);color:var(--fg)}.av{width:38px;height:38px;border-radius:10px;background:#b7863f;display:grid;place-items:center;color:#0f1824;font-weight:700}
+.bh small{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:12px}.bh small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--wa)}
+.bh button{margin-left:auto;background:none;border:0;color:var(--mut);font-size:24px;cursor:pointer;width:42px;height:42px;border-radius:8px}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--card2)}
+.m{max-width:86%;padding:9px 12px;border-radius:12px;font-size:14.5px;line-height:1.45;animation:pop .2s;white-space:pre-line}.m.b{background:var(--card);border:1px solid var(--bd);align-self:flex-start;border-top-left-radius:3px}.m.u{background:#f6ecdb;border:1px solid #ead6b3;align-self:flex-end;border-top-right-radius:3px}
+.typing{display:flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:var(--mut2);animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes bl{50%{opacity:.2}}
+.qr{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;background:var(--card2)}.qr:empty{display:none}.qr button{background:var(--card);border:1px solid var(--bd);color:var(--fg);border-radius:99px;padding:7px 12px;font:500 13.5px Geist,system-ui,sans-serif;cursor:pointer;min-height:36px}.qr button:hover{border-color:var(--g1);color:var(--g1)}
+.bi{display:flex;gap:8px;padding:10px;border-top:1px solid var(--bd)}.bi input{margin:0}.bi button{width:44px;height:44px;flex:none;border-radius:9px;border:0;background:#b7863f;color:#fff;font-size:16px;cursor:pointer}
+.bnote{font-size:11.5px;color:var(--mut2);text-align:center;padding:0 10px 8px}
+/* engagement toasts */
+.toast{position:fixed;right:20px;bottom:90px;z-index:65;width:min(360px,calc(100vw - 24px));background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:0 24px 50px -18px rgba(0,0,0,.6);padding:18px 18px 16px;animation:pop .3s}
+.toast h4{margin:0 34px 6px 0;font-size:16px;line-height:1.35}.toast p{color:var(--mut);font-size:14px;margin-bottom:12px}.toast .cta .btn{flex:1}.toast .x{top:6px;right:6px;width:36px;height:36px;font-size:20px;background:none;color:var(--mut)}
+.toast .fg{gap:8px}.toast input{height:40px;margin-top:4px}.toast label{font-size:13px}
+.sbar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:64;width:min(720px,calc(100vw - 110px));background:#17263a;border:1px solid #2f4058;color:var(--fg);border-radius:12px;padding:12px 12px 12px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);animation:pop .3s}
+.sbar p{font-size:14.5px;flex:1}.sbar .x{position:static;background:none;color:var(--mut);flex:none}
+@media(max-width:600px){.toast{padding:14px 14px 12px}.toast p{display:none}.toast h4{font-size:15px;margin-bottom:10px}.fab{right:12px;bottom:12px;width:52px;height:52px}.bot{right:12px;bottom:74px}.toast{right:12px;bottom:74px}.sbar{left:12px;right:76px;transform:none;width:auto;bottom:12px;padding:10px 8px 10px 14px}.sbar p{font-size:13px}.sbar .btn{display:none}.sbar{cursor:pointer}}
+.rv{opacity:1}.ga .rv{opacity:0;transform:translateY(24px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ga .rv{opacity:1;transform:none}}
+
+.dband,.cband,footer,.sbar,.bh{--bg:#0f1824;--card:#152131;--card2:#1b293b;--bd:#26364b;--fg:#e8ecf1;--mut:#a4b0bf;--mut2:#71809a;--line2:#31435b;--hov:rgba(255,255,255,.05);color-scheme:dark}.dband .eyebrow,.cband .eyebrow,footer h4{color:#cfa463}
+/* MAVV loader — all classes prefixed ld- (root element .ld) */
+html.ld-lock,html.ld-lock body{overflow:hidden!important;overscroll-behavior:none}
+.ld{position:fixed;inset:0;z-index:200;color:#eef2f7;font-family:Geist,system-ui,sans-serif;pointer-events:all;-webkit-font-smoothing:antialiased}
+.ld-panel{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(183,134,63,.14),transparent 60%),#0f1824;clip-path:inset(0 0 0 0);will-change:clip-path}
+.ld-inner{position:absolute;inset:0;display:grid;place-items:center}
+.ld-mark{display:flex;align-items:center;gap:clamp(12px,2vw,20px)}
+.ld-mark svg{width:clamp(52px,7vw,84px);height:auto;overflow:visible}
+.ld-hex,.ld-m{stroke-dasharray:1;stroke-dashoffset:1}
+.ld-word{display:flex;flex-direction:column;overflow:hidden}
+.ld-w1{font-weight:600;font-size:clamp(30px,4.4vw,52px);letter-spacing:.06em;line-height:1;transform:translateY(110%)}
+.ld-w2{margin-top:8px;font-size:clamp(9.5px,1vw,12px);letter-spacing:.24em;color:#9aa6b6;opacity:0}
+.ld-foot{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(26px,5vh,52px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.ld-tag{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#7d8898;padding-bottom:.6em}
+.ld-count{font-weight:300;font-size:clamp(56px,11vw,150px);line-height:.8;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#eef2f7}
+.ld-count i{font-style:normal;font-size:.36em;color:#b7863f;margin-left:.08em;vertical-align:top}
+.ld-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.06)}
+.ld-bar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#a8792b,#e9c46f)}
+.ld.ld-out .ld-inner,.ld.ld-out .ld-foot,.ld.ld-out .ld-bar{opacity:0;transition:opacity .25s ease,transform .6s cubic-bezier(.7,0,.3,1);transform:translateY(-4vh)}
+html.ld-done .ld{display:none}
+@media (max-width:560px){.ld-tag{display:none}.ld-foot{justify-content:flex-end}}
+@media (prefers-reduced-motion:reduce){.ld-count{visibility:hidden}.ld-hex,.ld-m{stroke-dashoffset:0}.ld-w1{transform:none}.ld-w2{opacity:1}}
+
+/* =====================================================================
+   MAVV bottom sections: bt-strip (commodity marquee) + bt-cta (final CTA)
+   All classes prefixed bt-. Works without JS and without GSAP.
+   ===================================================================== */
+
+/* ---------- bt-strip: thin bordered marquee of commodity cells ---------- */
+.bt-strip{position:relative;z-index:2;background:var(--bg,#f3f5f8);padding:clamp(40px,5vw,72px) 0 clamp(48px,6vw,88px);--bt-cell:clamp(148px,13vw,200px);--bt-ico:#8a94a3}
+.bt-strip-cap{max-width:1240px;margin:0 auto 18px;padding:0 var(--pad,max(5vw,16px));display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;font-size:13px;color:var(--mut2,#7d8898);letter-spacing:.02em}
+.bt-strip-cap span:first-child{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--g1,#a8772f)}
+.bt-strip-cap span:first-child::before{content:"";width:18px;height:1px;background:currentColor}
+.bt-marq{overflow:hidden;border-block:1px solid var(--bd,#dce2ea);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.bt-track{display:flex;width:max-content;animation:bt-marq 56s linear infinite}
+.bt-strip:hover .bt-track,.bt-strip:focus-within .bt-track,.bt-strip.bt-off .bt-track{animation-play-state:paused}
+.bt-group{display:flex;list-style:none;margin:0;padding:0}
+.bt-cell{width:var(--bt-cell);height:clamp(104px,8.4vw,128px);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-right:1px solid var(--bd,#dce2ea);color:var(--bt-ico);text-align:center;padding:0 10px;transition:color .25s,background .25s}
+.bt-cell svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.bt-cell b{font-weight:500;font-size:14px;line-height:1.2;letter-spacing:-.005em;color:#5f6b7c}
+.bt-cell small{font-size:11.5px;line-height:1.2;color:var(--bt-ico);letter-spacing:.02em}
+.bt-cell:hover{color:var(--g1,#a8772f);background:rgba(18,28,43,.025)}.bt-cell:hover b{color:var(--fg,#121c2b)}
+@keyframes bt-marq{to{transform:translateX(-50%)}}
+
+/* ---------- bt-cta: final dark call to action with giant MAVV mark ---------- */
+.bt-cta{position:relative;z-index:2;overflow:hidden;isolation:isolate;background:#0f1824;color:#e8ecf1;color-scheme:dark;
+  min-height:clamp(560px,88vh,900px);display:grid;place-items:center;padding:clamp(88px,12vw,180px) var(--pad,max(5vw,16px));text-align:center}
+.bt-mark{position:absolute;left:50%;top:50%;height:112%;width:auto;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-2;pointer-events:none;overflow:visible}
+.bt-relief path{fill:url(#bt-relief);stroke:#1e2f45;stroke-width:1.5;vector-effect:non-scaling-stroke}
+/* soft vignette keeps the headline legible over the mark */
+.bt-cta::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 52% 40% at 50% 52%,rgba(15,24,36,.82),rgba(15,24,36,.35) 60%,transparent 80%),linear-gradient(#0f1824,transparent 14%,transparent 86%,#0f1824)}
+
+/* streaks: a short dash travels along each outline (pathLength=1000) */
+.bt-st path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bt-head{stroke-width:4.5;stroke-dasharray:60 940;animation:bt-run var(--d) linear infinite}
+.bt-tail{stroke-width:3;stroke-dasharray:160 840;opacity:.32;animation:bt-runT var(--d) linear infinite}
+.bt-st path{animation-delay:calc(var(--o) / -1000 * var(--d))}
+.bt-st--w{--d:11s;stroke:#f4f6f8;color:#f4f6f8}.bt-st--w path{stroke:#f4f6f8}
+.bt-st--a{--d:9s}.bt-st--a path{stroke:#d9a05a}
+.bt-st--b{--d:13s}.bt-st--b path{stroke:#7fa7d1;animation-direction:reverse}
+.bt-st--b .bt-tail{animation-name:bt-run}
+@keyframes bt-run{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+@keyframes bt-runT{from{stroke-dashoffset:1100}to{stroke-dashoffset:100}}
+.bt-cta.bt-off .bt-st path{animation-play-state:paused}
+
+.bt-cta-in{position:relative;max-width:980px;display:flex;flex-direction:column;align-items:center}
+.bt-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#cfa463;margin-bottom:22px}
+.bt-eyebrow::before,.bt-eyebrow::after{content:"";width:18px;height:1px;background:currentColor;opacity:.7}
+.bt-cta h2{margin:0;color:#fff;font-weight:600;font-size:clamp(40px,7.2vw,104px);line-height:.98;letter-spacing:-.045em;max-width:12ch;text-wrap:balance}
+.bt-cta p{margin:clamp(18px,2vw,26px) 0 0;color:#a4b0bf;font-size:clamp(15.5px,1.3vw,18px);line-height:1.55;max-width:480px}
+.bt-cta-act{margin-top:clamp(28px,3.2vw,40px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.bt-btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid #d9a05a;background:#b7863f;color:#fff;font:600 13px/1 Geist,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,box-shadow .25s,transform .2s;box-shadow:0 0 0 0 rgba(217,160,90,0)}
+.bt-btn span{font-size:15px;letter-spacing:0;transition:transform .25s}
+.bt-btn:hover{background:#c39047;box-shadow:0 0 28px -4px rgba(217,160,90,.55)}.bt-btn:hover span{transform:translate(2px,-2px)}
+.bt-wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;background:none;border:0;color:#a4b0bf;font:500 14.5px Geist,system-ui,sans-serif;cursor:pointer}
+.bt-wa::before{content:"";width:16px;height:16px;flex:none;background:#3ccf6e;-webkit-mask:var(--waico) center/contain no-repeat;mask:var(--waico) center/contain no-repeat}
+.bt-wa:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.bt-btn:focus-visible,.bt-wa:focus-visible{outline:2px solid #cfa463;outline-offset:3px}
+
+@media(max-width:600px){
+  .bt-mark{height:auto;width:122%}
+  .bt-cta{min-height:620px}
+  .bt-head{stroke-width:6}.bt-tail{stroke-width:4}
+}
+
+/* reduced motion: streaks parked statically along the outline, strip becomes a manual scroller */
+@media(prefers-reduced-motion:reduce){
+  .bt-st path{animation:none!important}
+  .bt-st--w .bt-head{stroke-dashoffset:1000}.bt-st--w .bt-tail{stroke-dashoffset:1100}
+  .bt-st--a .bt-head{stroke-dashoffset:620}.bt-st--a .bt-tail{stroke-dashoffset:720}
+  .bt-st--b .bt-head{stroke-dashoffset:360}.bt-st--b .bt-tail{stroke-dashoffset:360}
+  .bt-track{animation:none!important}
+  .bt-marq{overflow-x:auto;scrollbar-width:thin}
+  .bt-group[aria-hidden="true"]{display:none}
+}
+
+/* ===== MAVV ANIMATION LAYER (motiveone-inspired) — paste at the END of the main <style> ===== */
+/* Hero text stays hidden only until anim.js takes over (an-ready). Failsafe: shows itself after 5 s if the script never runs. */
+@media (prefers-reduced-motion:no-preference){
+ .ga:not(.an-ready) .hero h1,.ga:not(.an-ready) .hero .hi{opacity:0;animation:an-fs .01s 5s forwards}
+}
+@keyframes an-fs{to{opacity:1}}
+
+/* 1. masked line reveal (split headings). Wrappers exist only during the entrance, then the original markup is restored */
+.an-line{display:block;overflow-x:visible;overflow-y:clip;padding-bottom:.14em;margin-bottom:-.14em}
+.an-li{display:inline-block;white-space:nowrap;vertical-align:top}
+.an-w{display:inline}
+
+/* 3. glass-card entrance: a light sheen crosses the card once */
+.an-card{position:relative;overflow:hidden}
+.an-card::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(105deg,transparent 35%,rgba(207,164,99,.16) 50%,transparent 65%);transform:translateX(-110%)}
+.an-card.an-in::after{animation:an-sheen 1.5s .15s cubic-bezier(.45,0,.2,1) forwards}
+@keyframes an-sheen{to{transform:translateX(110%)}}
+.an-busy{transition:none!important}
+
+/* 5. process timeline: gold progress line draws over the grey rule, dots pop as it reaches each step */
+.an-steps{position:relative}
+.an-steps::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--g1);transform:scaleX(var(--an-p,1));transform-origin:0 50%;pointer-events:none}
+.an-steps .st::after{transition:transform .6s cubic-bezier(.3,1.7,.5,1)}
+.an-steps.an-arm .st::after{transform:scale(0)}
+.an-steps.an-arm .st.an-in::after{transform:scale(1)}
+
+/* 6. magnetic primary buttons: keep colour transitions, drop the CSS transform transition GSAP now drives */
+.an-mag{transition:background .2s,border-color .2s,color .2s}
+
+@media (prefers-reduced-motion:reduce){.an-card::after,.an-steps::before{display:none}}
+
+.dprice{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:14px 16px;border:1px solid var(--bd);border-radius:12px;background:linear-gradient(135deg,rgba(183,134,63,.10),rgba(183,134,63,.02));margin:4px 0 8px}.dprice small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--g1);font-weight:600}.dprice b{font-size:24px;letter-spacing:-.02em}.dprice span{font-size:12px;color:var(--mut)}.dnote{font-size:12.5px!important;color:var(--mut)!important;margin-bottom:16px}
+.hero{padding-bottom:clamp(24px,3.2vw,48px)!important}@media(max-width:760px){.hero{padding-bottom:40px!important}}
+.links a[aria-current],.sheet a[aria-current]{color:var(--g1)!important}
+body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!important}
+.crumb{display:flex;gap:8px;font-size:13px;color:var(--mut);margin-bottom:18px}.crumb a{color:var(--mut)}.crumb a:hover{color:var(--g1)}.dband .crumb,.dband .crumb a{color:#9fb0c4}
+.ccard{padding:28px}.ccard h3{margin-bottom:10px}.ccard ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:12px}.ccard li{display:flex;flex-direction:column;font-size:15px}.ccard li small{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.ccard li a{color:var(--fg);font-weight:600}
+</style>
+</head>
+<body class="sub">
+<!-- MAVV loader: paste right after <body> -->
+<div class="ld" id="ld" role="status" aria-live="polite" aria-label="Loading MAVV Impex">
+  <div class="ld-panel"></div>
+  <div class="ld-inner">
+    <div class="ld-mark">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="ld-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9c46f"/><stop offset=".5" stop-color="#a8792b"/><stop offset="1" stop-color="#d9a842"/></linearGradient></defs><path class="ld-hex" pathLength="1" d="M16 2l12 7v14l-12 7-12-7V9z" fill="none" stroke="url(#ld-lg)" stroke-width="1.6"/><path class="ld-m" pathLength="1" d="M9 21V11l7 6 7-6v10" fill="none" stroke="url(#ld-lg)" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <div class="ld-word"><span class="ld-w1">MAVV</span><span class="ld-w2">IMPEX · GLOBAL TRADE</span></div>
+    </div>
+  </div>
+  <div class="ld-foot">
+    <span class="ld-tag">Minerals · Metals · Energy · Agri</span>
+    <span class="ld-count"><b id="ld-n">0</b><i>%</i></span>
+  </div>
+  <div class="ld-bar"><i id="ld-bar"></i></div>
+</div>
+
+<script>try{if(sessionStorage.getItem('mavvLd')){var _l=document.getElementById('ld');_l&&_l.remove()}else sessionStorage.setItem('mavvLd','1')}catch(e){}</script>
+<script>
+/* MAVV loader — counter + logo draw + upward wipe. Works with or without GSAP. */
+{
+  const root = document.documentElement;
+  const el = document.getElementById('ld');
+  if (!el) { root.classList.add('ld-done'); window.dispatchEvent(new Event('mavv:loaded')); }
+  else {
+    root.classList.add('ld-lock');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const nEl = document.getElementById('ld-n'), bar = document.getElementById('ld-bar');
+    const panel = el.querySelector('.ld-panel');
+    const hex = el.querySelector('.ld-hex'), m = el.querySelector('.ld-m');
+    const w1 = el.querySelector('.ld-w1'), w2 = el.querySelector('.ld-w2');
+    const t0 = performance.now(), MIN = 1200, MAX = 3500;
+    let loaded = document.readyState === 'complete', finished = false, shown = 0, raf;
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const clamp = v => Math.max(0, Math.min(1, v));
+
+    // Intro: logo stroke draws, wordmark rises (CSS-driven values, rAF timeline)
+    function intro(t) {
+      const a = clamp(t / 700), b = clamp((t - 250) / 600), c = clamp((t - 450) / 500), d = clamp((t - 700) / 400);
+      hex.style.strokeDashoffset = 1 - ease(a);
+      m.style.strokeDashoffset = 1 - ease(b);
+      w1.style.transform = 'translateY(' + (110 * (1 - ease(c))) + '%)';
+      w2.style.opacity = ease(d);
+    }
+    // Counter: eases toward a target. Before load it creeps to 90%, after load it runs to 100%.
+    function tick(now) {
+      const t = now - t0;
+      if (!reduce) intro(t);
+      const cap = loaded ? 100 : Math.min(90, 90 * (t / MAX) + 20);
+      const goal = Math.min(cap, 100 * clamp(t / MIN)); // never faster than MIN
+      shown += (goal - shown) * (loaded ? 0.28 : 0.08);
+      if (loaded && t >= MIN && 100 - shown < 0.6) shown = 100;
+      nEl.textContent = Math.round(shown);
+      bar.style.transform = 'scaleX(' + (shown / 100) + ')';
+      if (shown >= 100) return leave();
+      if (t >= MAX) { shown = 100; nEl.textContent = '100'; bar.style.transform = 'scaleX(1)'; return leave(); }
+      raf = requestAnimationFrame(tick);
+    }
+    function done() {
+      if (finished) return; finished = true;
+      cancelAnimationFrame(raf);
+      root.classList.remove('ld-lock');
+      root.classList.add('ld-done');
+      el.setAttribute('aria-hidden', 'true');
+      window.dispatchEvent(new Event('mavv:loaded'));
+    }
+    function leave() {
+      cancelAnimationFrame(raf);
+      el.classList.add('ld-out');
+      if (reduce) { el.style.transition = 'opacity .3s'; el.style.opacity = 0; return setTimeout(done, 320); }
+      const g = window.gsap;
+      if (g) {
+        g.timeline({ onComplete: done })
+          .to(panel, { clipPath: 'inset(0 0 100% 0)', duration: .85, ease: 'expo.inOut', delay: .1 });
+      } else {
+        panel.style.transition = 'clip-path .85s cubic-bezier(.87,0,.13,1) .1s';
+        requestAnimationFrame(() => { panel.style.clipPath = 'inset(0 0 100% 0)'; });
+        setTimeout(done, 1000);
+      }
+      el.style.pointerEvents = 'none';
+    }
+    if (!loaded) window.addEventListener('load', () => { loaded = true; }, { once: true });
+    if (reduce) { // minimal: show mark static, fade after MIN or load
+      nEl.textContent = '';
+      const go = () => { if (!finished && !el.classList.contains('ld-out')) leave(); };
+      setTimeout(() => loaded ? go() : window.addEventListener('load', go, { once: true }), MIN);
+      setTimeout(go, MAX);
+    } else raf = requestAnimationFrame(tick);
+    setTimeout(() => { if (!finished) done(); }, MAX + 1600); // hard safety net
+  }
+}
+
+</script>
+<canvas id="topo" aria-hidden="true"></canvas><div class="gridbg" aria-hidden="true"></div><canvas id="gl" aria-hidden="true"></canvas>
+
+<header id="hd"><nav class="nav" aria-label="Main">
+  <a class="logo" href="index.html" aria-label="MAVV Impex home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9c46f"/><stop offset=".5" stop-color="#a8792b"/><stop offset="1" stop-color="#d9a842"/></linearGradient></defs><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M9 21V11l7 6 7-6v10" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linejoin="round"/></svg><span>MAVV<small>IMPEX · GLOBAL TRADE</small></span></a>
+  <div class="links"><a href="about.html">About us</a><a href="index.html#products">Commodities</a><a href="industries.html">Industries</a><a href="process.html" aria-current="page">Process</a><a href="documentation.html">Documentation</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a></div>
+  <button class="btn pri sm" data-quote>Request a quote</button>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i><i></i></button>
+</nav></header>
+<div class="sheet" id="sheet"><a href="about.html">About us</a><a href="index.html#products">Commodities</a><a href="industries.html">Industries</a><a href="process.html" aria-current="page">Trading process</a><a href="documentation.html">Documentation</a><a href="faq.html">FAQ</a><a href="insights.html">Insights</a><button class="btn wab" data-chat>Chat with our trade desk</button></div>
+
+<main>
+<section class="band" id="process" ><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Trading process</span></nav>
+  <div class="head rv"><div><span class="eyebrow">Our trading process</span><h2>A structured approach to global commodity trading.</h2></div></div>
+  <div class="steps rv" id="steps"></div>
+</div></section>
+
+<!-- ===== bt-cta: final call to action (replaces the old .cband section) ===== -->
+<section class="bt-cta" id="contact-cta" aria-labelledby="bt-cta-h">
+  <svg class="bt-mark" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="bt-relief" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18273a"/><stop offset="1" stop-color="#131f2f"/></linearGradient>
+      <filter id="bt-glow" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="1200">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="b2"/>
+        <feMerge><feMergeNode in="b1"/><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <g class="bt-relief">
+      <path fill-rule="evenodd" d="M477.0,32.2 106.3,246.2 100.7,250.0 95.6,254.7 91.3,260.1 87.9,266.0 85.4,272.4 83.9,279.1 83.3,286.0 83.3,714.0 83.9,720.9 85.4,727.6 87.9,734.0 91.3,739.9 95.6,745.3 100.7,750.0 106.3,753.8 477.0,967.8 483.2,970.8 489.8,972.8 496.6,973.9 503.4,973.9 510.2,972.8 516.8,970.8 523.0,967.8 893.7,753.8 899.3,750.0 904.4,745.3 908.7,739.9 912.1,734.0 914.6,727.6 916.1,720.9 916.7,714.0 916.7,286.0 916.1,279.1 914.6,272.4 912.1,266.0 908.7,260.1 904.4,254.7 899.3,250.0 893.7,246.2 523.0,32.2 516.8,29.2 510.2,27.2 503.4,26.1 496.6,26.1 489.8,27.2 483.2,29.2Z M514.0,133.2 508.7,130.8 502.9,129.6 497.1,129.6 491.3,130.8 486.0,133.2 189.3,304.5 184.6,307.9 180.7,312.3 177.8,317.3 176.0,322.9 175.3,328.7 175.3,671.3 176.0,677.1 177.8,682.7 180.7,687.7 184.6,692.1 189.3,695.5 486.0,866.8 491.3,869.2 497.1,870.4 502.9,870.4 508.7,869.2 514.0,866.8 810.7,695.5 815.4,692.1 819.3,687.7 822.2,682.7 824.0,677.1 824.7,671.3 824.7,328.7 824.0,322.9 822.2,317.3 819.3,312.3 815.4,307.9 810.7,304.5Z"/>
+      <path d="M351.0,468.7 470.4,571.2 476.8,575.6 483.3,578.8 495.3,581.7 502.5,581.9 509.7,580.9 516.7,578.8 523.2,575.6 529.6,571.2 649.0,468.4 649.0,641.4 649.8,650.3 653.6,661.9 657.2,668.1 661.8,673.7 668.9,679.8 675.1,683.4 681.9,686.0 693.9,687.9 701.1,687.5 708.1,686.0 716.8,682.4 722.9,678.5 728.2,673.7 732.8,668.1 736.4,661.9 740.2,650.3 741.0,641.4 741.0,367.5 739.1,355.3 736.7,348.7 733.3,342.6 727.5,335.6 722.2,331.0 716.3,327.3 705.2,323.2 698.3,322.2 691.4,322.2 684.5,323.3 677.8,325.4 669.7,329.6 664.6,333.5 500.0,475.3 335.4,333.5 330.3,329.6 324.1,326.3 317.6,323.8 310.8,322.4 303.8,322.1 296.8,322.8 290.1,324.6 283.7,327.3 276.1,332.3 267.9,340.9 263.3,348.7 259.8,360.0 259.0,367.5 259.0,642.5 259.8,650.3 261.7,657.2 264.6,663.8 268.5,669.9 273.3,675.2 278.9,679.8 285.1,683.4 291.9,686.0 298.9,687.5 311.1,687.5 320.2,685.3 326.8,682.4 332.9,678.5 341.5,669.9 346.4,661.9 349.0,655.1 350.5,648.1 351.0,641.4Z"/>
+    </g>
+    <g class="bt-streaks">
+      <g class="bt-st bt-st--w" filter="url(#bt-glow)"><path class="bt-tail" d="M477.0,32.2 106.3,246.2 100.7,250.0 95.6,254.7 91.3,260.1 87.9,266.0 85.4,272.4 83.9,279.1 83.3,286.0 83.3,714.0 83.9,720.9 85.4,727.6 87.9,734.0 91.3,739.9 95.6,745.3 100.7,750.0 106.3,753.8 477.0,967.8 483.2,970.8 489.8,972.8 496.6,973.9 503.4,973.9 510.2,972.8 516.8,970.8 523.0,967.8 893.7,753.8 899.3,750.0 904.4,745.3 908.7,739.9 912.1,734.0 914.6,727.6 916.1,720.9 916.7,714.0 916.7,286.0 916.1,279.1 914.6,272.4 912.1,266.0 908.7,260.1 904.4,254.7 899.3,250.0 893.7,246.2 523.0,32.2 516.8,29.2 510.2,27.2 503.4,26.1 496.6,26.1 489.8,27.2 483.2,29.2Z" pathLength="1000" style="--o:0"/><path class="bt-head" d="M477.0,32.2 106.3,246.2 100.7,250.0 95.6,254.7 91.3,260.1 87.9,266.0 85.4,272.4 83.9,279.1 83.3,286.0 83.3,714.0 83.9,720.9 85.4,727.6 87.9,734.0 91.3,739.9 95.6,745.3 100.7,750.0 106.3,753.8 477.0,967.8 483.2,970.8 489.8,972.8 496.6,973.9 503.4,973.9 510.2,972.8 516.8,970.8 523.0,967.8 893.7,753.8 899.3,750.0 904.4,745.3 908.7,739.9 912.1,734.0 914.6,727.6 916.1,720.9 916.7,714.0 916.7,286.0 916.1,279.1 914.6,272.4 912.1,266.0 908.7,260.1 904.4,254.7 899.3,250.0 893.7,246.2 523.0,32.2 516.8,29.2 510.2,27.2 503.4,26.1 496.6,26.1 489.8,27.2 483.2,29.2Z" pathLength="1000" style="--o:0"/></g>
+      <g class="bt-st bt-st--a" filter="url(#bt-glow)"><path class="bt-tail" d="M351.0,468.7 470.4,571.2 476.8,575.6 483.3,578.8 495.3,581.7 502.5,581.9 509.7,580.9 516.7,578.8 523.2,575.6 529.6,571.2 649.0,468.4 649.0,641.4 649.8,650.3 653.6,661.9 657.2,668.1 661.8,673.7 668.9,679.8 675.1,683.4 681.9,686.0 693.9,687.9 701.1,687.5 708.1,686.0 716.8,682.4 722.9,678.5 728.2,673.7 732.8,668.1 736.4,661.9 740.2,650.3 741.0,641.4 741.0,367.5 739.1,355.3 736.7,348.7 733.3,342.6 727.5,335.6 722.2,331.0 716.3,327.3 705.2,323.2 698.3,322.2 691.4,322.2 684.5,323.3 677.8,325.4 669.7,329.6 664.6,333.5 500.0,475.3 335.4,333.5 330.3,329.6 324.1,326.3 317.6,323.8 310.8,322.4 303.8,322.1 296.8,322.8 290.1,324.6 283.7,327.3 276.1,332.3 267.9,340.9 263.3,348.7 259.8,360.0 259.0,367.5 259.0,642.5 259.8,650.3 261.7,657.2 264.6,663.8 268.5,669.9 273.3,675.2 278.9,679.8 285.1,683.4 291.9,686.0 298.9,687.5 311.1,687.5 320.2,685.3 326.8,682.4 332.9,678.5 341.5,669.9 346.4,661.9 349.0,655.1 350.5,648.1 351.0,641.4Z" pathLength="1000" style="--o:380"/><path class="bt-head" d="M351.0,468.7 470.4,571.2 476.8,575.6 483.3,578.8 495.3,581.7 502.5,581.9 509.7,580.9 516.7,578.8 523.2,575.6 529.6,571.2 649.0,468.4 649.0,641.4 649.8,650.3 653.6,661.9 657.2,668.1 661.8,673.7 668.9,679.8 675.1,683.4 681.9,686.0 693.9,687.9 701.1,687.5 708.1,686.0 716.8,682.4 722.9,678.5 728.2,673.7 732.8,668.1 736.4,661.9 740.2,650.3 741.0,641.4 741.0,367.5 739.1,355.3 736.7,348.7 733.3,342.6 727.5,335.6 722.2,331.0 716.3,327.3 705.2,323.2 698.3,322.2 691.4,322.2 684.5,323.3 677.8,325.4 669.7,329.6 664.6,333.5 500.0,475.3 335.4,333.5 330.3,329.6 324.1,326.3 317.6,323.8 310.8,322.4 303.8,322.1 296.8,322.8 290.1,324.6 283.7,327.3 276.1,332.3 267.9,340.9 263.3,348.7 259.8,360.0 259.0,367.5 259.0,642.5 259.8,650.3 261.7,657.2 264.6,663.8 268.5,669.9 273.3,675.2 278.9,679.8 285.1,683.4 291.9,686.0 298.9,687.5 311.1,687.5 320.2,685.3 326.8,682.4 332.9,678.5 341.5,669.9 346.4,661.9 349.0,655.1 350.5,648.1 351.0,641.4Z" pathLength="1000" style="--o:380"/></g>
+      <g class="bt-st bt-st--b" filter="url(#bt-glow)"><path class="bt-tail" d="M514.0,133.2 508.7,130.8 502.9,129.6 497.1,129.6 491.3,130.8 486.0,133.2 189.3,304.5 184.6,307.9 180.7,312.3 177.8,317.3 176.0,322.9 175.3,328.7 175.3,671.3 176.0,677.1 177.8,682.7 180.7,687.7 184.6,692.1 189.3,695.5 486.0,866.8 491.3,869.2 497.1,870.4 502.9,870.4 508.7,869.2 514.0,866.8 810.7,695.5 815.4,692.1 819.3,687.7 822.2,682.7 824.0,677.1 824.7,671.3 824.7,328.7 824.0,322.9 822.2,317.3 819.3,312.3 815.4,307.9 810.7,304.5Z" pathLength="1000" style="--o:640"/><path class="bt-head" d="M514.0,133.2 508.7,130.8 502.9,129.6 497.1,129.6 491.3,130.8 486.0,133.2 189.3,304.5 184.6,307.9 180.7,312.3 177.8,317.3 176.0,322.9 175.3,328.7 175.3,671.3 176.0,677.1 177.8,682.7 180.7,687.7 184.6,692.1 189.3,695.5 486.0,866.8 491.3,869.2 497.1,870.4 502.9,870.4 508.7,869.2 514.0,866.8 810.7,695.5 815.4,692.1 819.3,687.7 822.2,682.7 824.0,677.1 824.7,671.3 824.7,328.7 824.0,322.9 822.2,317.3 819.3,312.3 815.4,307.9 810.7,304.5Z" pathLength="1000" style="--o:640"/></g>
+    </g>
+  </svg>
+  <div class="bt-cta-in">
+    <span class="bt-eyebrow">Start a trade</span>
+    <h2 id="bt-cta-h">Ready to source your next shipment?</h2>
+    <p>Share the commodity, quantity and destination. Our trade desk comes back with pricing and specifications.</p>
+    <div class="bt-cta-act">
+      <button class="bt-btn" type="button" data-quote>Get a quote <span aria-hidden="true">↗</span></button>
+      <button class="bt-wa" type="button" data-wa>or WhatsApp the trade desk</button>
+    </div>
+  </div>
+</section>
+
+<div hidden id="qhold">  <form class="card form rv" id="quote" novalidate aria-labelledby="qt">
+    <div id="fbody"><h3 id="qt">Request a quote</h3><p>Tell us what you need. Our trade desk replies with pricing and specifications for your quantity and destination.</p>
+      <div class="fg">
+        <label>Full name <b>*</b><input name="name" autocomplete="name" required><span class="err"></span></label>
+        <label>Business email <b>*</b><input name="email" type="email" autocomplete="email" required><span class="err"></span></label>
+        <label>Phone / WhatsApp <b>*</b><input name="phone" type="tel" autocomplete="tel" placeholder="+91 …" required><span class="err"></span></label>
+        <label>Company<input name="company" autocomplete="organization"><span class="err"></span></label>
+        <label>Buyer type<select name="buyer"><option value="">Select</option><option>Manufacturer</option><option>Distributor</option><option>Importer</option><option>Trader</option><option>Other</option></select><span class="err"></span></label>
+        <label>Commodity <b>*</b><select name="product" id="psel" required></select><span class="err"></span></label>
+        <label>Required quantity<select name="qty"><option>Under 25 MT</option><option>25–100 MT</option><option>100–500 MT</option><option>500+ MT</option><option>Not sure yet</option></select><span class="err"></span></label>
+        <label>Destination country / port<input name="dest" placeholder="e.g. Jebel Ali, UAE"><span class="err"></span></label>
+        <label class="full">Grade / specifications<input name="grade" placeholder="If known"><span class="err"></span></label>
+        <label class="full">Additional details<textarea name="msg"></textarea><span class="err"></span></label>
+      </div>
+      <button class="btn pri" type="submit" id="fsub">Send enquiry →</button>
+      <p class="note">Your details are used only to respond to this enquiry. We never share them.</p></div>
+    <div class="done" id="fdone" role="status"></div>
+  </form>
+</div>
+</main>
+
+<footer>
+  <div class="biz"><span><b>Business enquiries:</b> Let's discuss your requirements and explore opportunities to work together.</span><button class="lnk" data-quote>Send an enquiry →</button></div>
+  <div class="fgrid">
+    <div><a class="logo" href="index.html"><span>MAVV<small>IMPEX · GLOBAL TRADE</small></span></a><p style="font-size:14.5px;margin-top:14px;max-width:280px">Commodity trading from India: minerals, metals, energy resources and agri-inputs.</p></div>
+    <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="process.html" aria-current="page">Trading process</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="faq.html">FAQ</a></li><li><a href="insights.html">Insights</a></li></ul></div>
+    <div><h4>Commodities</h4><ul id="fprod"></ul></div>
+    <div><h4>Contact</h4><ul><li>Phone / WhatsApp: <a id="fphone"></a></li><li>Email: <a id="femail"></a></li><li><button class="btn wab sm" data-wa style="margin-top:6px">WhatsApp us</button></li></ul></div>
+  </div>
+  <div class="copy"><span>© 2026 MAVV Impex Global Trade. All rights reserved.</span><span>Minerals · Metals · Energy · Agri commodities</span></div>
+</footer>
+
+<div class="ov" id="mov" role="dialog" aria-modal="true" aria-label="Details"><div class="mdl" id="mbox"></div></div>
+<div class="ov" id="qov" role="dialog" aria-modal="true" aria-label="Request a quote"><div class="qbox" id="qbox"><button class="x" id="qx" aria-label="Close">×</button></div></div>
+
+<button class="fab" id="fab" aria-label="Open MAVV Trade Desk chat" aria-expanded="false" aria-controls="bot"><svg width="28" height="28" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.1-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg><span class="dot"></span></button>
+<div class="bot" id="bot" role="dialog" aria-label="MAVV Trade Desk">
+  <div class="bh"><div class="av">M</div><div><b style="font-size:15px">MAVV Trade Desk</b><small>Online · team replies on WhatsApp</small></div><button id="bx" aria-label="Close chat">×</button></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div><div class="qr" id="qr"></div>
+  <form class="bi" id="bi"><input id="bin" placeholder="Type your answer…" aria-label="Message" autocomplete="off"><button aria-label="Send">➤</button></form>
+  <div class="bnote">Automated assistant. Your request goes to our trade team.</div>
+</div>
+<div id="eng" aria-live="polite"></div>
+
+<script>
+/* ===== CONFIG: contact, engagement timings, integration points ===== */
+window.MAVV={
+ contact:{wa:'917303613057',phone:'+91 73036 13057',email:'v.sabharwal0908@gmail.com'},
+ engage:{unlockAfter:35000,unlockAtBottom:true,welcomeAfter:10000,callbackAfter:28000,scrollAt:.5,productAfter:2500,minGap:15000,exitDays:7,dismissDays:1},
+ /* INTEGRATION: set to your form endpoint (e.g. n8n webhook) when the site is hosted on your domain */
+ leadEndpoint:'/api/lead',
+ /* INTEGRATION: Groq-powered trade desk agent (serverless /api/chat). Falls back to the scripted flow if unavailable. */
+ aiEndpoint:'/api/chat',
+ track(ev,data){try{(window.dataLayer=window.dataLayer||[]).push({event:'mavv_'+ev,...data})}catch(e){}},
+ async submitLead(lead){if(!this.leadEndpoint)throw new Error('no-backend');
+  const r=await fetch(this.leadEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead)});if(!r.ok)throw new Error('failed');return true}
+};
+</script>
+<script>
+{
+const T=new Date();const topo=document.getElementById('topo'),x=topo.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const h=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)},sm=t=>t*t*(3-2*t);
+const vn=(a,b)=>{const X=Math.floor(a),Y=Math.floor(b),fx=sm(a-X),fy=sm(b-Y),l=(p,q,t)=>p+(q-p)*t;return l(l(h(X,Y),h(X+1,Y),fx),l(h(X,Y+1),h(X+1,Y+1),fx),fy)};
+const f=(a,b)=>vn(a,b)*.6+vn(a*2.1+9,b*2.1)*.28+vn(a*4.3,b*4.3+3)*.12;
+let W,H,S,cols,rows,t=0;const fit=()=>{const d=Math.min(devicePixelRatio,1.5);W=topo.width=innerWidth*d;H=topo.height=innerHeight*d;S=(innerWidth<600?18:14)*d;cols=Math.ceil(W/S)+1;rows=Math.ceil(H/S)+1};fit();addEventListener('resize',fit);
+const P={1:[0,3],2:[0,1],3:[1,3],4:[1,2],5:[0,1,2,3],6:[0,2],7:[2,3],8:[2,3],9:[0,2],10:[0,3,1,2],11:[1,2],12:[1,3],13:[0,1],14:[0,3]};
+const draw=()=>{x.clearRect(0,0,W,H);const g=new Float32Array(cols*rows);for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)g[j*cols+i]=f(i*S/W*3.2+t*.05,j*S/H*2.2+t*.02);
+ for(let k=1;k<14;k++){const th=.12+k*.055,major=k%4===0;x.beginPath();
+  for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){const a=g[j*cols+i],b=g[j*cols+i+1],c=g[(j+1)*cols+i+1],d=g[(j+1)*cols+i];const id=(a>th)|(b>th)<<1|(c>th)<<2|(d>th)<<3;if(id===0||id===15)continue;
+   const X=i*S,Y=j*S,e=[[X+S*(th-a)/(b-a),Y],[X+S,Y+S*(th-b)/(c-b)],[X+S*(th-d)/(c-d),Y+S],[X,Y+S*(th-a)/(d-a)]],q=P[id];for(let n=0;n<q.length;n+=2){x.moveTo(e[q[n]][0],e[q[n]][1]);x.lineTo(e[q[n+1]][0],e[q[n+1]][1])}}
+  x.strokeStyle=major?'rgba(183,134,63,.2)':'rgba(31,51,80,.07)';x.lineWidth=major?1.3:1;x.stroke()}};
+let last=0;const loop=n=>{if(n-last>110&&!document.hidden){t+=.09;draw();last=n}requestAnimationFrame(loop)};draw();if(!still)requestAnimationFrame(loop);
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+if(window.gsap)document.documentElement.classList.add('ga');
+{
+const M=window.MAVV,C=M.contact,E=M.engage,$=s=>document.querySelector(s)||document.createElement('div'),$$=s=>[...document.querySelectorAll(s)];
+const waLink=t=>'https://wa.me/'+C.wa+'?text='+encodeURIComponent(t);
+const store={get(k){try{return JSON.parse(localStorage.getItem('mavv_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('mavv_'+k,JSON.stringify(v))}catch(e){}},
+ sget(k){try{return JSON.parse(sessionStorage.getItem('mavv_'+k))}catch(e){return null}},sset(k,v){try{sessionStorage.setItem('mavv_'+k,JSON.stringify(v))}catch(e){}}};
+const icon=d=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const IC={shield:'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z M9 12l2 2 4-4',layers:'M3 7l9-4 9 4-9 4z M3 12l9 4 9-4 M3 17l9 4 9-4',price:'M12 2v20 M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',chat:'M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z',
+ globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M3 12h18 M12 3c3 3.5 3 14.5 0 18 M12 3c-3 3.5-3 14.5 0 18',doc:'M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6',ship:'M3 17l2 4h14l2-4 M5 17V9h14v8 M9 9V5h6v4',flask:'M9 3h6 M10 3v6L4 20h16L14 9V3',pin:'M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7v5l3 2',
+ mine:'M2 20l7-12 4 6 3-4 6 10z',drop:'M12 3c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z',leaf:'M12 21V10 M12 14c-5 0-7-4-7-7 4 0 7 2 7 7zm0-3c0-4 3-6 7-6 0 4-3 6-7 6z',bars:'M3 17l5-3 13 3-5 3z M3 12l5-3 13 3-5 3z'};
+
+/* ===== DATA ===== */
+const PROD=[
+ {n:'Gold & precious minerals',price:'USD 4,000 / troy oz',alt:'≈ USD 128.6 M per MT (32,151 troy oz)',img:'assets/img/gold.webp',cat:'Precious',d:'Gold nuggets, doré and precious mineral ores.',apps:['Bullion','Jewellery','Electronics'],long:'We source gold and precious mineral ores for refiners, bullion dealers and jewellery manufacturers. Purity, form and origin documents are confirmed with you before any commitment.'},
+ {n:'Copper cathodes',price:'USD 10,400 / MT',img:'assets/img/copper-cathode.webp',cat:'Metals',d:'Copper cathodes for wire, cable and alloy production.',apps:['Wire & cable','Alloys','Power equipment'],long:'Copper cathodes are the starting point for wire rod, cable and copper alloys. Share the grade and volume you need and we confirm specifications and supply options.'},
+ {n:'Copper scrap',price:'USD 9,100 / MT',img:'assets/img/copper-scrap.webp',cat:'Metals',d:'Millberry, birch/cliff and mixed copper scrap.',apps:['Recycling','Smelting','Alloys'],long:'Copper scrap for smelters, refiners and recyclers. Grade, copper content and packing are confirmed per lot, with inspection options on request.'},
+ {n:'Aluminium ingots',price:'USD 2,550 / MT',img:'assets/img/aluminium.webp',cat:'Metals',d:'Primary aluminium ingots for casting and extrusion.',apps:['Casting','Extrusion','Automotive'],long:'Aluminium ingots for foundries, extruders and fabricators. Tell us the alloy or purity you work with and we match suitable supply.'},
+ {n:'Coal',price:'USD 115 / MT',img:'assets/img/coal-pile.webp',cat:'Energy',d:'Steam and industrial coal for power and cement.',apps:['Power','Cement','Steel'],long:'Coal for power plants, cement kilns and industrial boilers. Calorific value, moisture and size are confirmed per shipment against your specification.'},
+ {n:'Sulphur',price:'USD 175 / MT',img:'assets/img/sulphur.webp',cat:'Industrial',d:'Granular and lump sulphur for chemicals and fertilizers.',apps:['Sulphuric acid','Fertilizers','Chemicals'],long:'Sulphur in granular and lump form for acid plants, fertilizer producers and chemical manufacturers. Form, purity and packing are agreed per order.'},
+ {n:'Urea',price:'USD 390 / MT',img:'assets/img/urea.webp',cat:'Agri',d:'Granular and prilled urea for agriculture and industry.',apps:['Agriculture','Resins','Industrial'],long:'Urea for fertilizer distributors, farm cooperatives and industrial users. Granular or prilled form and packing are confirmed with each quote.'}];
+const MIN=[
+ {n:'Gold',c:'#c99a3a',d:"Gold nuggets, dor\u00e9 and precious mineral ores. Valued worldwide as a store of wealth and a vital industrial metal.",b:["<b>Extraction:</b> mined from hard-rock lodes and river deposits, then refined to high purity", "<b>Benefits:</b> never corrodes, holds value, excellent conductor", "<b>Made into:</b> bullion, jewellery, electronic connectors"],u:['Bullion','Jewellery','Electronics'],p:'Gold & precious minerals',f:'assets/models/gold-nugget.glb'},
+ {n:'Copper',c:'#c26a3f',d:"Copper ore and cathodes for wire, cable and alloys. The backbone of power networks and electric motors.",b:["<b>Extraction:</b> ore is mined, concentrated, smelted and electro-refined into cathodes", "<b>Benefits:</b> top electrical conductor, ductile, fully recyclable", "<b>Made into:</b> wire, cable, motors, pipes, brass and bronze"],u:['Cathodes','Scrap','Cable'],p:'Copper cathodes',f:'assets/models/copper.glb'},
+ {n:'Coal',c:'#4b5560',d:"Steam and industrial coal for power plants, cement kilns and boilers. An affordable, high-energy fuel for heavy industry.",b:["<b>Extraction:</b> open-cast or underground mining, then crushed and washed", "<b>Benefits:</b> high energy per tonne, widely available, easy to store", "<b>Made into:</b> electricity, cement clinker, industrial steam"],u:['Steam coal','Power','Cement'],p:'Coal',f:'assets/models/coal.glb'},
+ {n:'Millberry copper',c:'#d9824f',d:"Bare bright copper wire scrap, the cleanest grade of copper scrap. Prized by refiners and rod mills.",b:["<b>Source:</b> clean, uncoated copper wire offcuts and stripped cable", "<b>Benefits:</b> very high copper content, low refining cost", "<b>Made into:</b> copper rod, new wire, alloys"],u:['Bare bright','Wire scrap','Refining'],p:'Copper scrap',tilt:.95,f:'assets/models/millberry-copper.glb'},
+ {n:'Sulphur',c:'#d9b400',d:"Granular and lump sulphur for acid, fertilizer and chemical plants. One of the most widely used industrial raw materials.",b:["<b>Extraction:</b> mostly recovered while refining oil and natural gas", "<b>Benefits:</b> the cheapest route to sulphuric acid", "<b>Made into:</b> sulphuric acid, fertilizers, rubber, chemicals"],u:['Granular','Lump','Chemicals'],p:'Sulphur',f:'assets/models/sulphur.glb'},
+ {n:'Coking coal',c:'#2f343a',d:"Metallurgical coal for coke making. The essential carbon source that turns iron ore into steel.",b:["<b>Extraction:</b> mined from select seams and washed to lower ash and sulphur", "<b>Benefits:</b> forms strong, porous coke when heated without air", "<b>Made into:</b> blast-furnace coke for steel and foundries"],u:['Coke ovens','Steel','Foundries'],p:'Coal',f:'assets/models/coking-coal.glb'}];
+window.MIN=MIN;
+
+/* ===== RENDER ===== */
+$('#trust').innerHTML=[['pin','Trade desk based in India'],['globe','Buyers served worldwide'],['doc','Export documentation support'],['chat','Direct line on WhatsApp']].map(t=>`<li>${icon(IC[t[0]])}${t[1]}</li>`).join('');
+$('#whyg').innerHTML=[['layers','Reliable commodity sourcing','We match your requirement with suitable supply and share the details before you commit.'],['shield','Quality-focused trading','Specifications and inspection options are discussed upfront for every order.'],['price','Competitive market pricing','Quotes reflect current market conditions, your quantity and your delivery terms.'],['chat','Responsive trade support','One trade desk on WhatsApp, phone and email, from first enquiry to delivery.']]
+ .map(w=>`<div class="card rv"><div class="ico">${icon(IC[w[0]])}</div><h3>${w[1]}</h3><p>${w[2]}</p></div>`).join('');
+const card=(p,i,dup)=>`<article class="card pc"${dup?' aria-hidden="true"':''} data-i="${i}"><div class="pimg"><img src="${p.img}" alt="${dup?'':p.n}" loading="lazy" draggable="false"><em>${p.cat}</em><div class="pact"><button class="btn out sm" data-detail="${i}"${dup?' tabindex="-1"':''}>View details</button><button class="btn pri sm" data-quote="${p.n}"${dup?' tabindex="-1"':''}>Request quote</button></div></div><div class="pb"><h3>${p.n}</h3><p>${p.d}</p><div class="tags">${p.apps.map(a=>`<span>${a}</span>`).join('')}</div></div></article>`;
+$('#track').innerHTML=PROD.map((p,i)=>card(p,i,0)).join('')+PROD.map((p,i)=>card(p,i,1)).join('');
+const QNAMES=[...new Set(PROD.map(p=>p.n).concat(['Coking coal','Millberry copper','Copper ore']))];
+$('#psel').innerHTML='<option value="">Select a commodity</option>'+QNAMES.map(n=>`<option>${n}</option>`).join('')+'<option>Other</option>';
+$('#fprod').innerHTML=PROD.slice(0,6).map(p=>`<li><a href="index.html#products">${p.n}</a></li>`).join('');
+$('#facts').innerHTML=[['pin','Based in India','trading with buyers internationally'],['layers','Commodities','minerals, metals, energy resources, agri-inputs'],['chat','One point of contact','WhatsApp, phone and email']].map(f=>`<li>${icon(IC[f[0]])}<span><b>${f[1]}:</b> ${f[2]}</span></li>`).join('');
+$('#ind').innerHTML=[['mine','Mining & minerals','Ores and precious minerals'],['drop','Oil & energy','Fuel and power inputs'],['flask','Chemicals & processing','Sulphur and industrial inputs'],['leaf','Agriculture & fertilizers','Urea and crop nutrients'],['bars','Metals & manufacturing','Copper, aluminium and alloys']]
+ .map(i=>`<div class="card ic rv">${icon(IC[i[0]])}<div><h3>${i[1]}</h3><p>${i[2]}</p></div></div>`).join('');
+$('#steps').innerHTML=[['Understanding requirements','We confirm the commodity, grade, quantity, destination and timeline you need.'],['Commodity sourcing','We identify suitable sources and share specifications before you commit.'],['Trade coordination','Pricing, contract terms, inspection and documents are agreed clearly.'],['Building partnerships','We coordinate through shipment and support repeat orders over time.']]
+ .map(s=>`<div class="st"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+$('#docs').innerHTML=[['doc','Commercial invoice & packing list','Issued for every shipment with quantities, weights and packing details.'],['globe','Certificate of origin','Provided as required by the destination country and contract.'],['ship','Bill of lading & shipping documents','Shared with the buyer for customs clearance and cargo release.'],['flask','Inspection & assay reports','Third-party inspection can be arranged on request, as agreed in the contract.']]
+ .map(d=>`<div class="doc rv">${icon(IC[d[0]])}<h3>${d[1]}</h3><p>${d[2]}</p></div>`).join('');
+/* VERIFY: replace "Shared on request" with real registration numbers / certificates once confirmed */
+$('#creds').innerHTML=[['IEC (Import Export Code)','Shared on request'],['GST registration','Shared on request'],['Company certifications','Shared on request']].map(c=>`<span data-verify><b>${c[0]}:</b> ${c[1]}</span>`).join('');
+$('#faqs').innerHTML=[['Which commodities does MAVV Impex trade?','Gold and precious minerals, copper cathodes and scrap, aluminium ingots, coal, sulphur and urea. Ask us about other commodities too.'],
+ ['How do I get pricing and specifications?','Send the commodity, grade, quantity and destination through the quote form or the trade desk chat. We reply with pricing and specifications for your requirement.'],
+ ['Is there a minimum order quantity?','It depends on the commodity and route. Tell us the quantity you need and we will confirm what is possible.'],
+ ['Which delivery terms do you work with?','Delivery terms such as FOB or CIF are agreed per contract, based on your destination and preference.'],
+ ['Can I get samples or an inspection before ordering?','For many commodities, samples or third-party inspection can be arranged. Ask when you enquire.'],
+ ['How are payment terms decided?','Payment terms are agreed per contract based on the order. Our trade desk will discuss the options for your deal.']]
+ .map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+const ART=[['12 Nov 2026','assets/img/gold.webp','Understanding the value and importance of precious minerals in global markets',['Precious minerals such as gold hold value because they are scarce, durable and accepted worldwide. Central banks, investors and jewellers all compete for the same supply.','Gold is also used in electronics and medical devices because it conducts electricity well and does not corrode, which adds a steady industrial demand.','For buyers, the essentials are verified purity, clear origin documents and a reliable logistics partner.']],
+ ['28 Oct 2026','assets/img/copper-cathode.webp','The role of copper and aluminium in modern industries',['Copper is the standard metal for wiring, motors and power networks because of its high electrical conductivity. Electric vehicles, renewable energy and data centres keep pushing demand higher.','Aluminium is light, strong and resistant to corrosion, which makes it the choice for vehicles, aircraft, packaging and building frames. It is also highly recyclable.','Together the two metals sit at the centre of construction, transport and electrification.']],
+ ['14 Oct 2026','assets/img/sulphur.webp','The importance of sulphur and urea across industries',['Most of the world\'s sulphur is turned into sulphuric acid, one of the most widely used industrial chemicals, for fertilizers, metal processing and manufacturing.','Urea is the most widely used nitrogen fertilizer because it carries a high share of nitrogen in a compact form. It is also used in resins and emission-control fluids.','Both follow farming seasons and industrial cycles, so timing and reliable supply matter.']]];
+$('#ins').innerHTML=ART.map((a,i)=>`<button class="card ia rv" data-art="${i}"><img src="${a[1]}" alt="" loading="lazy"><div><time>${a[0]}</time><h3>${a[2]}</h3><span>Read article →</span></div></button>`).join('');
+$('#fphone').textContent=C.phone;$('#fphone').href='tel:+'+C.wa;$('#femail').textContent=C.email;$('#femail').href='mailto:'+C.email;
+
+/* ===== MODAL ===== */
+const mov=$('#mov'),mbox=$('#mbox');let lastFocus=null;
+const openModal=html=>{lastFocus=document.activeElement;mbox.innerHTML='<button class="x" aria-label="Close">×</button>'+html;mov.classList.add('on');mbox.querySelector('.x').focus();Eng.pause()};
+const closeModal=()=>{mov.classList.remove('on');lastFocus&&lastFocus.focus&&lastFocus.focus();Eng.resume()};
+mov.addEventListener('click',e=>{if(e.target===mov||e.target.closest('.x')||e.target.closest('[data-close]'))closeModal()});
+const openDetail=i=>{const p=PROD[i];store.set('lastProduct',p.n);M.track('view_details',{product:p.n});
+ openModal(`<img src="${p.img}" alt="${p.n}"><div class="mb"><span class="eyebrow" style="margin:0">${p.cat}</span><h3>${p.n}</h3><p>${p.long}</p><div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px">${p.apps.map(a=>`<span style="font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--bd);color:var(--mut)">${a}</span>`).join('')}</div>${p.price?`<div class="dprice"><div><small>Indicative price · demo</small><b>${p.price}</b>${p.alt?`<small style="text-transform:none;letter-spacing:0;color:var(--mut);font-weight:500;margin-top:4px">${p.alt}</small>`:''}</div><span>CIF / FOB terms vary</span></div><p class="dnote">Demo figure for illustration only. It is not an offer. Live pricing depends on grade, quantity, destination port and market on the day, and is confirmed by our trade desk.</p>`:''}<div class="cta"><button class="btn pri" data-quote="${p.n}" data-close>Request a quote</button><button class="btn out" data-chatp="${p.n}" data-close>Ask the trade desk</button></div></div>`);
+ Eng.flag('product',p.n)};
+$('#ins').addEventListener('click',e=>{const b=e.target.closest('[data-art]');if(!b)return;const a=ART[+b.dataset.art];M.track('read_article',{title:a[2]});
+ openModal(`<img src="${a[1]}" alt=""><div class="mb"><time style="font-size:13px;color:var(--mut2)">${a[0]}</time><h3>${a[2]}</h3>${a[3].map(p=>`<p>${p}</p>`).join('')}<button class="btn pri" data-quote data-close>Request a quote →</button></div>`)});
+
+/* ===== QUOTE FORM ===== */
+const form=$('#quote');let leadDone=!!store.get('leadDone');
+const qov=$('#qov'),qbox=$('#qbox'),qslot=document.createComment('quote-slot');form.parentNode.insertBefore(qslot,form);let qFocus=null;
+const setProduct=prod=>{if(!prod)return;const sel=$('#psel');if(![...sel.options].some(o=>o.value===prod)){const o=document.createElement('option');o.textContent=prod;sel.insertBefore(o,sel.lastElementChild)}sel.value=prod;sel.dispatchEvent(new Event('change'))};
+const openQuote=prod=>{setProduct(prod);closeBot();$('#sheet').classList.remove('on');qFocus=document.activeElement;
+ if(!qbox.contains(form))qbox.appendChild(form);qov.classList.add('on');document.documentElement.style.overflow='hidden';Eng.pause();
+ setTimeout(()=>{const f=form.querySelector(prod?'[name=name]':'[name=product]')||form.querySelector('[name=name]');f&&f.focus()},200);M.track('open_quote',{product:prod||''})};
+const closeQuote=()=>{if(!qov.classList.contains('on'))return;qov.classList.remove('on');document.documentElement.style.overflow='';qslot.parentNode.insertBefore(form,qslot.nextSibling);Eng.resume();qFocus&&qFocus.focus&&qFocus.focus()};
+qov.addEventListener('click',e=>{if(e.target===qov||e.target.closest('#qx'))closeQuote()});
+const V={name:v=>v.trim().length>1||'Please enter your name.',email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())||'Please enter a valid email.',phone:v=>v.replace(/\D/g,'').length>=8||'Please enter a phone number with country code.',product:v=>!!v||'Please choose a commodity.'};
+const check=el=>{const fn=V[el.name];if(!fn)return true;const r=fn(el.value),er=el.parentElement.querySelector('.err');el.setAttribute('aria-invalid',r!==true);er.textContent=r===true?'':r;return r===true};
+form.addEventListener('blur',e=>{if(V[e.target.name]&&e.target.value)check(e.target)},true);
+const leadText=(d,src)=>`New enquiry – MAVV Impex (${src})\nName: ${d.name}\nCompany: ${d.company||'-'}\nBuyer type: ${d.buyer||'-'}\nEmail: ${d.email}\nPhone: ${d.phone}\nCommodity: ${d.product}\nQuantity: ${d.qty||'-'}\nDestination: ${d.dest||'-'}\nGrade/specs: ${d.grade||'-'}\nDetails: ${d.msg||'-'}`;
+const markLead=()=>{leadDone=true;store.set('leadDone',true);Eng.stopLeads()};
+form.addEventListener('submit',async e=>{e.preventDefault();const ok=[...form.querySelectorAll('[name]')].map(check).every(Boolean);if(!ok){form.querySelector('[aria-invalid=true]').focus();return}
+ const d=Object.fromEntries(new FormData(form)),b=$('#fsub');b.disabled=true;b.innerHTML='<span class="spin"></span> Sending…';M.track('submit_quote',{product:d.product});
+ const done=$('#fdone');try{await M.submitLead({...d,source:'form'});markLead();done.innerHTML='<h3>Enquiry received</h3><p>Thank you. Our trade desk will contact you shortly.</p>'}
+ catch(err){done.innerHTML=`<h3>One last step</h3><p>Send your enquiry to our trade desk on WhatsApp to complete it. Your details are already filled in.</p><a class="btn wab" target="_blank" rel="noopener" href="${waLink(leadText(d,'website form'))}" id="fwa">Send on WhatsApp →</a><p style="margin-top:14px;font-size:14px">Prefer email? Write to <a href="mailto:${C.email}" style="color:var(--g1)">${C.email}</a></p>`;
+  done.querySelector('#fwa').addEventListener('click',()=>{markLead();M.track('wa_handoff',{source:'form'})})}
+ $('#fbody').style.display='none';done.classList.add('on');b.disabled=false;b.textContent='Send enquiry →'});
+
+/* ===== CHATBOT ===== */
+const bot=$('#bot'),fab=$('#fab'),msgs=$('#msgs'),qr=$('#qr'),bin=$('#bin');let flow=null,lead={},started=false;
+const add=(t,w)=>{const m=document.createElement('div');m.className='m '+w;m.textContent=t;msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight};
+const addLink=(href,txt,cb)=>{const a=document.createElement('a');a.className='btn pri sm';a.style.alignSelf='flex-start';a.target='_blank';a.rel='noopener';a.href=href;a.textContent=txt;a.onclick=cb||null;msgs.appendChild(a);msgs.scrollTop=msgs.scrollHeight};
+const opts=o=>{qr.innerHTML=(o||[]).map(v=>`<button type="button">${v}</button>`).join('')};
+const say=(t,o,cb)=>{opts();const ty=document.createElement('div');ty.className='m b typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;
+ setTimeout(()=>{ty.remove();add(t,'b');opts(o);cb&&cb()},still()?0:550)};
+const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MENU=['Explore commodities','Request a quote','Product specifications','Bulk order enquiry','Talk to sales'];
+const PRE=['What commodities do you supply?','How do I get a price quote?','Can you handle bulk or container orders?','Which countries do you ship to?','What documents do you provide?','How do payment and delivery terms work?','Can I get samples or an inspection?'];
+const KB={'What commodities do you supply?':'We trade gold and precious minerals, copper cathodes, copper scrap (including Millberry), aluminium ingots, coal and coking coal, sulphur and urea. Tell us your grade and quantity and we will confirm options.',
+ 'How do I get a price quote?':'Share the commodity, grade, quantity and destination port. Our trade desk replies with pricing and specifications for your requirement. You can fill the quote form or I can collect the details here.',
+ 'Can you handle bulk or container orders?':'Yes. We work from trial lots to regular contract volumes. Minimum quantities depend on the commodity and route, so tell us what you need.',
+ 'Which countries do you ship to?':'We trade with buyers internationally. Tell us your destination country or port and our team will confirm availability and shipping options for that route.',
+ 'What documents do you provide?':'Usually a commercial invoice and packing list, certificate of origin, bill of lading and shipping documents, and third-party inspection or assay reports on request. The exact set depends on the commodity, destination and contract.',
+ 'How do payment and delivery terms work?':'Delivery terms such as FOB or CIF and the payment terms are agreed per contract, based on your order and destination. Our trade desk will discuss the options with you.',
+ 'Can I get samples or an inspection?':'For many commodities we can arrange samples or third-party inspection before shipment. Mention it in your enquiry.'};
+let ai=null;const hist=[];
+const askAI=async q=>{if(ai===false||!M.aiEndpoint)throw 0;hist.push({role:'user',content:q});
+ const r=await fetch(M.aiEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-12)})});
+ if(!r.ok){hist.pop();if(r.status===404||r.status===405)ai=false;throw 0}const j=await r.json();if(!j.reply){hist.pop();throw 0}ai=true;hist.push({role:'assistant',content:j.reply});return j.reply};
+const renderAI=txt=>{const acts=[];txt=txt.replace(/\[\[QUOTE:\s*([^\]]*)\]\]/gi,(_,p)=>{acts.push(['quote',p.trim()]);return ''}).replace(/\[\[WHATSAPP\]\]/gi,()=>{acts.push(['wa']);return ''}).trim();
+ add(txt,'b');acts.forEach(a=>{if(a[0]==='quote'){const b=document.createElement('button');b.className='btn pri sm';b.style.alignSelf='flex-start';b.textContent='Request a quote'+(a[1]?' for '+a[1]:'')+' →';b.onclick=()=>openQuote(a[1]);msgs.appendChild(b)}else addLink(waLink('Hello MAVV Impex, I was chatting on your website and would like to speak with the trade desk.'),'Continue on WhatsApp →')});
+ msgs.scrollTop=msgs.scrollHeight;opts(['Request a quote','Talk to a person'])};
+const think=async q=>{opts();const ty=document.createElement('div');ty.className='m b typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;
+ try{const a=await askAI(q);ty.remove();renderAI(a);M.track('ai_answer',{})}
+ catch(e){ty.remove();const k=KB[q];if(k){add(k,'b');opts(PRE.filter(p=>p!==q).slice(0,3).concat(['Request a quote','Talk to a person']))}
+  else say(`Thanks for your message. For anything specific, our team can help directly on WhatsApp or at ${C.phone}.`,['Request a quote','Back to menu'],()=>addLink(waLink('Hello MAVV Impex, '+q),'Open WhatsApp →'))}};
+const QF=[['product','Which commodity do you need?',()=>PROD.map(p=>p.n).concat('Other')],['qty','What quantity do you need?',()=>['Under 25 MT','25–100 MT','100–500 MT','500+ MT','Not sure yet']],['dest','Which destination country or port?'],
+ ['buyer','Which best describes your business?',()=>['Manufacturer','Distributor','Importer','Trader','Other']],['name','Your full name?'],['company','Company name?'],['email','Your business email?',null,V.email],['phone','Phone / WhatsApp number with country code?',null,V.phone],['grade','Any grade, specification or other requirement? Type "skip" if none.']];
+const startQuote=(pre={})=>{lead={...pre};flow={i:0};M.track('chat_quote_start',pre);next()};
+const next=()=>{while(flow.i<QF.length&&lead[QF[flow.i][0]])flow.i++;if(flow.i>=QF.length)return finish();const q=QF[flow.i];say(q[1],q[2]&&q[2]())};
+const finish=()=>{flow=null;const d={product:lead.product,qty:lead.qty,dest:lead.dest,buyer:lead.buyer,name:lead.name,company:lead.company,email:lead.email,phone:lead.phone,grade:lead.grade==='skip'?'':lead.grade,msg:''};
+ say(`Thank you, ${d.name}. Here is your request:\n${d.product} · ${d.qty}\nTo: ${d.dest}\n${d.company} (${d.buyer})`,null,async()=>{
+  try{await M.submitLead({...d,source:'chat'});markLead();say('Your enquiry has been sent. Our trade desk will contact you shortly.',['Back to menu'])}
+  catch(e){say('Tap below to send it to our trade desk on WhatsApp. Your details are already filled in.',['Back to menu'],()=>addLink(waLink(leadText(d,'chat')),'Send on WhatsApp →',()=>{markLead();M.track('wa_handoff',{source:'chat'})}))}})};
+const menu=()=>{flow=null;say('What would you like to know? Pick a question or type your own.',PRE.concat(['Request a quote','Talk to a person']))};
+const reply=v=>{add(v,'u');
+ if(flow){const q=QF[flow.i];if(q[3]){const r=q[3](v);if(r!==true)return say(r)}lead[q[0]]=v;flow.i++;return next()}
+ switch(v){case 'Back to menu':return menu();
+  case 'Talk to a person':return say(`Our trade desk is on WhatsApp and phone (${C.phone}).`,['Back to menu'],()=>addLink(waLink('Hello MAVV Impex, I would like to speak with the trade desk.'),'Chat on WhatsApp →'));
+  case 'Explore commodities':return say('We trade these commodities. Pick one to see details.',PROD.map(p=>p.n));
+  case 'Request a quote':return startQuote();
+  case 'Product specifications':return say('Specifications are confirmed for each enquiry, based on grade and origin. Which commodity are you interested in?',PROD.map(p=>'Specs: '+p.n));
+  case 'Bulk order enquiry':return startQuote({qty:''}),0;
+  case 'Talk to sales':return say(`You can reach our sales team directly on WhatsApp or by phone at ${C.phone}.`,['Back to menu'],()=>addLink(waLink('Hello MAVV Impex, I would like to talk to sales.'),'Chat on WhatsApp →'))}
+ if(v.startsWith('Specs: ')){const p=v.slice(7);return say(`Our team will share the specification sheet for ${p} with your quote. Shall we start the request?`,['Yes, request specs','Back to menu'],()=>{lead={product:p}})}
+ if(v==='Yes, request specs')return startQuote({product:lead.product});
+ const pi=PROD.findIndex(p=>p.n===v);if(pi>-1){openDetail(pi);return say(`I've opened the details for ${v}. Would you like a quote?`,['Request a quote','Back to menu'])}
+ think(v)};
+qr.addEventListener('click',e=>{const b=e.target.closest('button');if(b)reply(b.textContent)});
+$('#bi').addEventListener('submit',e=>{e.preventDefault();const v=bin.value.trim();if(v){bin.value='';reply(v)}});
+const openBot=(pre)=>{Eng.hide();bot.classList.add('on');fab.setAttribute('aria-expanded','true');fab.classList.remove('nudge');M.track('chat_open',{});
+ if(pre){if(!started){started=true;add('Hello! Welcome to MAVV Impex.','b')}startQuote({product:pre})}
+ else if(!started){started=true;const back=store.get('visits')>1&&store.get('lastProduct');say(back?`Welcome back! Still looking at ${back}? Ask me anything about MAVV Impex.`:'Hello! Welcome to MAVV Impex. I can answer questions about our commodities, process and documents. Pick a question or type your own.',PRE.concat(['Request a quote','Talk to a person']))}
+ setTimeout(()=>matchMedia('(min-width:601px)').matches&&bin.focus(),300)};
+const closeBot=()=>{bot.classList.remove('on');fab.setAttribute('aria-expanded','false')};
+fab.onclick=()=>bot.classList.contains('on')?closeBot():openBot();$('#bx').onclick=closeBot;
+
+/* ===== ENGAGEMENT CONTROLLER (one popup at a time) ===== */
+const Eng=(()=>{const box=$('#eng');let active=null,lastAt=0,paused=false,stopped=leadDone,prodFlag=null,scrolled=false;const t0=Date.now(),LEADS=['callback','scroll','product','exit'];
+ const dism=id=>{const d=store.get('dis_'+id);return d&&Date.now()<d};const seen=id=>store.sget('seen_'+id);
+ const inShow=()=>{const st=window.showST;return st&&scrollY>=st.start-50&&scrollY<=st.end+50};
+ const blocked=()=>active||paused||inShow()||bot.classList.contains('on')||mov.classList.contains('on')||qov.classList.contains('on')||form.contains(document.activeElement);
+ const close=(how)=>{if(!active)return;M.track('popup_'+how,{id:active});if(how==='dismiss')store.set('dis_'+active,Date.now()+(active==='exit'?E.exitDays:E.dismissDays)*864e5);box.innerHTML='';active=null;lastAt=Date.now()};
+ const show=(id,html)=>{active=id;store.sset('seen_'+id,true);M.track('popup_show',{id});box.innerHTML=html;const xb=box.querySelector('.x');xb&&(xb.onclick=()=>close('dismiss'))};
+ const ok=id=>!seen(id)&&!dism(id)&&!(stopped&&LEADS.includes(id));
+ const V2={
+  welcome:()=>{const back=store.get('visits')>1;fab.classList.add('nudge');show('welcome',`<div class="toast" role="dialog" aria-label="Welcome"><button class="x" aria-label="Dismiss">×</button><h4>${back?'Welcome back to MAVV Impex.':'Looking for reliable commodity sourcing?'}</h4><p>${back?'Pick up where you left off, or ask our trade desk anything.':'Browse our commodities or ask the trade desk directly.'}</p><div class="cta"><button class="btn out sm" data-e="explore">Explore commodities</button><button class="btn grn sm" data-e="chat">Talk to our trade desk</button></div></div>`)},
+  callback:()=>show('callback',`<form class="toast" role="dialog" aria-label="Request a callback" id="cbf" novalidate><button type="button" class="x" aria-label="Dismiss">×</button><h4>Need assistance with your commodity requirements?</h4><p>Leave your number and our trade desk will call you back.</p><div class="fg"><label class="full">Name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label>Company<input name="company" autocomplete="organization"></label></div><button class="btn pri sm" style="width:100%;margin-top:12px">Request a callback</button><p class="err" id="cberr" style="margin:6px 0 0"></p></form>`),
+  scroll:()=>show('scroll',`<div class="sbar" role="dialog" aria-label="Request a quote" data-e="quote"><p>Interested in our commodities? Get pricing and specifications for your requirements.</p><button class="btn pri sm" data-e="quote">Request a quote</button><button class="x" aria-label="Dismiss">×</button></div>`),
+  product:()=>show('product',`<div class="toast" role="dialog" aria-label="Product help"><button class="x" aria-label="Dismiss">×</button><h4>Need help with ${prodFlag}?</h4><p>Ask our trade desk about grades, quantities and shipping to your destination.</p><div class="cta"><button class="btn pri sm" data-e="pquote">Request a quote</button><button class="btn out sm" data-e="pchat">Ask a question</button></div></div>`),
+  exit:()=>show('exit',`<div class="toast" role="dialog" aria-label="Before you go" style="bottom:auto;top:50%;right:50%;transform:translate(50%,-50%)"><button class="x" aria-label="Dismiss">×</button><h4>Before you go...</h4><p>Get this week's indicative commodity price information directly on WhatsApp.</p><a class="btn wab sm" style="width:100%" data-e="exitwa" target="_blank" rel="noopener" href="${waLink("Hello MAVV Impex, please send me this week's indicative commodity price information.")}">Get price list on WhatsApp</a></div>`)};
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const a=b.dataset.e;
+  if(a==='explore'){close('cta');document.getElementById('products').scrollIntoView({behavior:'smooth'})}
+  else if(a==='chat'||a==='pchat'){close('cta');openBot(a==='pchat'?null:null)}
+  else if(a==='quote'){close('cta');openQuote()}else if(a==='pquote'){const p=prodFlag;close('cta');openQuote(p)}else if(a==='exitwa'){close('cta')}});
+ box.addEventListener('submit',e=>{if(e.target.id!=='cbf')return;e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  if(d.name.trim().length<2||d.phone.replace(/\D/g,'').length<8){$('#cberr').textContent='Please add your name and a phone number with country code.';return}
+  M.submitLead({...d,source:'callback'}).then(()=>{markLead();e.target.innerHTML='<h4>Thank you</h4><p>Our trade desk will call you back shortly.</p>';setTimeout(()=>close('done'),3500)})
+  .catch(()=>{e.target.innerHTML=`<button type="button" class="x" aria-label="Close">×</button><h4>One last step</h4><p>Send your callback request on WhatsApp to complete it.</p><a class="btn wab sm" style="width:100%" target="_blank" rel="noopener" href="${waLink(`Callback request – MAVV Impex\nName: ${d.name}\nPhone: ${d.phone}\nCompany: ${d.company||'-'}`)}">Send on WhatsApp →</a>`;
+   e.target.querySelector('.x').onclick=()=>close('done');e.target.querySelector('a').onclick=()=>{markLead();setTimeout(()=>close('done'),500)}})});
+ let bottom=false;const unlocked=()=>Date.now()-t0>=E.unlockAfter&&(!E.unlockAtBottom||bottom);
+ addEventListener('scroll',()=>{const p=scrollY/(document.documentElement.scrollHeight-innerHeight);if(p>E.scrollAt)scrolled=true;if(p>.97)bottom=true},{passive:true});
+ document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<8&&unlocked()&&matchMedia('(hover:hover)').matches&&Date.now()-t0>8000&&ok('exit')&&!active&&!paused&&!bot.classList.contains('on')){V2.exit()}});
+ const tick=()=>{box.style.display=inShow()?'none':'';if(blocked()||!unlocked())return;const el=Date.now()-t0;if(Date.now()-lastAt<E.minGap&&lastAt)return;
+  if(prodFlag&&ok('product'))return V2.product();
+  if(el>E.welcomeAfter&&ok('welcome'))return V2.welcome();
+  if(el>E.callbackAfter&&ok('callback'))return V2.callback();
+  if(scrolled&&ok('scroll'))return V2.scroll()};
+ setInterval(tick,1000);
+ return{pause(){paused=true},resume(){paused=false;lastAt=Date.now()},hide(){if(active)close('auto')},stopLeads(){stopped=true;if(active&&LEADS.concat('welcome').includes(active))close('auto')},
+  flag(k,p){if(k==='product'){setTimeout(()=>{prodFlag=p},E.productAfter)}}};})();
+store.set('visits',(store.get('visits')||0)+(store.sget('counted')?0:1));store.sset('counted',true);
+
+/* ===== GLOBAL CLICKS ===== */
+document.addEventListener('click',e=>{const q=e.target.closest('[data-quote]');if(q){e.preventDefault();if(q.hasAttribute('data-close'))closeModal();openQuote(q.dataset.quote||'');return}
+ const d=e.target.closest('[data-detail]');if(d){openDetail(+d.dataset.detail);return}
+ const c=e.target.closest('[data-chat]');if(c){$('#sheet').classList.remove('on');openBot();return}
+ const cp=e.target.closest('[data-chatp]');if(cp){closeModal();openBot(cp.dataset.chatp);return}
+ const w=e.target.closest('[data-wa]');if(w){M.track('wa_click',{});window.open(waLink('Hello MAVV Impex, I have a commodity enquiry.'),'_blank','noopener')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(qov.classList.contains('on'))closeQuote();else if(mov.classList.contains('on'))closeModal();else if(bot.classList.contains('on'))closeBot();else Eng.hide()}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href').length<2)return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:still()?'auto':'smooth'})});
+const bg=$('#burger'),sh=$('#sheet');bg.onclick=()=>{const o=sh.classList.toggle('on');bg.setAttribute('aria-expanded',o)};sh.addEventListener('click',e=>{if(e.target.closest('a'))sh.classList.remove('on')});
+
+/* ===== CAROUSEL ===== */
+{const tr=$('#track');let paused=false,drag=null,acc=0;const half=()=>tr.scrollWidth/2,step=()=>tr.querySelector('.pc').offsetWidth+18;
+ const wrap=()=>{if(tr.scrollLeft>=half())tr.scrollLeft-=half();else if(tr.scrollLeft<=0)tr.scrollLeft+=half()};
+ const tick=()=>{if(!paused&&!drag&&!still()&&!document.hidden){acc+=.5;const n=Math.floor(acc);if(n){tr.scrollLeft+=n;acc-=n;wrap()}}requestAnimationFrame(tick)};requestAnimationFrame(tick);
+ tr.addEventListener('mouseenter',()=>paused=true);tr.addEventListener('mouseleave',()=>paused=false);tr.addEventListener('focusin',()=>paused=true);tr.addEventListener('focusout',()=>paused=false);
+ tr.addEventListener('touchstart',()=>paused=true,{passive:true});tr.addEventListener('touchend',()=>setTimeout(()=>paused=false,3000));tr.addEventListener('scroll',wrap,{passive:true});
+ tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('button'))return;drag={x:e.clientX,l:tr.scrollLeft,moved:false};tr.classList.add('drag')});
+ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;tr.scrollLeft=drag.l-dx});
+ addEventListener('pointerup',()=>{if(drag){tr.classList.remove('drag');drag=null}});
+ const go=d=>{paused=true;tr.scrollBy({left:d*step(),behavior:'smooth'});clearTimeout(go.t);go.t=setTimeout(()=>paused=false,3500)};
+ $('#cp').onclick=()=>go(-1);$('#cn').onclick=()=>go(1);tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+ tr.addEventListener('pointerenter',e=>{const c=e.target.closest&&e.target.closest('.pc')},true);}
+
+
+/* ===== HERO VIDEO: 1080p on wide screens, 720p on phones/tablets ===== */
+if(document.querySelector('#hvid')){const v=$('#hvid');v.src=(innerWidth*Math.min(devicePixelRatio||1,2)>1400&&!(navigator.connection&&navigator.connection.saveData))?'assets/video/hero-1080.mp4':'assets/video/hero.mp4';if(still()){v.removeAttribute('autoplay');v.pause()}else v.play().catch(()=>{});
+ new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!still())v.play().catch(()=>{})}else v.pause()}).observe(v);}
+/* ===== SHOWCASE UI ===== */
+const N=MIN.length;$('#mlist').innerHTML=MIN.map((m,i)=>`<li style="--c:${m.c}"><button data-m="${i}">${m.n}</button></li>`).join('');$('#prog').innerHTML=MIN.map(()=>'<i></i>').join('');
+let tk='';for(let i=0;i<120;i++){tk+=`<line x1="200" y1="${i%10?10:3}" x2="200" y2="20" stroke="${i%10?'#c3ccd8':'#b7863f'}" stroke-width="${i%10?1:1.8}" transform="rotate(${i*3} 200 200)"/>`}
+$('#ring').innerHTML=`<g id="ticks">${tk}</g><circle cx="200" cy="200" r="170" fill="none" stroke="#d6dde6" stroke-dasharray="2 6"/>`;
+const centerList=(i,b)=>{const ul=$('#mlist'),li=ul.children[i];if(li&&ul.scrollWidth>ul.clientWidth)ul.scrollTo({left:li.offsetLeft-ul.clientWidth/2+li.offsetWidth/2,behavior:b})};addEventListener('resize',()=>setTimeout(()=>centerList(window.curMin|0,'auto'),300));
+let cur=-1;const setMineral=i=>{window.curMin=i;if(i===cur)return;cur=i;const m=MIN[i];$$('#mlist li').forEach((l,k)=>l.classList.toggle('on',k===i));centerList(i,'smooth');$$('#prog i').forEach((l,k)=>l.classList.toggle('on',k===i));
+ const info=$('#minfo');const fill=()=>{$('#mi').textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');$('#mn').textContent=m.n;$('#md').textContent=m.d;$('#mb').innerHTML=m.b.map(x=>`<li>${x}</li>`).join('');$('#mt').innerHTML=m.u.map(u=>`<span>${u}</span>`).join('');$('#mq').dataset.quote=m.n};
+ if(window.gsap){gsap.killTweensOf(info);gsap.to(info,{opacity:0,x:12,duration:.2,onComplete:()=>{fill();gsap.to(info,{opacity:1,x:0,duration:.5,delay:.55,ease:'power2.out'})}})}else{fill();info.style.opacity=1}
+ window.onMineral&&window.onMineral(i)};
+$('#mlist').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||!window.showST)return;const st=window.showST;scrollTo({top:st.start+(st.end-st.start)*((+b.dataset.m+.5)/N),behavior:'smooth'})});
+$('#mq').addEventListener('click',()=>{});
+
+/* ===== GSAP ===== */
+if(window.gsap&&document.querySelector('#minerals')){gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
+ 
+ 
+ window.showST=ScrollTrigger.create({trigger:'#minerals',start:'top top',end:()=>'+='+(innerHeight*N*.7),pin:true,scrub:true,anticipatePin:1,onUpdate:s=>setMineral(Math.min(N-1,Math.floor(s.progress*N))),onLeaveBack:()=>setMineral(0)});
+ gsap.to('#ticks',{rotation:360,svgOrigin:'200 200',ease:'none',scrollTrigger:{trigger:'#minerals',start:'top top',end:()=>'+='+(innerHeight*N*.7),scrub:1}});
+
+ setMineral(0);$('#minfo').style.opacity=1}
+else{setMineral(0);$('#minfo').style.opacity=1}
+}
+</script>
+<script>
+/* MAVV bottom sections (bt-strip + bt-cta). Optional: everything renders and animates without it.
+   - Pauses the streak / marquee animations while the sections are off-screen (saves GPU on long pages).
+   - If GSAP + ScrollTrigger are present, adds a gentle headline reveal. */
+{
+  const els = document.querySelectorAll('.bt-cta, .bt-strip');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('bt-off', !e.isIntersecting)), { rootMargin: '120px 0px' });
+    els.forEach(el => io.observe(el));
+  }
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const g = window.gsap, cta = document.querySelector('.bt-cta');
+  if (g && window.ScrollTrigger && cta && !still) {
+    g.registerPlugin(window.ScrollTrigger);
+    g.from(cta.querySelectorAll('.bt-eyebrow, h2, p, .bt-cta-act'), {
+      y: 28, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08,
+      scrollTrigger: { trigger: cta, start: 'top 72%', once: true }
+    });
+    g.from(cta.querySelector('.bt-mark'), {
+      opacity: 0, duration: 1.4, ease: 'power2.out',
+      scrollTrigger: { trigger: cta, start: 'top 85%', once: true }
+    });
+  }
+}
+
+</script>
+<script>
+/* ===== MAVV ANIMATION LAYER (motiveone-inspired) =====
+   Paste as its own <script> right AFTER the main page <script> (the one ending with the GSAP block)
+   and BEFORE <script type="module">. Requires gsap + ScrollTrigger (already loaded).
+   Starts on window 'mavv:loaded', or at once if <html> has .ld-done, or if no preloader is in the DOM;
+   a 4 s safety timer starts it in any case. */
+{
+const G=window.gsap,ST=window.ScrollTrigger,d=document,root=d.documentElement;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const all=(s,c=d)=>[...c.querySelectorAll(s)];
+const LOADER='#ld,#loader,#preloader,.preloader,.loader,[data-preloader],.ld';
+
+if(G&&ST&&!RM){
+G.registerPlugin(ST);
+const E='power3.out',E4='power4.out';
+root.classList.add('an-ready');
+
+/* ---------- helpers ---------- */
+/* wrap every word in <span class="an-w">, keeping nested markup (.metal etc.) */
+const words=el=>{const walk=n=>[...n.childNodes].forEach(c=>{
+  if(c.nodeType===3){const f=d.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;
+    if(/^\s+$/.test(p))f.appendChild(d.createTextNode(' '));else{const s=d.createElement('span');s.className='an-w';s.textContent=p;f.appendChild(s)}});c.replaceWith(f)}
+  else if(c.nodeType===1&&!c.classList.contains('an-w'))walk(c)});walk(el);return all('.an-w',el)};
+/* split a heading into masked lines; returns {lines, restore} */
+const lines=el=>{const html=el.innerHTML,ws=words(el);const rows=[];let top=null;
+  ws.forEach(w=>{const t=Math.round(w.getBoundingClientRect().top);if(top===null||Math.abs(t-top)>4){rows.push([]);top=t}
+    rows[rows.length-1].push({t:w.textContent,metal:!!w.closest('.metal')})});
+  el.innerHTML=rows.map(r=>'<span class="an-line"><span class="an-li">'+r.map(w=>`<span class="an-w${w.metal?' metal':''}">${w.t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join(' ')+'</span></span>').join('');
+  return{lines:all('.an-li',el),restore:()=>{el.innerHTML=html}}};
+/* PATTERN 1: line reveal — lines rise out of a mask and settle from alternating horizontal offsets (motiveone statement headlines) */
+const lineIn=(el,o={})=>{const s=lines(el),off=o.x==null?22:o.x;G.set(el,{autoAlpha:1});
+  return G.timeline({onComplete:s.restore}).fromTo(s.lines,{yPercent:115,x:i=>(i%2?off:-off),opacity:0},
+    {yPercent:0,x:0,opacity:1,duration:o.dur||1.15,ease:E4,stagger:o.stagger||.11})};
+const fontsReady=()=>Promise.race([d.fonts?d.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1500))]);
+const claim=el=>{el.classList.remove('rv');G.set(el,{autoAlpha:1,y:0})}; /* take an element away from the old .rv system */
+
+/* ---------- initial (hidden) states: set synchronously, before first reveal ---------- */
+const heroH=d.querySelector('.hero h1'),heroHi=all('.hero .hi'),trust=all('.trust li');
+if(heroH)G.set(heroH,{autoAlpha:0});G.set(heroHi,{autoAlpha:0,y:18});G.set(trust,{autoAlpha:0,y:12});
+const hvid=d.querySelector('.hero .hvid');if(hvid)G.set(hvid,{scale:1.1,transformOrigin:'50% 50%'});
+
+/* section heads: eyebrow / h2 (line split) / lead / extras */
+const fillH=d.querySelector('#about h2');  /* statement heading gets the scrubbed word fill instead */
+const heads=[...all('.head.rv'),...all('#about .wrap>.rv:first-child,#faq .wrap>.rv:first-child')];
+heads.forEach(h=>{claim(h);
+  G.set(all('.eyebrow',h),{autoAlpha:0,x:-14});
+  all('h2',h).forEach(t=>{if(t!==fillH)G.set(t,{autoAlpha:0})});
+  G.set(all('.lead,.cnav,.facts,:scope>.btn',h),{autoAlpha:0,y:16})});
+
+/* cards: why / industries / documents / insights */
+const cards=all('.why .card,.ind .ic,.docs .doc,.ins .ia');
+cards.forEach(c=>{claim(c);c.classList.add('an-card','an-busy')});G.set(cards,{autoAlpha:0,y:38});
+const iaImgs=all('.ins .ia img');G.set(iaImgs,{clipPath:'inset(0% 0% 100% 0%)',scale:1.14});
+
+/* product carousel cards */
+const pcs=all('#track .pc');pcs.forEach(p=>p.classList.add('an-busy'));G.set(pcs,{autoAlpha:0,y:30});
+
+/* process steps */
+const steps=d.querySelector('#steps');let sts=[];
+if(steps){claim(steps);steps.classList.add('an-steps','an-arm');steps.style.setProperty('--an-p','0');sts=all('.st',steps);G.set(sts,{autoAlpha:0,y:20})}
+
+/* closing CTA band */
+const cb=d.querySelector('.cband');let cbH,cbRest=[];
+if(cb){claim(cb);cbH=cb.querySelector('h2');cbRest=all('p,.cta .btn',cb);G.set(cb,{clipPath:'inset(10% 6% 10% 6% round 16px)'});
+  if(cbH)G.set(cbH,{autoAlpha:0});G.set(cbRest,{autoAlpha:0,y:14})}
+
+/* ---------- start ---------- */
+let started=false;
+const start=()=>{if(started)return;started=true;fontsReady().then(run)};
+const run=()=>{
+ /* hero: cinematic settle of the video + line reveal of the headline */
+ const tl=G.timeline({delay:.05});
+ if(hvid)tl.to(hvid,{scale:1,duration:2.4,ease:'power2.out',clearProps:'transform'},0);
+ if(heroH)tl.add(lineIn(heroH,{x:34,dur:1.25,stagger:.13}),.1);
+ tl.to(heroHi,{autoAlpha:1,y:0,duration:.9,ease:E,stagger:.1},.45)
+   .to(trust,{autoAlpha:1,y:0,duration:.7,ease:E,stagger:.07,clearProps:'transform'},.8);
+
+ /* PATTERN 2: scroll-scrubbed hero exit — text drifts up and dims, video parallaxes (no gap: scaled from the bottom) */
+ const hero=d.querySelector('.hero');
+ if(hero){G.to('.hero .hin',{y:-70,opacity:.2,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+  G.fromTo('.hero .slides',{yPercent:0,scale:1},{yPercent:6,scale:1.12,transformOrigin:'50% 100%',ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}})}
+
+ /* section heads */
+ heads.forEach(h=>{const t=G.timeline({paused:true});
+  t.to(all('.eyebrow',h),{autoAlpha:1,x:0,duration:.7,ease:E},0);
+  all('h2',h).forEach(x=>{if(x!==fillH)t.add(lineIn(x),.08)});
+  t.to(all('.lead,.cnav,.facts,:scope>.btn',h),{autoAlpha:1,y:0,duration:.8,ease:E,stagger:.08,clearProps:'transform'},.35);
+  ST.create({trigger:h,start:'top 86%',once:true,onEnter:()=>t.play()})});
+
+ /* PATTERN 4: scrubbed word-by-word ink fill on the statement heading (motiveone "Our team" paragraph) */
+ if(fillH){const ws=words(fillH),to=getComputedStyle(fillH).color;
+  G.fromTo(ws,{color:'#b6c0cc'},{color:to,ease:'none',stagger:.1,scrollTrigger:{trigger:fillH,start:'top 82%',end:'bottom 42%',scrub:.6}})}
+
+ /* PATTERN 3: glass cards — staggered rise + one light sheen; insight images clip-reveal from the top */
+ ST.batch(cards,{start:'top 88%',once:true,onEnter:b=>{
+  G.to(b,{autoAlpha:1,y:0,duration:.95,ease:E,stagger:.09,
+   onStart(){b.forEach((c,i)=>setTimeout(()=>c.classList.add('an-in'),i*90))},
+   onComplete(){b.forEach(c=>{G.set(c,{clearProps:'transform,opacity,visibility'});c.classList.remove('an-busy')})}});
+  const im=b.map(c=>c.querySelector('.ia>img')).filter(Boolean);
+  if(im.length)G.to(im,{clipPath:'inset(0% 0% 0% 0%)',scale:1,duration:1.3,ease:'expo.out',stagger:.09,delay:.1,clearProps:'clipPath,transform'})}});
+
+ /* product carousel: only the cards visible in the track animate, the rest are shown at once */
+ const track=d.querySelector('#track');
+ if(track)ST.create({trigger:track,start:'top 88%',once:true,onEnter:()=>{const r=track.getBoundingClientRect();
+  const vis=pcs.filter(p=>{const q=p.getBoundingClientRect();return q.right>r.left&&q.left<r.right}),rest=pcs.filter(p=>!vis.includes(p));
+  G.set(rest,{clearProps:'transform,opacity,visibility'});rest.forEach(p=>p.classList.remove('an-busy'));
+  G.fromTo(vis.map(p=>p.querySelector('.pimg')),{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.2,ease:'expo.out',stagger:.08,clearProps:'clipPath'});
+  G.to(vis,{autoAlpha:1,y:0,duration:.9,ease:E,stagger:.08,onComplete(){G.set(vis,{clearProps:'transform,opacity,visibility'});vis.forEach(p=>p.classList.remove('an-busy'))}})}});
+
+ /* PATTERN 5: process timeline — line draws, dots pop, steps follow */
+ if(steps)ST.create({trigger:steps,start:'top 84%',once:true,onEnter:()=>{const n=sts.length||1,D=1.5;
+  const t=G.timeline();t.to(steps,{'--an-p':1,duration:D,ease:'power2.inOut'},0);
+  sts.forEach((s,i)=>{const at=D*(innerWidth>860?i/n:i/n*.5);t.call(()=>s.classList.add('an-in'),null,at)
+   .to(s,{autoAlpha:1,y:0,duration:.8,ease:E,clearProps:'transform'},at+.05)});
+  t.call(()=>steps.classList.remove('an-arm'))}});
+
+ /* PATTERN 6: section transition — the dark documentation band opens out from an inset panel (scrubbed) */
+ const db=d.querySelector('#documents');
+ if(db)G.fromTo(db,{clipPath:'inset(0% 3.5% 0% 3.5% round 28px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',
+  scrollTrigger:{trigger:db,start:'top bottom',end:'top 30%',scrub:true}});
+
+ /* closing CTA band: panel opens, headline lines, then copy + buttons */
+ if(cb){const t=G.timeline({paused:true});t.to(cb,{clipPath:'inset(0% 0% 0% 0% round 16px)',duration:1.2,ease:'expo.out'},0);
+  if(cbH)t.add(lineIn(cbH,{x:18}),.25);t.to(cbRest,{autoAlpha:1,y:0,duration:.8,ease:E,stagger:.08,clearProps:'transform'},.55);
+  t.eventCallback('onComplete',()=>G.set(cb,{clearProps:'clipPath'}));
+  ST.create({trigger:cb,start:'top 85%',once:true,onEnter:()=>t.play()})}
+
+ /* any .rv this layer does not own (about block wrapper, quote form, creds, FAQ list): the original reveal */
+ all('.rv').forEach(el=>G.to(el,{opacity:1,y:0,duration:.8,ease:E,scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
+
+ /* PATTERN 7: magnetic primary buttons (fine pointers only) */
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches)all('.btn.pri').forEach(b=>{
+  if(b.closest('.pact,.toast,form'))return;b.classList.add('an-mag');
+  const qx=G.quickTo(b,'x',{duration:.5,ease:'power3'}),qy=G.quickTo(b,'y',{duration:.5,ease:'power3'}),cl=(v,m)=>Math.max(-m,Math.min(m,v));
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();qx(cl((e.clientX-r.left-r.width/2)*.18,7));qy(cl((e.clientY-r.top-r.height/2)*.3,5))});
+  b.addEventListener('pointerleave',()=>{qx(0);qy(0)})});
+
+ ST.refresh();
+};
+
+addEventListener('mavv:loaded',start,{once:true});
+if(root.classList.contains('ld-done')||!d.querySelector(LOADER))start();
+setTimeout(start,4000);
+}
+}
+
+</script>
+
+</body>
+</html>

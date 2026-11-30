@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MAVV Impex Global Trade | Commodity Trading from India</title>
+<title>MAVV Impex Global Trade | Commodity trading from India</title>
 <meta name="description" content="MAVV Impex Global Trade sources and trades gold, copper, coal, aluminium, sulphur, urea and other commodities for international buyers. Request a quote.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -298,6 +298,12 @@ html.ld-done .ld{display:none}
 
 @media (prefers-reduced-motion:reduce){.an-card::after,.an-steps::before{display:none}}
 
+.dprice{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:14px 16px;border:1px solid var(--bd);border-radius:12px;background:linear-gradient(135deg,rgba(183,134,63,.10),rgba(183,134,63,.02));margin:4px 0 8px}.dprice small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--g1);font-weight:600}.dprice b{font-size:24px;letter-spacing:-.02em}.dprice span{font-size:12px;color:var(--mut)}.dnote{font-size:12.5px!important;color:var(--mut)!important;margin-bottom:16px}
+.hero{padding-bottom:clamp(24px,3.2vw,48px)!important}@media(max-width:760px){.hero{padding-bottom:40px!important}}
+.links a[aria-current],.sheet a[aria-current]{color:var(--g1)!important}
+body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!important}
+.crumb{display:flex;gap:8px;font-size:13px;color:var(--mut);margin-bottom:18px}.crumb a{color:var(--mut)}.crumb a:hover{color:var(--g1)}.dband .crumb,.dband .crumb a{color:#9fb0c4}
+.ccard{padding:28px}.ccard h3{margin-bottom:10px}.ccard ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:12px}.ccard li{display:flex;flex-direction:column;font-size:15px}.ccard li small{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.ccard li a{color:var(--fg);font-weight:600}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -318,6 +324,7 @@ html.ld-done .ld{display:none}
   <div class="ld-bar"><i id="ld-bar"></i></div>
 </div>
 
+<script>try{if(sessionStorage.getItem('mavvLd')){var _l=document.getElementById('ld');_l&&_l.remove()}else sessionStorage.setItem('mavvLd','1')}catch(e){}</script>
 <script>
 /* MAVV loader — counter + logo draw + upward wipe. Works with or without GSAP. */
 {
@@ -397,16 +404,15 @@ html.ld-done .ld{display:none}
 
 <header id="hd"><nav class="nav" aria-label="Main">
   <a class="logo" href="#top" aria-label="MAVV Impex home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9c46f"/><stop offset=".5" stop-color="#a8792b"/><stop offset="1" stop-color="#d9a842"/></linearGradient></defs><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M9 21V11l7 6 7-6v10" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linejoin="round"/></svg><span>MAVV<small>IMPEX · GLOBAL TRADE</small></span></a>
-  <div class="links"><a href="#about">About us</a><a href="#products">Commodities</a><a href="#industries">Industries</a><a href="#process">Process</a><a href="#documents">Documentation</a><a href="#insights">Insights</a><a href="#quote">Contact</a></div>
+  <div class="links"><a href="about.html">About us</a><a href="#products">Commodities</a><a href="industries.html">Industries</a><a href="process.html">Process</a><a href="documentation.html">Documentation</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a></div>
   <button class="btn pri sm" data-quote>Request a quote</button>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i><i></i></button>
 </nav></header>
-<div class="sheet" id="sheet"><a href="#about">About us</a><a href="#products">Commodities</a><a href="#industries">Industries</a><a href="#process">Trading process</a><a href="#documents">Documentation</a><a href="#faq">FAQ</a><a href="#insights">Insights</a><button class="btn wab" data-chat>Chat with our trade desk</button></div>
+<div class="sheet" id="sheet"><a href="about.html">About us</a><a href="#products">Commodities</a><a href="industries.html">Industries</a><a href="process.html">Trading process</a><a href="documentation.html">Documentation</a><a href="faq.html">FAQ</a><a href="insights.html">Insights</a><button class="btn wab" data-chat>Chat with our trade desk</button></div>
 
 <main>
 <section class="hero" id="top" aria-label="Introduction"><div class="slides" aria-hidden="true"><video id="hvid" class="hvid" poster="assets/img/hero-poster.webp" autoplay muted loop playsinline preload="auto"></video></div><div class="hin">
   <div class="txt">
-    <span class="eyebrow hi">Global commodity trading from India</span>
     <h1><span class="hl">Connecting global markets.</span> <span class="hl metal">Delivering valuable resources.</span></h1>
     <p class="lead hi">MAVV Impex sources and trades gold, copper, coal, aluminium, sulphur, urea and other commodities for manufacturers, importers and bulk buyers worldwide.</p>
     <div class="cta hi"><button class="btn pri" data-quote>Request a quote →</button><a class="btn out" href="#products">Explore commodities</a></div>
@@ -424,67 +430,9 @@ html.ld-done .ld{display:none}
   <div class="prog" id="prog" aria-hidden="true"></div>
 </section>
 
-<section class="band" id="why"><div class="wrap">
-  <div class="head rv"><div><span class="eyebrow">Why MAVV</span><h2>Why businesses choose MAVV.</h2></div><p class="lead">A trade desk built around what international buyers need: clear information, fair pricing and fast answers.</p></div>
-  <div class="why" id="whyg"></div>
-</div></section>
-
 <section class="band" id="products" style="padding-top:0"><div class="wrap">
   <div class="head rv"><div><span class="eyebrow">Commodities</span><h2>Every resource, <span class="metal">one supplier.</span></h2><p class="lead">Open any commodity for details, or request a quote with the product already filled in.</p></div><div class="cnav"><button id="cp" aria-label="Previous commodities">←</button><button id="cn" aria-label="Next commodities">→</button></div></div>
   <div class="car"><div class="ctrack" id="track" tabindex="0" aria-label="Commodities, scroll sideways"></div></div>
-</div></section>
-
-<section class="band" id="about"><div class="wrap two">
-  <div class="rv">
-    <span class="eyebrow">About MAVV Impex</span>
-    <h2>One trading partner for the materials your business runs on.</h2>
-    <p class="lead" style="margin-top:16px">MAVV Impex Global Trade is a commodity trading company based in India. We connect international buyers with minerals, metals, energy resources and industrial commodities, and handle each requirement from the first enquiry to shipment.</p>
-    <ul class="facts" id="facts"></ul>
-  </div>
-  <form class="card form rv" id="quote" novalidate aria-labelledby="qt">
-    <div id="fbody"><h3 id="qt">Request a quote</h3><p>Tell us what you need. Our trade desk replies with pricing and specifications for your quantity and destination.</p>
-      <div class="fg">
-        <label>Full name <b>*</b><input name="name" autocomplete="name" required><span class="err"></span></label>
-        <label>Business email <b>*</b><input name="email" type="email" autocomplete="email" required><span class="err"></span></label>
-        <label>Phone / WhatsApp <b>*</b><input name="phone" type="tel" autocomplete="tel" placeholder="+91 …" required><span class="err"></span></label>
-        <label>Company<input name="company" autocomplete="organization"><span class="err"></span></label>
-        <label>Buyer type<select name="buyer"><option value="">Select</option><option>Manufacturer</option><option>Distributor</option><option>Importer</option><option>Trader</option><option>Other</option></select><span class="err"></span></label>
-        <label>Commodity <b>*</b><select name="product" id="psel" required></select><span class="err"></span></label>
-        <label>Required quantity<select name="qty"><option>Under 25 MT</option><option>25–100 MT</option><option>100–500 MT</option><option>500+ MT</option><option>Not sure yet</option></select><span class="err"></span></label>
-        <label>Destination country / port<input name="dest" placeholder="e.g. Jebel Ali, UAE"><span class="err"></span></label>
-        <label class="full">Grade / specifications<input name="grade" placeholder="If known"><span class="err"></span></label>
-        <label class="full">Additional details<textarea name="msg"></textarea><span class="err"></span></label>
-      </div>
-      <button class="btn pri" type="submit" id="fsub">Send enquiry →</button>
-      <p class="note">Your details are used only to respond to this enquiry. We never share them.</p></div>
-    <div class="done" id="fdone" role="status"></div>
-  </form>
-</div></section>
-
-<section class="band" id="industries" style="padding-top:0"><div class="wrap">
-  <div class="head rv"><div><span class="eyebrow">Industries we serve</span><h2>Supplying the industries that build the world.</h2></div></div>
-  <div class="ind" id="ind"></div>
-</div></section>
-
-<section class="band" id="process" style="padding-top:0"><div class="wrap">
-  <div class="head rv"><div><span class="eyebrow">Our trading process</span><h2>A structured approach to global commodity trading.</h2></div></div>
-  <div class="steps rv" id="steps"></div>
-</div></section>
-
-<section class="band dband" id="documents"><div class="wrap">
-  <div class="head rv"><div><span class="eyebrow">Documentation & certifications</span><h2>Clear paperwork for every shipment.</h2><p class="lead">The documents for each order depend on the commodity, destination and contract terms. These are the ones buyers usually ask for.</p></div></div>
-  <div class="docs" id="docs"></div>
-  <div class="creds rv" id="creds"></div>
-</div></section>
-
-<section class="band" id="faq"><div class="wrap two">
-  <div class="rv"><span class="eyebrow">FAQ</span><h2>Questions buyers ask us.</h2><p class="lead" style="margin:16px 0 24px">Can't find your answer? Ask the trade desk directly.</p><button class="btn grn" data-chat>Ask the trade desk</button></div>
-  <div class="rv" id="faqs"></div>
-</div></section>
-
-<section class="band" id="insights" style="padding-top:0"><div class="wrap">
-  <div class="head rv"><div><span class="eyebrow">Trade insights</span><h2>From the trade desk.</h2></div><p class="lead">Short reads on the commodities we trade and the industries that use them.</p></div>
-  <div class="ins" id="ins"></div>
 </div></section>
 
 <!-- ===== bt-strip: commodities & sectors marquee =====
@@ -561,13 +509,32 @@ html.ld-done .ld{display:none}
   </div>
 </section>
 
+<div hidden id="qhold">  <form class="card form rv" id="quote" novalidate aria-labelledby="qt">
+    <div id="fbody"><h3 id="qt">Request a quote</h3><p>Tell us what you need. Our trade desk replies with pricing and specifications for your quantity and destination.</p>
+      <div class="fg">
+        <label>Full name <b>*</b><input name="name" autocomplete="name" required><span class="err"></span></label>
+        <label>Business email <b>*</b><input name="email" type="email" autocomplete="email" required><span class="err"></span></label>
+        <label>Phone / WhatsApp <b>*</b><input name="phone" type="tel" autocomplete="tel" placeholder="+91 …" required><span class="err"></span></label>
+        <label>Company<input name="company" autocomplete="organization"><span class="err"></span></label>
+        <label>Buyer type<select name="buyer"><option value="">Select</option><option>Manufacturer</option><option>Distributor</option><option>Importer</option><option>Trader</option><option>Other</option></select><span class="err"></span></label>
+        <label>Commodity <b>*</b><select name="product" id="psel" required></select><span class="err"></span></label>
+        <label>Required quantity<select name="qty"><option>Under 25 MT</option><option>25–100 MT</option><option>100–500 MT</option><option>500+ MT</option><option>Not sure yet</option></select><span class="err"></span></label>
+        <label>Destination country / port<input name="dest" placeholder="e.g. Jebel Ali, UAE"><span class="err"></span></label>
+        <label class="full">Grade / specifications<input name="grade" placeholder="If known"><span class="err"></span></label>
+        <label class="full">Additional details<textarea name="msg"></textarea><span class="err"></span></label>
+      </div>
+      <button class="btn pri" type="submit" id="fsub">Send enquiry →</button>
+      <p class="note">Your details are used only to respond to this enquiry. We never share them.</p></div>
+    <div class="done" id="fdone" role="status"></div>
+  </form>
+</div>
 </main>
 
 <footer>
   <div class="biz"><span><b>Business enquiries:</b> Let's discuss your requirements and explore opportunities to work together.</span><button class="lnk" data-quote>Send an enquiry →</button></div>
   <div class="fgrid">
     <div><a class="logo" href="#top"><span>MAVV<small>IMPEX · GLOBAL TRADE</small></span></a><p style="font-size:14.5px;margin-top:14px;max-width:280px">Commodity trading from India: minerals, metals, energy resources and agri-inputs.</p></div>
-    <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#process">Trading process</a></li><li><a href="#documents">Documentation</a></li><li><a href="#faq">FAQ</a></li><li><a href="#insights">Insights</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="process.html">Trading process</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="faq.html">FAQ</a></li><li><a href="insights.html">Insights</a></li></ul></div>
     <div><h4>Commodities</h4><ul id="fprod"></ul></div>
     <div><h4>Contact</h4><ul><li>Phone / WhatsApp: <a id="fphone"></a></li><li>Email: <a id="femail"></a></li><li><button class="btn wab sm" data-wa style="margin-top:6px">WhatsApp us</button></li></ul></div>
   </div>
@@ -621,7 +588,7 @@ let last=0;const loop=n=>{if(n-last>110&&!document.hidden){t+=.09;draw();last=n}
 <script>
 if(window.gsap)document.documentElement.classList.add('ga');
 {
-const M=window.MAVV,C=M.contact,E=M.engage,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const M=window.MAVV,C=M.contact,E=M.engage,$=s=>document.querySelector(s)||document.createElement('div'),$$=s=>[...document.querySelectorAll(s)];
 const waLink=t=>'https://wa.me/'+C.wa+'?text='+encodeURIComponent(t);
 const store={get(k){try{return JSON.parse(localStorage.getItem('mavv_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('mavv_'+k,JSON.stringify(v))}catch(e){}},
  sget(k){try{return JSON.parse(sessionStorage.getItem('mavv_'+k))}catch(e){return null}},sset(k,v){try{sessionStorage.setItem('mavv_'+k,JSON.stringify(v))}catch(e){}}};
@@ -632,13 +599,13 @@ const IC={shield:'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z M9 12l2 2 4-4',laye
 
 /* ===== DATA ===== */
 const PROD=[
- {n:'Gold & precious minerals',img:'assets/img/gold.webp',cat:'Precious',d:'Gold nuggets, doré and precious mineral ores.',apps:['Bullion','Jewellery','Electronics'],long:'We source gold and precious mineral ores for refiners, bullion dealers and jewellery manufacturers. Purity, form and origin documents are confirmed with you before any commitment.'},
- {n:'Copper cathodes',img:'assets/img/copper-cathode.webp',cat:'Metals',d:'Copper cathodes for wire, cable and alloy production.',apps:['Wire & cable','Alloys','Power equipment'],long:'Copper cathodes are the starting point for wire rod, cable and copper alloys. Share the grade and volume you need and we confirm specifications and supply options.'},
- {n:'Copper scrap',img:'assets/img/copper-scrap.webp',cat:'Metals',d:'Millberry, birch/cliff and mixed copper scrap.',apps:['Recycling','Smelting','Alloys'],long:'Copper scrap for smelters, refiners and recyclers. Grade, copper content and packing are confirmed per lot, with inspection options on request.'},
- {n:'Aluminium ingots',img:'assets/img/aluminium.webp',cat:'Metals',d:'Primary aluminium ingots for casting and extrusion.',apps:['Casting','Extrusion','Automotive'],long:'Aluminium ingots for foundries, extruders and fabricators. Tell us the alloy or purity you work with and we match suitable supply.'},
- {n:'Coal',img:'assets/img/coal-pile.webp',cat:'Energy',d:'Steam and industrial coal for power and cement.',apps:['Power','Cement','Steel'],long:'Coal for power plants, cement kilns and industrial boilers. Calorific value, moisture and size are confirmed per shipment against your specification.'},
- {n:'Sulphur',img:'assets/img/sulphur.webp',cat:'Industrial',d:'Granular and lump sulphur for chemicals and fertilizers.',apps:['Sulphuric acid','Fertilizers','Chemicals'],long:'Sulphur in granular and lump form for acid plants, fertilizer producers and chemical manufacturers. Form, purity and packing are agreed per order.'},
- {n:'Urea',img:'assets/img/urea.webp',cat:'Agri',d:'Granular and prilled urea for agriculture and industry.',apps:['Agriculture','Resins','Industrial'],long:'Urea for fertilizer distributors, farm cooperatives and industrial users. Granular or prilled form and packing are confirmed with each quote.'}];
+ {n:'Gold & precious minerals',price:'USD 4,000 / troy oz',alt:'≈ USD 128.6 M per MT (32,151 troy oz)',img:'assets/img/gold.webp',cat:'Precious',d:'Gold nuggets, doré and precious mineral ores.',apps:['Bullion','Jewellery','Electronics'],long:'We source gold and precious mineral ores for refiners, bullion dealers and jewellery manufacturers. Purity, form and origin documents are confirmed with you before any commitment.'},
+ {n:'Copper cathodes',price:'USD 10,400 / MT',img:'assets/img/copper-cathode.webp',cat:'Metals',d:'Copper cathodes for wire, cable and alloy production.',apps:['Wire & cable','Alloys','Power equipment'],long:'Copper cathodes are the starting point for wire rod, cable and copper alloys. Share the grade and volume you need and we confirm specifications and supply options.'},
+ {n:'Copper scrap',price:'USD 9,100 / MT',img:'assets/img/copper-scrap.webp',cat:'Metals',d:'Millberry, birch/cliff and mixed copper scrap.',apps:['Recycling','Smelting','Alloys'],long:'Copper scrap for smelters, refiners and recyclers. Grade, copper content and packing are confirmed per lot, with inspection options on request.'},
+ {n:'Aluminium ingots',price:'USD 2,550 / MT',img:'assets/img/aluminium.webp',cat:'Metals',d:'Primary aluminium ingots for casting and extrusion.',apps:['Casting','Extrusion','Automotive'],long:'Aluminium ingots for foundries, extruders and fabricators. Tell us the alloy or purity you work with and we match suitable supply.'},
+ {n:'Coal',price:'USD 115 / MT',img:'assets/img/coal-pile.webp',cat:'Energy',d:'Steam and industrial coal for power and cement.',apps:['Power','Cement','Steel'],long:'Coal for power plants, cement kilns and industrial boilers. Calorific value, moisture and size are confirmed per shipment against your specification.'},
+ {n:'Sulphur',price:'USD 175 / MT',img:'assets/img/sulphur.webp',cat:'Industrial',d:'Granular and lump sulphur for chemicals and fertilizers.',apps:['Sulphuric acid','Fertilizers','Chemicals'],long:'Sulphur in granular and lump form for acid plants, fertilizer producers and chemical manufacturers. Form, purity and packing are agreed per order.'},
+ {n:'Urea',price:'USD 390 / MT',img:'assets/img/urea.webp',cat:'Agri',d:'Granular and prilled urea for agriculture and industry.',apps:['Agriculture','Resins','Industrial'],long:'Urea for fertilizer distributors, farm cooperatives and industrial users. Granular or prilled form and packing are confirmed with each quote.'}];
 const MIN=[
  {n:'Gold',c:'#c99a3a',d:"Gold nuggets, dor\u00e9 and precious mineral ores. Valued worldwide as a store of wealth and a vital industrial metal.",b:["<b>Extraction:</b> mined from hard-rock lodes and river deposits, then refined to high purity", "<b>Benefits:</b> never corrodes, holds value, excellent conductor", "<b>Made into:</b> bullion, jewellery, electronic connectors"],u:['Bullion','Jewellery','Electronics'],p:'Gold & precious minerals',f:'assets/models/gold-nugget.glb'},
  {n:'Copper',c:'#c26a3f',d:"Copper ore and cathodes for wire, cable and alloys. The backbone of power networks and electric motors.",b:["<b>Extraction:</b> ore is mined, concentrated, smelted and electro-refined into cathodes", "<b>Benefits:</b> top electrical conductor, ductile, fully recyclable", "<b>Made into:</b> wire, cable, motors, pipes, brass and bronze"],u:['Cathodes','Scrap','Cable'],p:'Copper cathodes',f:'assets/models/copper.glb'},
@@ -685,7 +652,7 @@ const openModal=html=>{lastFocus=document.activeElement;mbox.innerHTML='<button 
 const closeModal=()=>{mov.classList.remove('on');lastFocus&&lastFocus.focus&&lastFocus.focus();Eng.resume()};
 mov.addEventListener('click',e=>{if(e.target===mov||e.target.closest('.x')||e.target.closest('[data-close]'))closeModal()});
 const openDetail=i=>{const p=PROD[i];store.set('lastProduct',p.n);M.track('view_details',{product:p.n});
- openModal(`<img src="${p.img}" alt="${p.n}"><div class="mb"><span class="eyebrow" style="margin:0">${p.cat}</span><h3>${p.n}</h3><p>${p.long}</p><div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px">${p.apps.map(a=>`<span style="font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--bd);color:var(--mut)">${a}</span>`).join('')}</div><p style="font-size:14px">Grade, specifications and availability are confirmed by our trade desk for each enquiry.</p><div class="cta"><button class="btn pri" data-quote="${p.n}" data-close>Request a quote</button><button class="btn out" data-chatp="${p.n}" data-close>Ask the trade desk</button></div></div>`);
+ openModal(`<img src="${p.img}" alt="${p.n}"><div class="mb"><span class="eyebrow" style="margin:0">${p.cat}</span><h3>${p.n}</h3><p>${p.long}</p><div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px">${p.apps.map(a=>`<span style="font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--bd);color:var(--mut)">${a}</span>`).join('')}</div>${p.price?`<div class="dprice"><div><small>Indicative price · demo</small><b>${p.price}</b>${p.alt?`<small style="text-transform:none;letter-spacing:0;color:var(--mut);font-weight:500;margin-top:4px">${p.alt}</small>`:''}</div><span>CIF / FOB terms vary</span></div><p class="dnote">Demo figure for illustration only. It is not an offer. Live pricing depends on grade, quantity, destination port and market on the day, and is confirmed by our trade desk.</p>`:''}<div class="cta"><button class="btn pri" data-quote="${p.n}" data-close>Request a quote</button><button class="btn out" data-chatp="${p.n}" data-close>Ask the trade desk</button></div></div>`);
  Eng.flag('product',p.n)};
 $('#ins').addEventListener('click',e=>{const b=e.target.closest('[data-art]');if(!b)return;const a=ART[+b.dataset.art];M.track('read_article',{title:a[2]});
  openModal(`<img src="${a[1]}" alt=""><div class="mb"><time style="font-size:13px;color:var(--mut2)">${a[0]}</time><h3>${a[2]}</h3>${a[3].map(p=>`<p>${p}</p>`).join('')}<button class="btn pri" data-quote data-close>Request a quote →</button></div>`)});
@@ -831,7 +798,7 @@ const bg=$('#burger'),sh=$('#sheet');bg.onclick=()=>{const o=sh.classList.toggle
 
 
 /* ===== HERO VIDEO: 1080p on wide screens, 720p on phones/tablets ===== */
-{const v=$('#hvid');v.src=(innerWidth*Math.min(devicePixelRatio||1,2)>1400&&!(navigator.connection&&navigator.connection.saveData))?'assets/video/hero-1080.mp4':'assets/video/hero.mp4';if(still()){v.removeAttribute('autoplay');v.pause()}else v.play().catch(()=>{});
+if(document.querySelector('#hvid')){const v=$('#hvid');v.src=(innerWidth*Math.min(devicePixelRatio||1,2)>1400&&!(navigator.connection&&navigator.connection.saveData))?'assets/video/hero-1080.mp4':'assets/video/hero.mp4';if(still()){v.removeAttribute('autoplay');v.pause()}else v.play().catch(()=>{});
  new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!still())v.play().catch(()=>{})}else v.pause()}).observe(v);}
 /* ===== SHOWCASE UI ===== */
 const N=MIN.length;$('#mlist').innerHTML=MIN.map((m,i)=>`<li style="--c:${m.c}"><button data-m="${i}">${m.n}</button></li>`).join('');$('#prog').innerHTML=MIN.map(()=>'<i></i>').join('');
@@ -846,7 +813,7 @@ $('#mlist').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if
 $('#mq').addEventListener('click',()=>{});
 
 /* ===== GSAP ===== */
-if(window.gsap){gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
+if(window.gsap&&document.querySelector('#minerals')){gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
  
  
  window.showST=ScrollTrigger.create({trigger:'#minerals',start:'top top',end:()=>'+='+(innerHeight*N*.7),pin:true,scrub:true,anticipatePin:1,onUpdate:s=>setMineral(Math.min(N-1,Math.floor(s.progress*N))),onLeaveBack:()=>setMineral(0)});
