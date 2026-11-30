@@ -2,7 +2,16 @@
   "name": "mavv-impex-website",
   "private": true,
   "version": "1.0.0",
-  "description": "MAVV Impex Global Trade website with Groq trade desk agent and email lead agent",
-  "engines": { "node": ">=18" },
-  "dependencies": { "nodemailer": "^6.9.14" }
+  "description": "MAVV Impex Global Trade website with a Groq trade desk agent and a Groq Gmail inbox agent",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.14",
+    "imapflow": "^1.0.164",
+    "mailparser": "^3.7.1"
+  },
+  "scripts": {
+    "test": "node test/agents.test.js"
+  }
 }
