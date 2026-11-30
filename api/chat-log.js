@@ -59,20 +59,23 @@ module.exports = async (req, res) => {
   const id = String(body.conversationId || '');
   if (!UUID.test(id)) return res.status(400).json({ error: 'Invalid conversation.' });
 
-  const msgs = (Array.isArray(body.messages) ? body.messages : []).slice(-60)
+  const msgs = (Array.isArray(body.messages) ? body.messages : []).slice(-150)
     .filter(m => m && ['user', 'assistant'].includes(m.role) && typeof m.content === 'string')
-    .map(m => ({ role: m.role, content: m.content.trim().slice(0, 1000) }))
+    .map(m => ({ role: m.role, content: m.content.trim().slice(0, 2000) }))
     .filter(m => m.content);
   // Nothing worth saving unless the visitor actually typed something.
   if (!msgs.some(m => m.role === 'user')) return res.status(200).json({ ok: true, stored: false });
 
-  const content = (await aiSummary(msgs)) || plainSummary(msgs);
+  const summary = (await aiSummary(msgs)) || plainSummary(msgs);
+  // Full conversation (visitor + bot), so nothing typed in the chat is lost.
+  const transcript = msgs.map(m => (m.role === 'user' ? 'Visitor: ' : 'Bot: ') + m.content).join('\n').slice(0, 30000);
+  const content = summary + '\n\n--- Full chat ---\n' + transcript;
   // Also send the summary to n8n (Google Sheets) when configured. Never blocks the response for long.
   if (process.env.N8N_WEBHOOK_URL) {
     try {
       await fetch(process.env.N8N_WEBHOOK_URL, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'chat', conversationId: id, summary: content, messages: msgs.filter(m => m.role === 'user').length, receivedAt: new Date().toISOString() }),
+        body: JSON.stringify({ type: 'chat', conversationId: id, summary, transcript, messages: msgs.filter(m => m.role === 'user').length, receivedAt: new Date().toISOString() }),
         signal: AbortSignal.timeout(4000),
       });
     } catch (e) { console.error('n8n chat forward failed:', e.message); }
