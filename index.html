@@ -221,7 +221,7 @@ html.ld-done .ld{display:none}
 
 /* ---------- bt-cta: final dark call to action with giant MAVV mark ---------- */
 .bt-cta{position:relative;z-index:2;overflow:hidden;isolation:isolate;background:#0f1824;color:#e8ecf1;color-scheme:dark;
-  min-height:clamp(560px,88vh,900px);display:grid;place-items:center;padding:clamp(88px,12vw,180px) var(--pad,max(5vw,16px));text-align:center}
+  min-height:100svh;display:grid;place-items:center;padding:clamp(40px,7vh,72px) var(--pad,max(5vw,16px));text-align:center}
 .bt-mark{position:absolute;left:50%;top:50%;height:112%;width:auto;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-2;pointer-events:none;overflow:visible}
 .bt-relief path{fill:url(#bt-relief);stroke:#1e2f45;stroke-width:1.5;vector-effect:non-scaling-stroke}
 /* soft vignette keeps the headline legible over the mark */
@@ -240,10 +240,10 @@ html.ld-done .ld{display:none}
 @keyframes bt-runT{from{stroke-dashoffset:1100}to{stroke-dashoffset:100}}
 .bt-cta.bt-off .bt-st path{animation-play-state:paused}
 
-.bt-cta-in{position:relative;max-width:980px;display:flex;flex-direction:column;align-items:center}
+.bt-cta-in{position:relative;width:min(100%,980px);display:flex;flex-direction:column;align-items:center}
 .bt-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#cfa463;margin-bottom:22px}
 .bt-eyebrow::before,.bt-eyebrow::after{content:"";width:18px;height:1px;background:currentColor;opacity:.7}
-.bt-cta h2{margin:0;color:#fff;font-weight:600;font-size:clamp(40px,7.2vw,104px);line-height:.98;letter-spacing:-.045em;max-width:12ch;text-wrap:balance}
+.bt-cta h2{margin:0;color:#fff;font-weight:600;font-size:clamp(36px,5.4vw,82px);line-height:1.02;letter-spacing:-.045em;max-width:900px;text-wrap:balance}
 .bt-cta p{margin:clamp(18px,2vw,26px) 0 0;color:#a4b0bf;font-size:clamp(15.5px,1.3vw,18px);line-height:1.55;max-width:480px}
 .bt-cta-act{margin-top:clamp(28px,3.2vw,40px);display:flex;flex-direction:column;align-items:center;gap:14px}
 .bt-btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid #d9a05a;background:#b7863f;color:#fff;font:600 13px/1 Geist,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,box-shadow .25s,transform .2s;box-shadow:0 0 0 0 rgba(217,160,90,0)}
@@ -256,7 +256,7 @@ html.ld-done .ld{display:none}
 
 @media(max-width:600px){
   .bt-mark{height:auto;width:122%}
-  .bt-cta{min-height:620px}
+  .bt-cta{min-height:100svh}
   .bt-head{stroke-width:6}.bt-tail{stroke-width:4}
 }
 
@@ -331,7 +331,7 @@ html.ld-done .ld{display:none}
 @media(min-width:1500px){
 header,main>section:not(.show),footer,.sheet,.bot,.fab,#eng,.ov>div{zoom:var(--z,1)}
 .hero{min-height:min(calc(92vh / var(--z,1)),880px)}
-.bt-cta{min-height:clamp(560px,calc(88vh / var(--z,1)),900px)}
+.bt-cta{min-height:calc(100svh / var(--z,1));padding-block:clamp(40px,calc(7vh / var(--z,1)),72px)}
 .mdl,.qbox{max-height:calc(100svh / var(--z,1) - 32px)}
 .bot{height:min(580px,calc(100svh / var(--z,1) - 120px))}
 .sgrid{max-width:calc(1340px * var(--z,1));padding-top:calc(84px * var(--z,1));gap:calc(24px * var(--z,1))}
@@ -786,16 +786,17 @@ const KB={'What commodities do you supply?':'We trade gold and precious minerals
  'How do payment and delivery terms work?':'Delivery terms such as FOB or CIF and the payment terms are agreed per contract, based on your order and destination. Our trade desk will discuss the options with you.',
  'Can I get samples or an inspection?':'For many commodities we can arrange samples or third-party inspection before shipment. Mention it in your enquiry.'};
 let ai=null;const hist=[];
-const askAI=async q=>{if(ai===false||!M.aiEndpoint)throw 0;hist.push({role:'user',content:q});
+const askAI=async(q,context='')=>{if(ai===false||!M.aiEndpoint)throw 0;hist.push({role:'user',content:context?`${context}\nVisitor message: ${q}`:q});
  const r=await fetch(M.aiEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-12)})});
  if(!r.ok){hist.pop();if(r.status===404||r.status===405)ai=false;throw 0}const j=await r.json();if(!j.reply){hist.pop();throw 0}ai=true;hist.push({role:'assistant',content:j.reply});return j.reply};
 const renderAI=txt=>{const acts=[];txt=txt.replace(/\[\[QUOTE:\s*([^\]]*)\]\]/gi,(_,p)=>{acts.push(['quote',p.trim()]);return ''}).replace(/\[\[WHATSAPP\]\]/gi,()=>{acts.push(['wa']);return ''}).trim();
  add(txt,'b');acts.forEach(a=>{if(a[0]==='quote'){const b=document.createElement('button');b.className='btn pri sm';b.style.alignSelf='flex-start';b.textContent='Request a quote'+(a[1]?' for '+a[1]:'')+' →';b.onclick=()=>openQuote(a[1]);msgs.appendChild(b)}else addLink(waLink('Hello MAVV Impex, I was chatting on your website and would like to speak with the trade desk.'),'Continue on WhatsApp →')});
  msgs.scrollTop=msgs.scrollHeight;opts(['Request a quote','Talk to a person'])};
-const think=async q=>{opts();const ty=document.createElement('div');ty.className='m b typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;
- try{const a=await askAI(q);ty.remove();renderAI(a);M.track('ai_answer',{})}
- catch(e){ty.remove();const k=KB[q];if(k){add(k,'b');opts(PRE.filter(p=>p!==q).slice(0,2).concat(['Request a quote']))}
-  else say(`Thanks for your message. For anything specific, our team can help directly on WhatsApp or at ${C.phone}.`,['Request a quote','Back to menu'],()=>addLink(waLink('Hello MAVV Impex, '+q),'Open WhatsApp →'))}};
+const resumeQuoteStep=()=>{if(!flow)return;const q=QF[flow.i];if(q)say(`To continue your quote request: ${q[1]}`,q[2]&&q[2]())};
+const think=async(q,resumeFlow=false)=>{opts();const ty=document.createElement('div');ty.className='m b typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;
+ try{const context=resumeFlow&&flow?`The visitor is filling a quote request. Answer their question or objection briefly and helpfully. Do not advance, restart, or fill any quote fields. After your answer, the website will repeat this pending question: ${QF[flow.i][1]}`:'';const a=await askAI(q,context);ty.remove();renderAI(a);if(resumeFlow)resumeQuoteStep();M.track('ai_answer',{})}
+ catch(e){ty.remove();const k=KB[q];if(k){add(k,'b');opts(PRE.filter(p=>p!==q).slice(0,2).concat(['Request a quote']));if(resumeFlow)resumeQuoteStep()}
+  else say(`Thanks for your message. For anything specific, our team can help directly on WhatsApp or at ${C.phone}.`,['Request a quote','Back to menu'],()=>{addLink(waLink('Hello MAVV Impex, '+q),'Open WhatsApp');if(resumeFlow)resumeQuoteStep()})}};
 const QF=[['product','Which commodity do you need?',()=>PROD.map(p=>p.n).concat('Other')],['qty','What quantity do you need?',()=>['Under 25 MT','25–100 MT','100–500 MT','500+ MT','Not sure yet']],['dest','Which destination country or port?'],
  ['buyer','Which best describes your business?',()=>['Manufacturer','Distributor','Importer','Trader','Other']],['name','Your full name?'],['company','Company name?'],['email','Your business email?',null,V.email],['phone','Phone / WhatsApp number with country code?',null,V.phone],['grade','Any grade, specification or other requirement? Type "skip" if none.']];
 const startQuote=(pre={})=>{lead={...pre};flow={i:0};M.track('chat_quote_start',pre);next()};
@@ -805,8 +806,9 @@ const finish=()=>{flow=null;const d={product:lead.product,qty:lead.qty,dest:lead
   try{await M.submitLead({...d,source:'chat'});markLead();say('Your enquiry has been sent. Our trade desk will contact you shortly.',['Back to menu'])}
   catch(e){say('Tap below to send it to our trade desk on WhatsApp. Your details are already filled in.',['Back to menu'],()=>addLink(waLink(leadText(d,'chat')),'Send on WhatsApp →',()=>{markLead();M.track('wa_handoff',{source:'chat'})}))}})};
 const menu=()=>{flow=null;say('What would you like to know? Pick a question or type your own.',PRE.concat(['Talk to a person']))};
+const sideMessage=v=>/\?|\b(?:price|pricing|expensive|cheap|cost|rate|quote|specs?|specification|availability|stock|sample|inspection|certificate|documents?|payment|shipping|delivery|incoterms?|minimum|moq|why|how|what|can you|do you|is it|too high|negotiate|discount)\b/i.test(v);
 const reply=v=>{add(v,'u');
- if(flow){const q=QF[flow.i];if(q[3]){const r=q[3](v);if(r!==true)return say(r)}lead[q[0]]=v;flow.i++;return next()}
+ if(flow){if(sideMessage(v))return think(v,true);const q=QF[flow.i];if(q[3]){const r=q[3](v);if(r!==true)return say(r)}lead[q[0]]=v;flow.i++;return next()}
  switch(v){case 'Back to menu':return menu();
   case 'Talk to a person':return say(`Our trade desk is on WhatsApp and phone (${C.phone}).`,['Back to menu'],()=>addLink(waLink('Hello MAVV Impex, I would like to speak with the trade desk.'),'Chat on WhatsApp →'));
   case 'Explore commodities':return say('We trade these commodities. Pick one to see details.',PROD.map(p=>p.n));
@@ -854,7 +856,7 @@ const Eng=(()=>{const box=$('#eng');let active=null,lastAt=0,paused=false,stoppe
  addEventListener('scroll',()=>{const p=scrollY/(document.documentElement.scrollHeight-innerHeight);if(p>E.scrollAt)scrolled=true;if(p>.97)bottom=true},{passive:true});
  document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<8&&unlocked()&&matchMedia('(hover:hover)').matches&&Date.now()-t0>8000&&ok('exit')&&!active&&!paused&&!bot.classList.contains('on')){V2.exit()}});
  const tick=()=>{box.style.display=inShow()?'none':'';if(blocked()||!unlocked())return;const el=Date.now()-t0;if(Date.now()-lastAt<E.minGap&&lastAt)return;
-  if(prodFlag&&ok('product'))return V2.product();
+  /* Product-specific interrupt popups are disabled. */
   if(el>E.welcomeAfter&&ok('welcome'))return V2.welcome();
   if(el>E.callbackAfter&&ok('callback'))return V2.callback();
   if(scrolled&&ok('scroll'))return V2.scroll()};
