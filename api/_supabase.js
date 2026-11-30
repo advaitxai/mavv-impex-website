@@ -12,7 +12,7 @@ async function insertRows(table, rows, opts = {}) {
       apikey: process.env.SUPABASE_SERVICE_ROLE_KEY,
       Authorization: 'Bearer ' + process.env.SUPABASE_SERVICE_ROLE_KEY,
       'Content-Type': 'application/json',
-      Prefer: opts.upsert ? 'return=minimal,resolution=merge-duplicates' : 'return=minimal',
+      Prefer: (opts.returning ? 'return=representation' : 'return=minimal') + (opts.upsert ? ',resolution=merge-duplicates' : ''),
     },
     body: JSON.stringify(rows),
   });
@@ -22,7 +22,22 @@ async function insertRows(table, rows, opts = {}) {
     try { detail = (await response.text()).slice(0, 300); } catch (e) {}
     throw new Error('Supabase ' + table + ' insert failed (' + response.status + '): ' + detail);
   }
-  return true;
+  return opts.returning ? response.json() : true;
 }
 
-module.exports = { configured, insertRows };
+function base() { return process.env.SUPABASE_URL.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, ''); }
+function headers(extra) {
+  return Object.assign({ apikey: process.env.SUPABASE_SERVICE_ROLE_KEY, Authorization: 'Bearer ' + process.env.SUPABASE_SERVICE_ROLE_KEY, 'Content-Type': 'application/json' }, extra || {});
+}
+async function getById(table, id) {
+  const r = await fetch(base() + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id) + '&limit=1', { headers: headers() });
+  if (!r.ok) throw new Error('Supabase read failed (' + r.status + ')');
+  const rows = await r.json();
+  return rows[0] || null;
+}
+async function updateById(table, id, patch) {
+  const r = await fetch(base() + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: headers({ Prefer: 'return=minimal' }), body: JSON.stringify(patch) });
+  if (!r.ok) throw new Error('Supabase update failed (' + r.status + ')');
+}
+
+module.exports = { configured, insertRows, getById, updateById };

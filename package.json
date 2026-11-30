@@ -3,6 +3,11 @@
   "private": true,
   "version": "1.0.0",
   "description": "MAVV Impex Global Trade website with Groq trade desk agent and email lead agent",
-  "engines": { "node": ">=18" },
-  "dependencies": { "nodemailer": "^6.9.14" }
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.14",
+    "pdfkit": "^0.15.2"
+  }
 }

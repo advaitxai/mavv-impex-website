@@ -64,7 +64,8 @@ module.exports = async (req, res) => {
     // Also keep the CRM table (mavv_leads) in step. Its source column only allows form / chat / callback.
     try {
       const src = /chat/i.test(lead.source) ? 'chat' : /call/i.test(lead.source) ? 'callback' : 'form';
-      await insertRows('mavv_leads', [{ ...lead, source: src, proposal_status: 'pending' }]);
+      const saved = await insertRows('mavv_leads', [{ ...lead, source: src, proposal_status: 'pending' }], { returning: true });
+      if (Array.isArray(saved) && saved[0]) result.leadId = saved[0].id;
       result.stored = true;
     } catch (error) {
       console.error('Lead storage failed:', error.message); result.storeError = String(error.message).replace(/eyJ[\w.-]+/g, '[key]').slice(0, 300);
@@ -122,7 +123,7 @@ module.exports = async (req, res) => {
       const response = await fetch(process.env.N8N_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.assign({ type: 'lead' }, lead, { receivedAt: new Date().toISOString() })),
+        body: JSON.stringify(Object.assign({ type: 'lead', leadId: result.leadId || '' }, lead, { receivedAt: new Date().toISOString() })),
         signal: AbortSignal.timeout(5000),
       });
       result.n8nForwarded = response.ok;
@@ -136,5 +137,6 @@ module.exports = async (req, res) => {
     return res.status(configured ? 502 : 503).json({ error: 'The enquiry could not be delivered. Please use WhatsApp.' });
   }
 
+  delete result.leadId; // the lead id is a private token for the quotation step; never send it to the browser
   return res.status(200).json(result);
 };
