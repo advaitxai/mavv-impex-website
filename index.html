@@ -456,7 +456,7 @@ html.ld-done .ld{display:none}
         <label class="full">Additional details<textarea name="msg"></textarea><span class="err"></span></label>
       </div>
       <button class="btn pri" type="submit" id="fsub">Send enquiry →</button>
-      <p class="note">Your details are used only to respond to this enquiry. We never share them.</p></div>
+      <p class="note">Your details are used to respond to and manage this enquiry.</p></div>
     <div class="done" id="fdone" role="status"></div>
   </form>
 </div></section>
@@ -582,7 +582,7 @@ html.ld-done .ld{display:none}
   <div class="bh"><div class="av">M</div><div><b style="font-size:15px">MAVV Trade Desk</b><small>Online · team replies on WhatsApp</small></div><button id="bx" aria-label="Close chat">×</button></div>
   <div class="msgs" id="msgs" aria-live="polite"></div><div class="qr" id="qr"></div>
   <form class="bi" id="bi"><input id="bin" placeholder="Type your answer…" aria-label="Message" autocomplete="off"><button aria-label="Send">➤</button></form>
-  <div class="bnote">Automated assistant. Your request goes to our trade team.</div>
+  <div class="bnote">Automated assistant. Messages may be stored to help our trade team respond to your enquiry.</div>
 </div>
 <div id="eng" aria-live="polite"></div>
 
@@ -591,13 +591,14 @@ html.ld-done .ld{display:none}
 window.MAVV={
  contact:{wa:'917303613057',phone:'+91 73036 13057',email:'v.sabharwal0908@gmail.com'},
  engage:{welcomeAfter:10000,callbackAfter:28000,scrollAt:.5,productAfter:2500,minGap:15000,exitDays:7,dismissDays:1},
- /* INTEGRATION: set to your form endpoint (e.g. n8n webhook) when the site is hosted on your domain */
+  /* Shared endpoint for quote, callback, and chatbot lead submissions. */
  leadEndpoint:'/api/lead',
+  chatLogEndpoint:'/api/chat-log',
  /* INTEGRATION: Groq-powered trade desk agent (serverless /api/chat). Falls back to the scripted flow if unavailable. */
  aiEndpoint:'/api/chat',
  track(ev,data){try{(window.dataLayer=window.dataLayer||[]).push({event:'mavv_'+ev,...data})}catch(e){}},
  async submitLead(lead){if(!this.leadEndpoint)throw new Error('no-backend');
-  const r=await fetch(this.leadEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead)});if(!r.ok)throw new Error('failed');return true}
+   const r=await fetch(this.leadEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead)});if(!r.ok)throw new Error('failed');return r.json().catch(()=>({ok:true}))}
 };
 </script>
 <script>
@@ -713,7 +714,12 @@ form.addEventListener('submit',async e=>{e.preventDefault();const ok=[...form.qu
 
 /* ===== CHATBOT ===== */
 const bot=$('#bot'),fab=$('#fab'),msgs=$('#msgs'),qr=$('#qr'),bin=$('#bin');let flow=null,lead={},started=false;
-const add=(t,w)=>{const m=document.createElement('div');m.className='m '+w;m.textContent=t;msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight};
+const newConversationId=()=>window.crypto&&crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+let conversationId=store.sget('chatConversationId');if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(conversationId||''))){conversationId=newConversationId();store.sset('chatConversationId',conversationId)}
+let chatLogQueue=[],chatLogTimer=null,chatLogFailures=0,chatLogInFlight=false;
+const flushChatLog=async()=>{if(chatLogInFlight||!chatLogQueue.length||!M.chatLogEndpoint)return;const batch=chatLogQueue.splice(0,20);chatLogInFlight=true;try{const r=await fetch(M.chatLogEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({conversationId,messages:batch}),keepalive:true});if(!r.ok)throw new Error('chat log failed');chatLogFailures=0}catch(e){chatLogQueue=batch.concat(chatLogQueue).slice(-40);chatLogFailures++;if(chatLogFailures<3)chatLogTimer=setTimeout(flushChatLog,chatLogFailures*700)}finally{chatLogInFlight=false;if(chatLogQueue.length&&chatLogFailures===0){clearTimeout(chatLogTimer);chatLogTimer=setTimeout(flushChatLog,0)}}};
+const queueChatLog=(role,content)=>{chatLogQueue.push({role,content:String(content).slice(0,2000)});if(chatLogQueue.length>=20){clearTimeout(chatLogTimer);flushChatLog()}else{clearTimeout(chatLogTimer);chatLogTimer=setTimeout(flushChatLog,400)}};
+const add=(t,w)=>{const m=document.createElement('div');m.className='m '+w;m.textContent=t;msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;queueChatLog(w==='u'?'user':'assistant',t)};
 const addLink=(href,txt,cb)=>{const a=document.createElement('a');a.className='btn pri sm';a.style.alignSelf='flex-start';a.target='_blank';a.rel='noopener';a.href=href;a.textContent=txt;a.onclick=cb||null;msgs.appendChild(a);msgs.scrollTop=msgs.scrollHeight};
 const opts=o=>{qr.innerHTML=(o||[]).map(v=>`<button type="button">${v}</button>`).join('')};
 const say=(t,o,cb)=>{opts();const ty=document.createElement('div');ty.className='m b typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;
@@ -780,7 +786,7 @@ const Eng=(()=>{const box=$('#eng');let active=null,lastAt=0,paused=false,stoppe
  const ok=id=>!seen(id)&&!dism(id)&&!(stopped&&LEADS.includes(id));
  const V2={
   welcome:()=>{const back=store.get('visits')>1;fab.classList.add('nudge');show('welcome',`<div class="toast" role="dialog" aria-label="Welcome"><button class="x" aria-label="Dismiss">×</button><h4>${back?'Welcome back to MAVV Impex.':'Looking for reliable commodity sourcing?'}</h4><p>${back?'Pick up where you left off, or ask our trade desk anything.':'Browse our commodities or ask the trade desk directly.'}</p><div class="cta"><button class="btn out sm" data-e="explore">Explore commodities</button><button class="btn grn sm" data-e="chat">Talk to our trade desk</button></div></div>`)},
-  callback:()=>show('callback',`<form class="toast" role="dialog" aria-label="Request a callback" id="cbf" novalidate><button type="button" class="x" aria-label="Dismiss">×</button><h4>Need assistance with your commodity requirements?</h4><p>Leave your number and our trade desk will call you back.</p><div class="fg"><label class="full">Name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label>Company<input name="company" autocomplete="organization"></label></div><button class="btn pri sm" style="width:100%;margin-top:12px">Request a callback</button><p class="err" id="cberr" style="margin:6px 0 0"></p></form>`),
+   callback:()=>show('callback',`<form class="toast" role="dialog" aria-label="Request a callback" id="cbf" novalidate><button type="button" class="x" aria-label="Dismiss">×</button><h4>Need assistance with your commodity requirements?</h4><p>Leave your number and our trade desk will call you back.</p><div class="fg"><label class="full">Name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label>Company<input name="company" autocomplete="organization"></label><label class="full">Business email (optional)<input name="email" type="email" autocomplete="email"></label></div><button class="btn pri sm" style="width:100%;margin-top:12px">Request a callback</button><p class="err" id="cberr" style="margin:6px 0 0"></p></form>`),
   scroll:()=>show('scroll',`<div class="sbar" role="dialog" aria-label="Request a quote" data-e="quote"><p>Interested in our commodities? Get pricing and specifications for your requirements.</p><button class="btn pri sm" data-e="quote">Request a quote</button><button class="x" aria-label="Dismiss">×</button></div>`),
   product:()=>show('product',`<div class="toast" role="dialog" aria-label="Product help"><button class="x" aria-label="Dismiss">×</button><h4>Need help with ${prodFlag}?</h4><p>Ask our trade desk about grades, quantities and shipping to your destination.</p><div class="cta"><button class="btn pri sm" data-e="pquote">Request a quote</button><button class="btn out sm" data-e="pchat">Ask a question</button></div></div>`),
   exit:()=>show('exit',`<div class="toast" role="dialog" aria-label="Before you go" style="bottom:auto;top:50%;right:50%;transform:translate(50%,-50%)"><button class="x" aria-label="Dismiss">×</button><h4>Before you go...</h4><p>Get this week's indicative commodity price information directly on WhatsApp.</p><a class="btn wab sm" style="width:100%" data-e="exitwa" target="_blank" rel="noopener" href="${waLink("Hello MAVV Impex, please send me this week's indicative commodity price information.")}">Get price list on WhatsApp</a></div>`)};
@@ -789,7 +795,8 @@ const Eng=(()=>{const box=$('#eng');let active=null,lastAt=0,paused=false,stoppe
   else if(a==='chat'||a==='pchat'){close('cta');openBot(a==='pchat'?null:null)}
   else if(a==='quote'){close('cta');openQuote()}else if(a==='pquote'){const p=prodFlag;close('cta');openQuote(p)}else if(a==='exitwa'){close('cta')}});
  box.addEventListener('submit',e=>{if(e.target.id!=='cbf')return;e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
-  if(d.name.trim().length<2||d.phone.replace(/\D/g,'').length<8){$('#cberr').textContent='Please add your name and a phone number with country code.';return}
+   if(d.name.trim().length<2||d.phone.replace(/\D/g,'').length<8){$('#cberr').textContent='Please add your name and a phone number with country code.';return}
+   if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())){$('#cberr').textContent='Please enter a valid business email or leave it blank.';return}
   M.submitLead({...d,source:'callback'}).then(()=>{markLead();e.target.innerHTML='<h4>Thank you</h4><p>Our trade desk will call you back shortly.</p>';setTimeout(()=>close('done'),3500)})
   .catch(()=>{e.target.innerHTML=`<button type="button" class="x" aria-label="Close">×</button><h4>One last step</h4><p>Send your callback request on WhatsApp to complete it.</p><a class="btn wab sm" style="width:100%" target="_blank" rel="noopener" href="${waLink(`Callback request – MAVV Impex\nName: ${d.name}\nPhone: ${d.phone}\nCompany: ${d.company||'-'}`)}">Send on WhatsApp →</a>`;
    e.target.querySelector('.x').onclick=()=>close('done');e.target.querySelector('a').onclick=()=>{markLead();setTimeout(()=>close('done'),500)}})});
@@ -841,8 +848,8 @@ let cur=-1;const setMineral=i=>{window.curMin=i;if(i===cur)return;cur=i;const m=
  const info=$('#minfo');const fill=()=>{$('#mi').textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');$('#mn').textContent=m.n;$('#md').textContent=m.d;$('#mb').innerHTML=m.b.map(x=>`<li>${x}</li>`).join('');$('#mt').innerHTML=m.u.map(u=>`<span>${u}</span>`).join('');$('#mq').dataset.quote=m.n};
  if(window.gsap){gsap.killTweensOf(info);gsap.to(info,{opacity:0,x:12,duration:.2,onComplete:()=>{fill();gsap.to(info,{opacity:1,x:0,duration:.5,delay:.55,ease:'power2.out'})}})}else{fill();info.style.opacity=1}
  window.onMineral&&window.onMineral(i)};
-$('#mlist').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||!window.showST)return;const st=window.showST;scrollTo({top:st.start+(st.end-st.start)*((+b.dataset.m+.5)/N),behavior:'smooth'})});
-$('#mq').addEventListener('click',()=>{});
+$('#mlist').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const i=+b.dataset.m;if(window.showST){const st=window.showST;scrollTo({top:st.start+(st.end-st.start)*((i+.5)/N),behavior:'smooth'})}else setMineral(i)});
+ $('#mq').addEventListener('click',()=>{const m=MIN[window.curMin|0];$('#mq').dataset.quote=m.p||m.n});
 
 /* ===== GSAP ===== */
 if(window.gsap){gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
