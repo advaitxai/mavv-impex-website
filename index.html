@@ -1103,7 +1103,8 @@ const grp=new THREE.Group();scene.add(grp);const ld=new GLTFLoader();ld.setMesho
 const fit=o=>{const b=new THREE.Box3().setFromObject(o),c=b.getCenter(new THREE.Vector3()),sp=b.getBoundingSphere(new THREE.Sphere());const piv=new THREE.Group(),spin=new THREE.Group();o.position.sub(c);spin.add(o);spin.scale.setScalar(1/sp.radius);piv.add(spin);piv.scale.setScalar(0);return piv};
 const load=i=>new Promise(res=>ld.load(MIN[i].f,g=>{const o=g.scene;o.traverse(n=>{if(!n.isMesh)return;const mt=n.material;
  if(mt.type==='MeshBasicMaterial'){n.geometry.computeVertexNormals();n.material=new THREE.MeshStandardMaterial({map:mt.map,roughness:.55,metalness:.15})}
- if(i===0){n.material.metalness=1;n.material.roughness=Math.min(n.material.roughness,.3);n.material.envMapIntensity=1.6}if(i===1)n.material.envMapIntensity=1.3});
+ if(i===0){n.material.metalness=1;n.material.roughness=Math.min(n.material.roughness,.3);n.material.envMapIntensity=1.6}if(i===1)n.material.envMapIntensity=1.3;
+ if(/sulphur/i.test(MIN[i].n)){const m=n.material;m.envMapIntensity=.45;m.roughness=Math.max(m.roughness??.8,.85);m.metalness=0;if(m.color)m.color.multiplyScalar(.72);if(m.emissive)m.emissive.setScalar(0)}});
  const p=fit(o);p.userData={s:0,off:-2.2};grp.add(p);models[i]=p;res()},undefined,()=>res()));
 const idle=f=>(window.requestIdleCallback||(c=>setTimeout(c,200)))(f,{timeout:1500});load(0).then(()=>MIN.slice(1).reduce((pr,_,j)=>pr.then(()=>new Promise(r=>idle(()=>load(j+1).then(r)))),Promise.resolve()));
 /* the target model is decided every frame: no competing tweens */
