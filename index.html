@@ -1087,7 +1087,7 @@ const loop=()=>{const dt=Math.min(clk.getDelta(),.05),st=window.showST,y=scrollY
   p.children[0].rotation.y=spin+manualRotation+u.off;p.children[0].rotation.x=(MIN[i].tilt||0)+Math.sin(clk.elapsedTime*.5)*.2});
  const tilt=matchMedia('(hover:hover)').matches?1:0;grp.rotation.y+=(mx*.5*tilt-grp.rotation.y)*.05;grp.rotation.x+=(my*.25*tilt-grp.rotation.x)*.05;
  if(op>0&&!document.hidden)R.render(scene,cam);requestAnimationFrame(loop)};loop();
-}
+}else{const stage=document.getElementById('showAnchor'),urea=window.MIN.findIndex(m=>m.n==='Urea');window.onMineral=i=>stage.classList.toggle('urea-fallback',i===urea)}
 </script>
 </body>
 </html>
