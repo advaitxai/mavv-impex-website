@@ -390,7 +390,7 @@ body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!
 .eyebrow::before{width:26px!important;}
 @keyframes ebpulse{0%{box-shadow:0 0 0 0 rgba(196,146,74,.55)}70%,100%{box-shadow:0 0 0 7px rgba(196,146,74,0)}}
 @keyframes ebsheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
-.head h2 .metal,#about h2 .metal{background:linear-gradient(rgba(196,146,74,.4),rgba(196,146,74,.4)),url(assets/email/gold.jpg) 30% 50%/cover;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.head h2 .metal,#about h2 .metal{background:linear-gradient(rgba(236,196,120,.6),rgba(236,196,120,.6)),url(assets/email/gold.jpg) 30% 50%/cover;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @keyframes metalpan{0%{background-position:0% 40%}100%{background-position:100% 60%}}
 @keyframes goldtxt{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
 @media(prefers-reduced-motion:reduce){.btn.pri::after,.eyebrow::after{display:none}.eyebrow::before,.head h2 .metal{animation:none}}
@@ -405,6 +405,16 @@ html,body{background:var(--bg);color:var(--fg)}
 .pri,.btn.pri{background:linear-gradient(180deg,#f1d590 0%,#d0a750 42%,#a87528 100%)!important;color:#121a27!important;border:1px solid #e9c97f;font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.25)}
 .pri:hover,.btn.pri:hover{filter:brightness(1.06)}
 .btn.out{border-color:rgba(201,161,74,.55);color:#eef1f5}
+.lp{padding:clamp(64px,9vw,112px) 0;border-top:1px solid var(--bd)}.lp-wrap{width:min(1180px,100% - 2*var(--pad));margin:0 auto}
+.lp h2{font-size:clamp(28px,3.4vw,44px);line-height:1.12;margin:0 0 32px;max-width:22ch}
+.lp-pain{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.lp-pc{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:24px}
+.lp-x{display:block;font-weight:600;color:#e08a6a;margin-bottom:8px}.lp-pc p{color:var(--mut);margin:0 0 16px;line-height:1.55}.lp-ok{display:block;padding-top:14px;border-top:1px solid var(--bd);color:var(--fg);line-height:1.5}.lp-ok::before{content:'✓ ';color:var(--g1);font-weight:700}
+.lp-ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}.lp-ol li{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px}.lp-ol b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--g1);color:var(--g1);margin-bottom:14px}.lp-ol h3{font-size:18px;margin:0 0 6px}.lp-ol p{color:var(--mut);margin:0;line-height:1.5}
+.lp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:30px}.lp-cta span{color:var(--mut)}
+.lp-mag{background:linear-gradient(135deg,#101a28,#0c131e 60%)}.lp-magg{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}.lp-lead{color:var(--mut);line-height:1.6;max-width:52ch}.lp-ticks{list-style:none;padding:0;margin:18px 0 0}.lp-ticks li{padding:6px 0;color:var(--fg)}.lp-ticks li::before{content:'✓  ';color:var(--g1);font-weight:700}
+.lp-form{background:var(--card);border:1px solid rgba(201,161,74,.35);border-radius:16px;padding:26px;display:grid;gap:14px}.lp-form label{display:grid;gap:6px;font-size:14px;color:var(--mut)}.lp-form small{color:var(--mut2)}.lp-form input,.lp-form select{height:46px;border-radius:10px;border:1px solid var(--bd);background:var(--card2);color:var(--fg);padding:0 12px;font:inherit}.lp-form input:focus,.lp-form select:focus{outline:2px solid var(--g1);outline-offset:1px}.lp-form .btn{width:100%;justify-content:center;height:50px}.lp-note{margin:0;font-size:14px;min-height:1.2em}
+.lp-q{max-width:820px}.lp-q details{border-bottom:1px solid var(--bd);padding:18px 0}.lp-q summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}.lp-q summary::after{content:'+';color:var(--g1);font-size:22px;line-height:1}.lp-q details[open] summary::after{content:'–'}.lp-q p{color:var(--mut);margin:10px 0 0;line-height:1.6}
+@media(max-width:900px){.lp-pain,.lp-ol{grid-template-columns:1fr 1fr}.lp-magg{grid-template-columns:1fr;gap:28px}}@media(max-width:600px){.lp-pain,.lp-ol{grid-template-columns:1fr}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
   <link rel="stylesheet" href="assets/masked-heading.css">
@@ -582,6 +592,51 @@ html,body{background:var(--bg);color:var(--fg)}
 </div></section>
 
 <!-- ===== bt-cta: final call to action (replaces the old .cband section) ===== -->
+<section class="lp lp-why" id="why-mavv" aria-labelledby="why-h"><div class="lp-wrap">
+ <p class="eyebrow">Why buyers switch</p>
+ <h2 id="why-h">Sourcing commodities shouldn't feel like a gamble.</h2>
+ <div class="lp-pain">
+  <div class="lp-pc"><span class="lp-x">Unclear grades</span><p>Offers that don't match the spec you need, discovered only at the port.</p><span class="lp-ok">Grade, spec and quantity confirmed in writing before you commit.</span></div>
+  <div class="lp-pc"><span class="lp-x">Missing paperwork</span><p>Shipments held because the certificate of origin or assay report never arrived.</p><span class="lp-ok">Invoice, packing list, certificate of origin, bill of lading and inspection reports on request.</span></div>
+  <div class="lp-pc"><span class="lp-x">Slow replies</span><p>Days of email back-and-forth before you even see a price.</p><span class="lp-ok">A direct trade desk on WhatsApp and email that replies with pricing and specifications.</span></div>
+ </div>
+</div></section>
+<section class="lp lp-steps" aria-labelledby="steps-h"><div class="lp-wrap">
+ <p class="eyebrow">How it works</p>
+ <h2 id="steps-h">From enquiry to shipment in four steps.</h2>
+ <ol class="lp-ol">
+  <li><b>1</b><h3>Share your requirement</h3><p>Commodity, grade, quantity and destination port.</p></li>
+  <li><b>2</b><h3>Get price &amp; specs</h3><p>Our trade desk sends a written quotation for your volume and route.</p></li>
+  <li><b>3</b><h3>Inspect &amp; verify</h3><p>Samples or third-party inspection before shipment, where available.</p></li>
+  <li><b>4</b><h3>Ship on agreed terms</h3><p>FOB, CIF or other Incoterms, with the full document set.</p></li>
+ </ol>
+ <div class="lp-cta"><button class="btn pri" data-quote>Start with a free quote →</button><span>No obligation. Trial lots to contract volumes.</span></div>
+</div></section>
+<section class="lp lp-mag" id="price-sheet" aria-labelledby="mag-h"><div class="lp-wrap lp-magg">
+ <div><p class="eyebrow">Free for buyers</p>
+  <h2 id="mag-h">Get an indicative price &amp; spec sheet.</h2>
+  <p class="lp-lead">Tell us the commodity and where to send it. Our trade desk shares current indicative pricing and grade specifications for your route, usually the same working day.</p>
+  <ul class="lp-ticks"><li>Indicative price for your destination</li><li>Available grades and specifications</li><li>Typical lot sizes and lead times</li></ul></div>
+ <form class="lp-form" id="magForm" novalidate>
+  <label>Commodity<select name="product" required><option value="">Select a commodity</option><option>Gold &amp; precious minerals</option><option>Copper cathodes</option><option>Copper scrap</option><option>Aluminium ingots</option><option>Coal</option><option>Coking coal</option><option>Sulphur</option><option>Urea</option></select></label>
+  <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
+  <label>WhatsApp / phone<input name="phone" type="tel" autocomplete="tel" required placeholder="+91 98xxx xxxxx" maxlength="48"></label>
+  <label>Email <small>(optional)</small><input name="email" type="email" autocomplete="email" maxlength="254"></label>
+  <button class="btn pri" type="submit">Send me the price sheet →</button>
+  <p class="lp-note" id="magNote" role="status"></p>
+ </form>
+</div></section>
+<section class="lp lp-faq" aria-labelledby="faq-h"><div class="lp-wrap">
+ <p class="eyebrow">Questions buyers ask</p>
+ <h2 id="faq-h">Before you send an enquiry.</h2>
+ <div class="lp-q">
+  <details><summary>Can you handle bulk or container orders?</summary><p>Yes. We work from trial lots to regular contract volumes. Minimum quantities depend on the commodity and route.</p></details>
+  <details><summary>Which documents do you provide?</summary><p>Usually a commercial invoice and packing list, certificate of origin, bill of lading and shipping documents, and third-party inspection or assay reports on request.</p></details>
+  <details><summary>How do payment and delivery terms work?</summary><p>Delivery terms such as FOB or CIF and payment terms are agreed per contract, based on your order and destination.</p></details>
+  <details><summary>Can I get samples or an inspection?</summary><p>For many commodities we can arrange samples or third-party inspection before shipment. Mention it in your enquiry.</p></details>
+  <details><summary>Which countries do you ship to?</summary><p>We trade with buyers internationally. Share your destination port and we confirm availability and shipping options.</p></details>
+ </div>
+</div></section>
 <section class="bt-cta" id="contact-cta" aria-labelledby="bt-cta-h">
   <svg class="bt-mark" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
     <defs>
@@ -1187,5 +1242,6 @@ const loop=()=>{const dt=Math.min(clk.getDelta(),.05),st=window.showST,y=scrollY
 }
 </script>
   <script src="assets/masked-heading.js" defer></script>
+<script>(()=>{const f=document.getElementById('magForm');if(!f)return;const n=document.getElementById('magNote');f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));if(!d.product||(d.name||'').trim().length<2||(d.phone||'').replace(/\D/g,'').length<8){n.style.color='#e08a6a';n.textContent='Please choose a commodity and enter your name and phone.';return}const b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';try{const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,msg:'Price & spec sheet request (homepage)',source:'form'})});if(!r.ok)throw 0;f.reset();n.style.color='var(--g1)';n.textContent='Thank you. Our trade desk will send your price sheet shortly.';window.M&&M.track&&M.track('price_sheet',{product:d.product})}catch(_){n.style.color='#e08a6a';n.innerHTML='Could not send right now. <a href="https://wa.me/917303613057?text='+encodeURIComponent('Hello MAVV Impex, please send me the price & spec sheet for '+d.product)+'" target="_blank" rel="noopener" style="color:var(--g1)">Ask on WhatsApp →</a>'}b.disabled=false;b.textContent='Send me the price sheet →'})})();</script>
 </body>
 </html>
