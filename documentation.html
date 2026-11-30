@@ -301,7 +301,6 @@ html.ld-done .ld{display:none}
 @media (prefers-reduced-motion:reduce){.an-card::after,.an-steps::before{display:none}}
 
 .dprice{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:14px 16px;border:1px solid var(--bd);border-radius:12px;background:linear-gradient(135deg,rgba(183,134,63,.10),rgba(183,134,63,.02));margin:4px 0 8px}.dprice small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--g1);font-weight:600}.dprice b{font-size:24px;letter-spacing:-.02em}.dprice span{font-size:12px;color:var(--mut)}.dnote{font-size:12.5px!important;color:var(--mut)!important;margin-bottom:16px}
-.hero{padding-bottom:clamp(24px,3.2vw,48px)!important}@media(max-width:760px){.hero{padding-bottom:40px!important}}
 
 /* compact popups: no inner scrollbar on normal screens */
 .qbox{width:min(780px,100%);max-height:calc(100svh - 24px);scrollbar-width:thin}
@@ -340,6 +339,37 @@ header,main>section:not(.show),footer,.sheet,.bot,.fab,#eng,.ov>div{zoom:var(--z
 @media(min-width:600px) and (max-width:860px){.stage{width:min(62vw,40vh)}.minfo{max-width:580px}.minfo h3{font-size:26px}.minfo p{font-size:16px}.minfo .mb li{font-size:14.5px}.mlist li button{font-size:22px}.sgrid{padding-top:96px;gap:20px}}
 @media(max-width:380px){.mdl img{aspect-ratio:16/6}}
 .two>.crumb{margin-bottom:calc(-1 * clamp(14px,3vw,48px))}
+
+/* commodity strip directly under the hero, with the trust points as pills */
+.hero+.bt-strip,.hero~.bt-strip{padding:clamp(18px,2.4vw,30px) 0 clamp(22px,3vw,40px);background:#fff;border-bottom:1px solid var(--bd)}
+.bt-strip .bt-strip-cap{align-items:center;margin-bottom:16px}
+.bt-trust{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.bt-trust li{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border:1px solid var(--bd);border-radius:99px;background:linear-gradient(180deg,#fff,#f7f8fa);font-size:13px;font-weight:500;color:var(--fg);letter-spacing:0;white-space:nowrap;transition:border-color .3s,transform .3s}
+.bt-trust li:hover{border-color:rgba(183,134,63,.55);transform:translateY(-1px)}
+.bt-trust svg{width:17px;height:17px;stroke:var(--g1);flex:none}
+@media(max-width:860px){.bt-strip .bt-strip-cap{flex-direction:column;align-items:flex-start;gap:12px}.bt-trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.bt-trust li{white-space:normal;font-size:12.5px;line-height:1.25;border-radius:12px;padding:8px 10px}}
+
+/* showcase: diagonal black / white split that snaps sides on every mineral */
+.show{--lf:#fff;--lm:rgba(255,255,255,.26);--rf:var(--fg);--rm:var(--mut);--rb:var(--bd);background:#f6f7f9}
+.show.dk{--lf:var(--fg);--lm:#c3ccd8;--rf:#fff;--rm:#aeb8c5;--rb:rgba(255,255,255,.18)}
+.dg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.dg i{position:absolute;inset:0;background:#0b0f14;clip-path:polygon(0 0,58% 0,42% 100%,0 100%);transition:clip-path .7s cubic-bezier(.83,0,.17,1)}
+.dg i::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(183,134,63,.10),transparent 60%)}
+.show.dk .dg i{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%)}
+.show.dk .dg i::after{background:radial-gradient(ellipse at 72% 55%,rgba(183,134,63,.10),transparent 60%)}
+.show .sgrid{position:relative;z-index:1}
+.show .mlist li button{color:var(--lm);transition:color .5s}.show .mlist li.on button{color:var(--lf)}
+.show .minfo h3,.show .minfo .mb b{color:var(--rf);transition:color .5s}
+.show .minfo p,.show .minfo .mb li,.show .minfo small{color:var(--rm);transition:color .5s}
+.show .minfo .tags span{color:var(--rm);border-color:var(--rb);background:transparent;transition:color .5s,border-color .5s}
+.show .stage::before{background:radial-gradient(closest-side,rgba(183,134,63,.14),rgba(183,134,63,.05) 55%,transparent)}
+.show .prog i{background:rgba(127,138,153,.45)}.show .prog i.on{background:var(--g1)}
+@media(max-width:860px){
+ .dg i{clip-path:polygon(0 0,100% 0,100% 30%,0 46%)}
+ .show.dk .dg i{clip-path:polygon(0 46%,100% 30%,100% 100%,0 100%)}
+ .show .mlist{-webkit-mask:none;mask:none}
+}
+@media(prefers-reduced-motion:reduce){.dg i{transition:none}}
 .links a[aria-current],.sheet a[aria-current]{color:var(--g1)!important}
 body.sub main>section:first-child{padding-top:calc(68px + clamp(48px,6vw,88px))!important}
 .crumb{display:flex;gap:8px;font-size:13px;color:var(--mut);margin-bottom:18px}.crumb a{color:var(--mut)}.crumb a:hover{color:var(--g1)}.dband .crumb,.dband .crumb a{color:#9fb0c4}
@@ -785,7 +815,7 @@ const N=MIN.length;$('#mlist').innerHTML=MIN.map((m,i)=>`<li style="--c:${m.c}">
 let tk='';for(let i=0;i<120;i++){tk+=`<line x1="200" y1="${i%10?10:3}" x2="200" y2="20" stroke="${i%10?'#c3ccd8':'#b7863f'}" stroke-width="${i%10?1:1.8}" transform="rotate(${i*3} 200 200)"/>`}
 $('#ring').innerHTML=`<g id="ticks">${tk}</g><circle cx="200" cy="200" r="170" fill="none" stroke="#d6dde6" stroke-dasharray="2 6"/>`;
 const centerList=(i,b)=>{const ul=$('#mlist'),li=ul.children[i];if(li&&ul.scrollWidth>ul.clientWidth)ul.scrollTo({left:li.offsetLeft-ul.clientWidth/2+li.offsetWidth/2,behavior:b})};addEventListener('resize',()=>setTimeout(()=>centerList(window.curMin|0,'auto'),300));
-let cur=-1;const setMineral=i=>{window.curMin=i;if(i===cur)return;cur=i;const m=MIN[i];$$('#mlist li').forEach((l,k)=>l.classList.toggle('on',k===i));centerList(i,'smooth');$$('#prog i').forEach((l,k)=>l.classList.toggle('on',k===i));
+let cur=-1;const setMineral=i=>{window.curMin=i;if(i===cur)return;cur=i;document.getElementById('minerals').classList.toggle('dk',i%2===1);const m=MIN[i];$$('#mlist li').forEach((l,k)=>l.classList.toggle('on',k===i));centerList(i,'smooth');$$('#prog i').forEach((l,k)=>l.classList.toggle('on',k===i));
  const info=$('#minfo');const fill=()=>{$('#mi').textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');$('#mn').textContent=m.n;$('#md').textContent=m.d;$('#mb').innerHTML=m.b.map(x=>`<li>${x}</li>`).join('');$('#mt').innerHTML=m.u.map(u=>`<span>${u}</span>`).join('');$('#mq').dataset.quote=m.n};
  if(window.gsap){gsap.killTweensOf(info);gsap.to(info,{opacity:0,x:8,duration:.12,ease:'power1.in',onComplete:()=>{fill();gsap.to(info,{opacity:1,x:0,duration:.3,ease:'power2.out'})}})}else{fill();info.style.opacity=1}
  window.onMineral&&window.onMineral(i)};
