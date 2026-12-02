@@ -353,14 +353,25 @@ header,main>section:not(.show),footer,.sheet,.bot,.fab,#eng,.ov>div{zoom:var(--z
 .show .sgrid{padding-bottom:76px}
 .show .prog{bottom:28px}
 @media(max-width:860px){.show .sgrid{padding-bottom:64px}}
-/* hero copy sits higher: vertically centred, slightly above middle */
-.hero{align-items:center!important;padding-top:clamp(40px,5vh,72px)!important;padding-bottom:clamp(90px,14vh,150px)!important}
-@media(max-width:860px){.hero{padding-bottom:110px!important}}
-/* livelier hero: lighter overlay, richer video */
-.hvid{filter:saturate(1.28) contrast(1.08) brightness(1.06)}
-.hero::after{background:linear-gradient(90deg,rgba(9,17,28,.78) 0%,rgba(9,17,28,.45) 40%,rgba(9,17,28,0) 72%),linear-gradient(0deg,rgba(9,17,28,.45),transparent 35%)!important}
-.hero h1,.hero .lead{text-shadow:0 2px 24px rgba(0,0,0,.35)}
-@media(max-width:860px){.hero::after{background:linear-gradient(0deg,rgba(9,17,28,.9) 8%,rgba(9,17,28,.4) 55%,rgba(9,17,28,.08))!important}}
+/* Keep the hero copy in normal flow as the viewport and browser zoom change. */
+.hero{align-items:center;padding-block:clamp(68px,10vh,128px);isolation:isolate}
+.hero .txt{max-width:clamp(420px,49vw,700px)}
+.hero h1{font-size:clamp(32px,4.15vw,64px);line-height:1.06;letter-spacing:-.055em;color:#0d2234;text-wrap:balance}
+.hero .hl{display:block}
+.hero .metal{color:#78500f;background:none}
+.hero .lead{max-width:56ch;color:#203747}
+.hero .out{background:rgba(255,255,255,.58);border-color:#526573;color:#12283a;backdrop-filter:none}
+.hero .out:hover{background:rgba(255,255,255,.85)}
+.hvid{filter:brightness(1.16) saturate(1.12) contrast(1.02)}
+.hero::after{background:
+  linear-gradient(90deg,rgba(248,245,232,.97) 0%,rgba(245,247,242,.91) 25%,rgba(239,246,245,.64) 47%,rgba(230,242,246,.12) 70%,transparent 87%),
+  radial-gradient(ellipse at 87% 12%,rgba(255,231,175,.23),transparent 52%)}
+@media(max-width:860px){
+  .hero{min-height:72svh;align-items:end;padding-block:clamp(120px,26svh,240px) 56px}
+  .hero .txt{max-width:620px}
+  .hero::after{background:linear-gradient(0deg,#f8f5e8 0%,rgba(247,246,235,.96) 34%,rgba(243,246,239,.78) 56%,rgba(227,239,245,.08) 88%)}
+}
+@media(max-width:420px){.hero h1{font-size:clamp(28px,9vw,38px)}}
 .dprice{display:block!important;padding:12px 14px!important}
 .dp-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .cur{display:flex;flex-wrap:wrap;gap:4px}
@@ -1008,7 +1019,7 @@ const run=()=>{
  /* hero: cinematic settle of the video + line reveal of the headline */
  const tl=G.timeline({delay:.05});
  if(hvid)tl.to(hvid,{scale:1,duration:2.4,ease:'power2.out',clearProps:'transform'},0);
- if(heroH)tl.add(lineIn(heroH,{x:34,dur:1.25,stagger:.13}),.1);
+ if(heroH)tl.fromTo(heroH,{y:14,autoAlpha:0},{y:0,autoAlpha:1,duration:.9,ease:E,clearProps:"transform"},.1);
  tl.to(heroHi,{autoAlpha:1,y:0,duration:.9,ease:E,stagger:.1},.45)
    .to(trust,{autoAlpha:1,y:0,duration:.7,ease:E,stagger:.07,clearProps:'transform'},.8);
 
